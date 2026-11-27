@@ -1,4 +1,6 @@
-# CoolEvolve
+<p align="center">
+<img src="docs/readme/hero.svg" width="100%" alt="CoolEvolve: un agente de IA que escribe, simula, puntúa y evoluciona controladores en código; primera misión, la refrigeración de centros de datos. En desarrollo, fase F0.">
+</p>
 
 ![status: en desarrollo](https://img.shields.io/badge/status-en%20desarrollo-FF6A2B?style=flat-square&labelColor=070B12)
 ![fase: F0](https://img.shields.io/badge/fase-F0-3FD0E0?style=flat-square&labelColor=070B12)
