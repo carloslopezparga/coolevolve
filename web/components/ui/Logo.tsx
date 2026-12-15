@@ -10,7 +10,7 @@ export function LogoMark({ size = 22 }: { size?: number }) {
       <g clipPath="url(#cv-hex)">
         <rect y="0" width="32" height="6.4" fill="#E5481B" />
         <rect y="6.4" width="32" height="5" fill="#FF6A2B" />
-        <rect y="11.4" width="32" height="5" fill="#FFB238" />
+        <rect y="11.4" width="32" height="5" fill="#D9A441" />
         <rect y="16.4" width="32" height="5" fill="#7FE0EA" />
         <rect y="21.4" width="32" height="5" fill="#3FD0E0" />
         <rect y="26.4" width="32" height="6" fill="#DFF7FA" />

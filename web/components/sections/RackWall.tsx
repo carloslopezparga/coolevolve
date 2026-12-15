@@ -144,7 +144,7 @@ function StaticWall() {
     >
       <defs>
         <pattern id="rack-units" width="1" height={1 / 6} patternUnits="userSpaceOnUse">
-          <rect width="1" height={0.24 / 6} fill="#070B12" fillOpacity="0.2" />
+          <rect width="1" height={0.24 / 6} fill="#0B0B0B" fillOpacity="0.2" />
         </pattern>
       </defs>
       {cells}

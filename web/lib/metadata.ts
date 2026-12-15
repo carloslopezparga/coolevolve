@@ -31,6 +31,6 @@ export function buildMetadata(c: Content): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#070B12",
+  themeColor: "#0B0B0B",
   colorScheme: "dark",
 };

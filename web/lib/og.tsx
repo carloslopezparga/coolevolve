@@ -43,8 +43,8 @@ export async function ogImage(c: Content) {
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundColor: "#070B12",
-          color: "#E9EEF2",
+          backgroundColor: "#0B0B0B",
+          color: "#F2EDE6",
           fontFamily: "JetBrains Mono",
         }}
       >
@@ -65,10 +65,10 @@ export async function ogImage(c: Content) {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "52px 0 52px 64px", width: 700 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", alignItems: "center" }}>
-              <div style={{ display: "flex", width: 16, height: 16, backgroundColor: "#FF6A2B", marginRight: 14 }} />
+              <div style={{ display: "flex", width: 16, height: 16, backgroundColor: "#D9A441", marginRight: 14 }} />
               <div style={{ display: "flex", fontFamily: "Archivo", fontSize: 32 }}>CoolEvolve</div>
             </div>
-            <div style={{ display: "flex", marginTop: 10, fontSize: 22, color: "#A9B6C4" }}>{c.meta.ogKicker}</div>
+            <div style={{ display: "flex", marginTop: 10, fontSize: 22, color: "#ABA59C" }}>{c.meta.ogKicker}</div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Archivo", fontSize: 88, lineHeight: 0.96, letterSpacing: -2.5 }}>
@@ -79,14 +79,14 @@ export async function ogImage(c: Content) {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 21, color: "#A9B6C4" }}>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 21, color: "#ABA59C" }}>
             <div
               style={{
                 display: "flex",
                 width: 300,
                 height: 8,
                 marginBottom: 14,
-                backgroundImage: "linear-gradient(90deg, #E5481B, #FF6A2B, #FFB238, #7FE0EA, #3FD0E0, #DFF7FA)",
+                backgroundImage: "linear-gradient(90deg, #E5481B, #FF6A2B, #D9A441, #7FE0EA, #3FD0E0, #DFF7FA)",
               }}
             />
             {c.meta.ogFoot}
