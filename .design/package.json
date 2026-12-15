@@ -1,0 +1,14 @@
+{
+  "name": "coolevolve-design",
+  "private": true,
+  "description": "Generador de los assets del sistema de diseño (docs/hero.svg).",
+  "type": "module",
+  "scripts": {
+    "hero": "node build-hero.mjs",
+    "hero:check": "node build-hero.mjs --check"
+  },
+  "devDependencies": {
+    "@fontsource/syne": "5.3.1",
+    "opentype.js": "2.0.2"
+  }
+}

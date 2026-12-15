@@ -1,18 +1,21 @@
-import { Archivo, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono, Syne } from "next/font/google";
 
-/** Display: variable con ejes wdth y wght. */
-export const archivo = Archivo({
+/**
+ * Titulares (sistema común, ver .design/DESIGN.md).
+ * Solo se carga el corte 700: el 800 de Syne es mucho más ancho y desborda la maqueta.
+ * Las peticiones de 800 (font-extrabold, fontWeight="800") se resuelven con este corte.
+ */
+export const syne = Syne({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: "700",
+  variable: "--font-syne",
   display: "swap",
 });
 
-/** Texto. */
-export const plex = IBM_Plex_Sans({
+/** Texto (sistema común). */
+export const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex",
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -24,4 +27,4 @@ export const jbmono = JetBrains_Mono({
   preload: false, // Etiquetas pequeñas: deja el ancho de banda inicial al CSS y al titular.
 });
 
-export const fontVars = `${archivo.variable} ${plex.variable} ${jbmono.variable}`;
+export const fontVars = `${syne.variable} ${instrument.variable} ${jbmono.variable}`;

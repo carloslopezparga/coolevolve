@@ -1,5 +1,5 @@
 /** Rampa térmica del proyecto, de caliente (0) a frío (1). */
-export const RAMP = ["#E5481B", "#FF6A2B", "#FFB238", "#7FE0EA", "#3FD0E0", "#DFF7FA"] as const;
+export const RAMP = ["#E5481B", "#FF6A2B", "#D9A441", "#7FE0EA", "#3FD0E0", "#DFF7FA"] as const;
 
 type RGB = [number, number, number];
 
@@ -48,12 +48,12 @@ export function ramp(t: number): string {
 
 /**
  * Acento global según el progreso de scroll (0–1).
- * Se queda en caliente durante el problema y llega al frío hacia la solución.
+ * Arranca en el ámbar del sistema común (.design/DESIGN.md), lo mantiene durante
+ * el problema y llega al frío hacia la solución.
  */
 const ACCENT_STOPS = [
-  [0, "#FF6A2B"],
-  [0.16, "#FF6A2B"],
-  [0.4, "#FFB238"],
+  [0, "#D9A441"],
+  [0.4, "#D9A441"],
   [0.58, "#7FE0EA"],
   [0.78, "#3FD0E0"],
   [1, "#3FD0E0"],
@@ -66,7 +66,7 @@ export function accentAt(p: number): string {
 /** Color del pulso del bucle: de caliente a frío sin pasar por el hielo. */
 const PULSE_STOPS = [
   [0, "#FF6A2B"],
-  [0.4, "#FFB238"],
+  [0.4, "#D9A441"],
   [0.72, "#7FE0EA"],
   [1, "#3FD0E0"],
 ] as const;

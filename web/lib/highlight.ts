@@ -5,17 +5,17 @@ const theme: ThemeRegistration = {
   name: "coolevolve",
   type: "dark",
   colors: {
-    "editor.background": "#0B111C",
-    "editor.foreground": "#E9EEF2",
+    "editor.background": "#131312",
+    "editor.foreground": "#F2EDE6",
   },
   tokenColors: [
-    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#A9B6C4", fontStyle: "italic" } },
+    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#ABA59C", fontStyle: "italic" } },
     { scope: ["keyword", "storage.type", "storage.modifier", "keyword.operator.logical"], settings: { foreground: "#3FD0E0" } },
     { scope: ["entity.name.function", "support.function", "meta.function-call.generic"], settings: { foreground: "#DFF7FA" } },
-    { scope: ["string", "punctuation.definition.string"], settings: { foreground: "#FFB238" } },
+    { scope: ["string", "punctuation.definition.string"], settings: { foreground: "#D9A441" } },
     { scope: ["constant.numeric", "constant.language"], settings: { foreground: "#7FE0EA" } },
     { scope: ["keyword.operator", "punctuation"], settings: { foreground: "#C3CEDA" } },
-    { scope: ["variable.parameter"], settings: { foreground: "#E9EEF2" } },
+    { scope: ["variable.parameter"], settings: { foreground: "#F2EDE6" } },
   ],
 };
 
@@ -40,7 +40,7 @@ export async function tokenize(code: string): Promise<TokLine[]> {
   return tokens.map((line) =>
     line.map((t) => ({
       c: t.content,
-      color: t.color && t.color.toUpperCase() !== "#E9EEF2" ? t.color : undefined,
+      color: t.color && t.color.toUpperCase() !== "#F2EDE6" ? t.color : undefined,
       i: t.fontStyle === 1 ? true : undefined,
     })),
   );

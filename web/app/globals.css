@@ -7,15 +7,17 @@
 
 /* ───────────────────────── Tokens ───────────────────────── */
 :root {
-  --ink-950: #070b12;
-  --ink-900: #0b111c;
-  --ink-800: #121b2b;
-  --line: #1e2a3d;
-  --text: #e9eef2;
-  --text-dim: #a9b6c4;
+  /* Sistema común (ver .design/DESIGN.md): fondo, tinta, trazo y acento. */
+  --ink-950: #0b0b0b;
+  --ink-900: #131312;
+  --ink-800: #1b1a19;
+  --line: rgba(242, 237, 230, 0.14);
+  --text: #f2ede6;
+  --text-dim: #aba59c;
   --hot-600: #e5481b;
   --hot-500: #ff6a2b;
-  --amber: #ffb238;
+  --amber: #d9a441;
+  --radius: 18px;
   --cool-300: #7fe0ea;
   --cool-400: #3fd0e0;
   --ice: #dff7fa;
@@ -31,11 +33,12 @@
     var(--ice)
   );
 
-  /* Estado térmico de la página: lo actualiza el scroll (ver Telemetry). */
-  --accent: var(--hot-500);
+  /* Estado térmico de la página: lo actualiza el scroll (ver Telemetry).
+     Arranca en el ámbar del sistema y se enfría hacia el cian al final. */
+  --accent: var(--amber);
   --heat: 1;
-  --bg: color-mix(in oklab, var(--ink-950), var(--accent) 3.5%);
-  --rule: color-mix(in oklab, var(--line), var(--accent) 14%);
+  --bg: var(--ink-950);
+  --rule: var(--line);
 
   --gutter: 1.25rem;
   --nav-h: 3.5rem;
@@ -69,8 +72,8 @@
   --color-ice: var(--ice);
   --color-accent: var(--accent);
 
-  --font-display: var(--font-archivo), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-plex), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-syne), "Avenir Next", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-instrument), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
@@ -90,6 +93,7 @@
 
   --radius-*: initial;
   --radius-xs: 2px;
+  --radius-ui: 18px;
 
   --ease-machine: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
@@ -156,8 +160,7 @@ html.lenis body {
 /* ───────────────────────── Tipografía ───────────────────────── */
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: "wdth" 118;
+  font-weight: 700;
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
@@ -188,11 +191,10 @@ html.lenis body {
   text-decoration-color: var(--accent);
 }
 
-/* Titular del hero: el eje wdth pasa de condensado a expandido al cargar. */
+/* Titular del hero: se ensancha al cargar (Syne no tiene eje wdth: se usa transform). */
 .hero-title {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: "wdth" 125;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 0.9;
   font-size: clamp(2.6rem, 11.4vw, 5.25rem);
@@ -206,7 +208,7 @@ html.lenis body {
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Móvil: misma entrada, pero con transform (solo compositor) para no bloquear el hilo principal. */
+  /* Entrada con transform (solo compositor) para no bloquear el hilo principal. */
   .hero-title {
     transform-origin: left center;
     animation: widen-lite 950ms var(--ease-machine) 80ms both;
@@ -214,22 +216,6 @@ html.lenis body {
   .hero-in {
     animation: fade-in 700ms ease-out both;
     animation-delay: calc(650ms + var(--i, 0) * 110ms);
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  /* Escritorio: el eje wdth real de Archivo, de condensado a expandido. */
-  .hero-title {
-    animation: widen 1150ms var(--ease-machine) 120ms both;
-  }
-}
-@keyframes widen {
-  from {
-    font-variation-settings: "wdth" 62;
-    letter-spacing: 0.01em;
-  }
-  to {
-    font-variation-settings: "wdth" 125;
-    letter-spacing: -0.02em;
   }
 }
 @keyframes widen-lite {
@@ -340,8 +326,8 @@ html.lenis body {
   align-items: center;
   gap: 0.5rem;
   border: 1px solid var(--rule);
-  border-radius: 2px;
-  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius);
+  padding: 0.2rem 0.7rem;
   font-family: var(--font-mono);
   font-size: var(--text-label);
   line-height: 1.5;
@@ -375,20 +361,21 @@ html.lenis body {
 
 .panel {
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: color-mix(in oklab, var(--ink-900), transparent 8%);
 }
 
-/* Esquinas de retícula sobre un bloque. */
+/* Esquinas de retícula sobre un bloque: siguen el radio del sistema. */
 .crop {
   position: relative;
+  border-radius: var(--radius);
 }
 .crop::before,
 .crop::after {
   content: "";
   position: absolute;
-  width: 0.75rem;
-  height: 0.75rem;
+  width: var(--radius);
+  height: var(--radius);
   pointer-events: none;
 }
 .crop::before {
@@ -396,12 +383,14 @@ html.lenis body {
   left: -1px;
   border-top: 1px solid var(--accent);
   border-left: 1px solid var(--accent);
+  border-top-left-radius: var(--radius);
 }
 .crop::after {
   bottom: -1px;
   right: -1px;
   border-bottom: 1px solid var(--accent);
   border-right: 1px solid var(--accent);
+  border-bottom-right-radius: var(--radius);
 }
 
 /* ───────────────────────── Código (Shiki) ───────────────────────── */
