@@ -60,6 +60,8 @@ The evaluator is the critical piece, because the agent will exploit whatever it 
 
 ## Run the website
 
+<img src="docs/readme/web.webp" alt="Home page of the CoolEvolve website: the headline AI is running hot next to a wall of server racks coloured from cold to hot, labelled as an illustration and not real data" width="100%">
+
 ```bash
 cd web
 npm ci

@@ -24,6 +24,8 @@ Hoy, en la fase F0, el repo contiene el documento del proyecto y su web; el moto
 
 ## Cómo se ejecuta
 
+<img src="docs/readme/web.webp" alt="Portada de la web de CoolEvolve: el titular «AI is running hot» junto a una pared de racks coloreados de frío a calor, rotulada como ilustración y no como datos reales" width="100%">
+
 Lo único ejecutable por ahora es la web (Next.js, estática, en español en `/` y en inglés en `/en`):
 
 ```bash
