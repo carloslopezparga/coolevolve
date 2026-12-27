@@ -98,7 +98,6 @@ export function StackDiagram({ t }: { t: Content["stack"] }) {
                 role="button"
                 tabIndex={0}
                 aria-pressed={on}
-                aria-label={`${t.nodes[key].name}: ${t.nodes[key].tool}`}
                 onMouseEnter={() => setActive(key)}
                 onFocus={() => setActive(key)}
                 onClick={() => setActive(key)}

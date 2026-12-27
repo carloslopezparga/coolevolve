@@ -22,16 +22,12 @@ Cooling takes 7 to 30 % of a data centre's energy according to the IEA, and up t
 
 CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a simulator scores them, and the best ones breed the next generation. What comes out is a short program that an engineer can read, audit and deploy.
 
-```mermaid
-flowchart LR
-    P["<b>Propose</b><br/>an LLM mutates the<br/>best controllers"] --> S["<b>Simulate</b><br/>Sinergym + EnergyPlus<br/>run the data centre"]
-    S --> E["<b>Score</b><br/>cooling energy +<br/>temperature penalty"]
-    E --> K["<b>Select</b><br/>the best survive,<br/>with some diversity"]
-    K --> P
-    K --> C["A controller<br/>in readable code"]
-```
+1. **Propose.** An LLM mutates the best controllers.
+2. **Simulate.** Sinergym and EnergyPlus run the data centre with each one.
+3. **Score.** Cooling energy, plus a penalty for temperature.
+4. **Select.** The best survive, with some diversity, and the loop starts again.
 
-| | Standard control | Reinforcement learning | CoolEvolve (goal) |
+| What matters | Standard control | Reinforcement learning | CoolEvolve (goal) |
 | --- | --- | --- | --- |
 | Energy | Reference | High savings in simulation | As good as RL, or better |
 | Can you read it? | Yes | No, it is a black box | Yes, it is code |
@@ -52,11 +48,9 @@ The evaluator is the critical piece, because the agent will exploit whatever it 
 
 ## What is in this repository
 
-| Piece | Where | State |
-| --- | --- | --- |
-| Project document: problem, loop, metrics, risks, sources | [`docs/PROJECT.md`](docs/PROJECT.md) | Written (Spanish) |
-| Project website, in Spanish and English | [`web/`](web/) | Runs locally, not published yet |
-| Evolution engine | [`engine/`](engine/) | Empty: planned for F1 |
+- **Project document**, in [`docs/PROJECT.md`](docs/PROJECT.md). Written (Spanish). It holds the problem, loop, metrics, risks, sources.
+- **Project website, in Spanish and English**, in [`web/`](web/). Runs locally, not published yet.
+- **Evolution engine**, in [`engine/`](engine/). Empty: planned for F1.
 
 ## Run the website
 
