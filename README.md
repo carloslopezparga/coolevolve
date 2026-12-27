@@ -27,24 +27,24 @@ CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a
 3. **Score.** Cooling energy, plus a penalty for temperature.
 4. **Select.** The best survive, with some diversity, and the loop starts again.
 
-| What matters | Standard control | Reinforcement learning | CoolEvolve (goal) |
-| --- | --- | --- | --- |
-| Energy | Reference | High savings in simulation | As good as RL, or better |
-| Can you read it? | Yes | No, it is a black box | Yes, it is code |
-| Simulations needed | Few | Thousands of episodes | Fewer (to be measured) |
+How it compares with what exists:
+
+- **Standard control** is the reference for energy. It can be read, and it needs few simulations.
+- **Reinforcement learning** saves a lot in simulation, but it takes thousands of episodes and ends up as a black box.
+- **CoolEvolve** aims at the same savings or better, in code that can be read and with fewer simulations. That is still to be measured.
 
 The evaluator is the critical piece, because the agent will exploit whatever it measures. The design has hard temperature limits, hidden test episodes, unseen climates and loads, sandboxed execution and a manual review of the winner.
 
 ## Roadmap
 
-| Phase | Dates | What |
-| --- | --- | --- |
-| **F0 · Groundwork** (current) | Oct–Nov 2026 | Reproduce a ShinkaEvolve example, run Sinergym |
-| F1 · MVP | Dec 2026–Feb 2027 | Baselines (default control, PPO, SAC) and the first evolved controller |
-| F2 · Rigour | Mar–Jun 2027 | Several climates and loads |
-| F3 · Paper | Jun–Aug 2027 | Workshop submission |
-| F4 · Pilot | Sep–Dec 2027 | Pilot with a real digital twin |
-| F5 · Thesis | Jan–Jun 2028 | Write-up and defence |
+| Phase | What |
+| --- | --- |
+| **F0 · Groundwork** (current)<br>Oct–Nov 2026 | Reproduce a ShinkaEvolve example, run Sinergym |
+| F1 · MVP<br>Dec 2026–Feb 2027 | Baselines (default control, PPO, SAC) and the first evolved controller |
+| F2 · Rigour<br>Mar–Jun 2027 | Several climates and loads |
+| F3 · Paper<br>Jun–Aug 2027 | Workshop submission |
+| F4 · Pilot<br>Sep–Dec 2027 | Pilot with a real digital twin |
+| F5 · Thesis<br>Jan–Jun 2028 | Write-up and defence |
 
 ## What is in this repository
 
