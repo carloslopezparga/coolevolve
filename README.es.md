@@ -47,12 +47,10 @@ En Vercel: **Add New → Project**, importar `coolevolve`, **Root Directory: `we
 
 ## Arquitectura
 
-| Pieza | Ruta | Estado |
-|---|---|---|
-| Documento del proyecto: problema, bucle, métricas, riesgos y fuentes | [`docs/PROJECT.md`](docs/PROJECT.md) | Escrito |
-| Web del proyecto: Next.js, Tailwind, Motion y Shiki; textos en `web/content/` | [`web/`](web/) | Funciona en local |
-| Motor evolutivo: LLM que propone, Sinergym + EnergyPlus que simulan, evaluador que puntúa y selección | [`engine/`](engine/) | Vacío; previsto en F1 |
-| Sistema de diseño: tokens, reglas y generador del hero | [`.design/`](.design/) | Escrito |
+- **Documento del proyecto**, en [`docs/PROJECT.md`](docs/PROJECT.md). Escrito. Problema, bucle, métricas, riesgos y fuentes.
+- **Web del proyecto**, en [`web/`](web/). Funciona en local. Next.js, Tailwind, Motion y Shiki; textos en `web/content/`.
+- **Motor evolutivo**, en [`engine/`](engine/). Vacío; previsto en F1. LLM que propone, Sinergym + EnergyPlus que simulan, evaluador que puntúa y selección.
+- **Sistema de diseño**, en [`.design/`](.design/). Escrito. Tokens, reglas y generador del hero.
 
 El diseño previsto del motor (herramientas, evaluador y baselines) está en las secciones 3 y 6 de [`docs/PROJECT.md`](docs/PROJECT.md).
 

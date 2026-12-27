@@ -31,7 +31,7 @@ flowchart LR
     K --> C["A controller<br/>in readable code"]
 ```
 
-| | Standard control | Reinforcement learning | CoolEvolve (goal) |
+| What matters | Standard control | Reinforcement learning | CoolEvolve (goal) |
 | --- | --- | --- | --- |
 | Energy | Reference | High savings in simulation | As good as RL, or better |
 | Can you read it? | Yes | No, it is a black box | Yes, it is code |
@@ -52,11 +52,9 @@ The evaluator is the critical piece, because the agent will exploit whatever it 
 
 ## What is in this repository
 
-| Piece | Where | State |
-| --- | --- | --- |
-| Project document: problem, loop, metrics, risks, sources | [`docs/PROJECT.md`](docs/PROJECT.md) | Written (Spanish) |
-| Project website, in Spanish and English | [`web/`](web/) | Runs locally, not published yet |
-| Evolution engine | [`engine/`](engine/) | Empty: planned for F1 |
+- **Project document**, in [`docs/PROJECT.md`](docs/PROJECT.md). Written (Spanish). It holds the problem, loop, metrics, risks, sources.
+- **Project website, in Spanish and English**, in [`web/`](web/). Runs locally, not published yet.
+- **Evolution engine**, in [`engine/`](engine/). Empty: planned for F1.
 
 ## Run the website
 
