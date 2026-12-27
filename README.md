@@ -1,58 +1,84 @@
-<p align="center">
-<img src="docs/hero.svg" width="100%" alt="coolevolve. Planned: an LLM that evolves readable control code for data-centre cooling. Phase F0, in development: no engine code or results yet.">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="docs/readme/banner-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/banner-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.avif">
+  <source type="image/avif" srcset="docs/readme/banner-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="A small data hall: cyan beads of cold air run along the floor into the server racks and come out orange, up to the fans of the cooling unit; in front, a page of controller code.">
+</picture>
 
-![status: en desarrollo](https://img.shields.io/badge/status-en%20desarrollo-d9a441?style=flat-square&labelColor=0b0b0b)
-![fase: F0](https://img.shields.io/badge/fase-F0-d9a441?style=flat-square&labelColor=0b0b0b)
+# CoolEvolve
 
-## Qué es
+**An AI agent that writes, tests and evolves control code you can read. First mission: cooling data centres.**
 
-CoolEvolve es un TFG (ETSII-UPM) para que un LLM escriba y evolucione controladores de refrigeración de centros de datos en Python, puntuados por un simulador (Sinergym + EnergyPlus).
-El objetivo es un controlador en código legible y auditable que gaste menos energía de refrigeración que el control estándar.
-Hoy, en la fase F0, el repo contiene el documento del proyecto y su web; el motor evolutivo (`engine/`) todavía no está escrito.
+[Project document](docs/PROJECT.md) (Spanish) &nbsp;·&nbsp; [Versión en español](README.es.md)
 
-## Cómo se ejecuta
+> [!NOTE]
+> **In development, phase F0.** The project document and its website are written. The evolution engine is not, so there are no results yet: everything below describes the design. The picture is an illustration of the idea, not a simulation.
 
-Lo único ejecutable por ahora es la web (Next.js, estática, en español en `/` y en inglés en `/en`):
+## The idea
+
+Cooling takes 7 to 30 % of a data centre's energy according to the IEA, and up to 55 % according to the IIR ([sources](docs/PROJECT.md#14-fuentes)). It is usually run by fixed rules; research has tried reinforcement learning, which saves energy but leaves a network that nobody can read.
+
+CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a simulator scores them, and the best ones breed the next generation. What comes out is a short program that an engineer can read, audit and deploy.
+
+```mermaid
+flowchart LR
+    P["<b>Propose</b><br/>an LLM mutates the<br/>best controllers"] --> S["<b>Simulate</b><br/>Sinergym + EnergyPlus<br/>run the data centre"]
+    S --> E["<b>Score</b><br/>cooling energy +<br/>temperature penalty"]
+    E --> K["<b>Select</b><br/>the best survive,<br/>with some diversity"]
+    K --> P
+    K --> C["A controller<br/>in readable code"]
+```
+
+| | Standard control | Reinforcement learning | CoolEvolve (goal) |
+| --- | --- | --- | --- |
+| Energy | Reference | High savings in simulation | As good as RL, or better |
+| Can you read it? | Yes | No, it is a black box | Yes, it is code |
+| Simulations needed | Few | Thousands of episodes | Fewer (to be measured) |
+
+The evaluator is the critical piece, because the agent will exploit whatever it measures. The design has hard temperature limits, hidden test episodes, unseen climates and loads, sandboxed execution and a manual review of the winner.
+
+## Roadmap
+
+| Phase | Dates | What |
+| --- | --- | --- |
+| **F0 · Groundwork** (current) | Oct–Nov 2026 | Reproduce a ShinkaEvolve example, run Sinergym |
+| F1 · MVP | Dec 2026–Feb 2027 | Baselines (default control, PPO, SAC) and the first evolved controller |
+| F2 · Rigour | Mar–Jun 2027 | Several climates and loads |
+| F3 · Paper | Jun–Aug 2027 | Workshop submission |
+| F4 · Pilot | Sep–Dec 2027 | Pilot with a real digital twin |
+| F5 · Thesis | Jan–Jun 2028 | Write-up and defence |
+
+## What is in this repository
+
+| Piece | Where | State |
+| --- | --- | --- |
+| Project document: problem, loop, metrics, risks, sources | [`docs/PROJECT.md`](docs/PROJECT.md) | Written (Spanish) |
+| Project website, in Spanish and English | [`web/`](web/) | Runs locally, not published yet |
+| Evolution engine | [`engine/`](engine/) | Empty: planned for F1 |
+
+## Run the website
 
 ```bash
 cd web
 npm ci
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000 (Spanish) · /en (English)
 ```
 
-Comprobaciones, desde `web/`:
+`npm run lint` and `npm run build` are the checks. Its charts are labelled as illustrative.
 
-```bash
-npm run lint
-npm run build
-```
+<details>
+<summary>Deploying it</summary>
 
-Para regenerar el hero de este README, consulta [`.design/README.md`](.design/README.md).
+On Vercel: **Add New → Project**, import `coolevolve`, set **Root Directory** to `web` and deploy. The site works out its public URL from the deployment; with your own domain, set `NEXT_PUBLIC_SITE_URL`.
 
-### Despliegue
+</details>
 
-En Vercel: **Add New → Project**, importar `coolevolve`, **Root Directory: `web`** y **Deploy**. A partir de ahí, cada push a `main` se despliega solo. La web calcula su URL pública a partir del despliegue de Vercel; con un dominio propio, define `NEXT_PUBLIC_SITE_URL`. La web aún no está publicada.
+## License
 
-## Arquitectura
+There is no licence file yet, so all rights are reserved for now. The fonts in `web/assets/fonts/` keep their own (SIL OFL 1.1).
 
-| Pieza | Ruta | Estado |
-|---|---|---|
-| Documento del proyecto: problema, bucle, métricas, riesgos y fuentes | [`docs/PROJECT.md`](docs/PROJECT.md) | Escrito |
-| Web del proyecto: Next.js, Tailwind, Motion y Shiki; textos en `web/content/` | [`web/`](web/) | Funciona en local |
-| Motor evolutivo: LLM que propone, Sinergym + EnergyPlus que simulan, evaluador que puntúa y selección | [`engine/`](engine/) | Vacío; previsto en F1 |
-| Sistema de diseño: tokens, reglas y generador del hero | [`.design/`](.design/) | Escrito |
+---
 
-El diseño previsto del motor (herramientas, evaluador y baselines) está en las secciones 3 y 6 de [`docs/PROJECT.md`](docs/PROJECT.md).
-
-## Resultados
-
-Todavía no hay. Lo dice el propio [`docs/PROJECT.md`](docs/PROJECT.md): «Todavía no hay resultados publicados: las cifras de este documento describen el problema y los objetivos, no logros conseguidos». Las visualizaciones de la web llevan la etiqueta «ilustrativo».
-
-## Licencia
-
-El repositorio no tiene archivo de licencia: todavía no se ha elegido una. Las fuentes de `web/assets/fonts/` tienen la suya propia (SIL OFL 1.1, en los `OFL-*.txt` de esa carpeta).
-
-## Autor
-
-**Carlos López Parga**, estudiante de Ingeniería en Tecnologías Industriales en la ETSII-UPM (Madrid): [GitHub](https://github.com/carloslopezparga) · [LinkedIn](https://linkedin.com/in/carloslopezparga)
+<sub>Final-year project of <a href="https://github.com/carloslopezparga">Carlos López Parga</a> at ETSII-UPM, Madrid · <a href="https://www.linkedin.com/in/carloslopezparga">LinkedIn</a> · the picture is a <a href="https://github.com/carloslopezparga/carloslopezparga/tree/main/scripts/blender">Blender scene written in Python</a></sub>
