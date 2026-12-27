@@ -22,14 +22,10 @@ Cooling takes 7 to 30 % of a data centre's energy according to the IEA, and up t
 
 CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a simulator scores them, and the best ones breed the next generation. What comes out is a short program that an engineer can read, audit and deploy.
 
-```mermaid
-flowchart LR
-    P["<b>Propose</b><br/>an LLM mutates the<br/>best controllers"] --> S["<b>Simulate</b><br/>Sinergym + EnergyPlus<br/>run the data centre"]
-    S --> E["<b>Score</b><br/>cooling energy +<br/>temperature penalty"]
-    E --> K["<b>Select</b><br/>the best survive,<br/>with some diversity"]
-    K --> P
-    K --> C["A controller<br/>in readable code"]
-```
+1. **Propose.** An LLM mutates the best controllers.
+2. **Simulate.** Sinergym and EnergyPlus run the data centre with each one.
+3. **Score.** Cooling energy, plus a penalty for temperature.
+4. **Select.** The best survive, with some diversity, and the loop starts again.
 
 | What matters | Standard control | Reinforcement learning | CoolEvolve (goal) |
 | --- | --- | --- | --- |
