@@ -9,10 +9,10 @@ La web de CoolEvolve: una página de un solo scroll que se enfría mientras lees
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build
-npm run lint
+npm run dev
 ```
+
+Se abre en `http://localhost:3000`. `npm run build` y `npm run lint` son las comprobaciones.
 
 ## Notas
 
