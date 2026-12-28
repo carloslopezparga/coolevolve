@@ -2,6 +2,8 @@
 
 **Un agente de IA que descubre algoritmos de control industrial. Primera misión: enfriar la infraestructura de la IA.**
 
+[English version](PROJECT.en.md) &nbsp;·&nbsp; [← README](../README.es.md)
+
 > **Estado:** en desarrollo (fase F0, noviembre de 2026). Proyecto de TFG del Grado en Ingeniería en Tecnologías Industriales (ETSII-UPM) con vocación de startup. Todavía no hay resultados publicados: las cifras de este documento describen el problema y los objetivos, no logros conseguidos.
 
 ---
@@ -80,6 +82,8 @@ def controller(obs):
     margin = 0.8 if load > 0.75 else 0.0
     return {"cooling_setpoint": round(25.5 - margin, 1), "heating_setpoint": 18.0}
 ```
+
+En el navegador se puede [evolucionar un controlador de juguete](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona). Allí los cambios los propone el azar en vez de un LLM, y la sala es un balance de calor en vez de EnergyPlus.
 
 ---
 
@@ -217,7 +221,6 @@ Cambias el evaluador, cambias de industria:
 
 - GitHub: [github.com/carloslopezparga](https://github.com/carloslopezparga)
 - LinkedIn: [linkedin.com/in/carloslopezparga](https://linkedin.com/in/carloslopezparga)
-- Email: [opcional]
 
 ---
 
