@@ -19,14 +19,14 @@ CoolEvolve es un agente que **escribe, prueba y evoluciona controladores en cód
 
 ## 2. El problema: la IA tiene un problema de energía
 
-| Dato | Cifra | Fuente |
-|---|---|---|
-| Consumo eléctrico de los centros de datos en 2024 | ~415 TWh, cerca del 1,5 % de la electricidad mundial | IEA, *Energy and AI* (2025) |
-| Previsión para 2030 | ~945 TWh, algo más que todo Japón hoy | IEA, *Energy and AI* (2025) |
-| Centros de datos optimizados para IA | Su consumo se multiplicará por más de 4 de aquí a 2030 | IEA, *Energy and AI* (2025) |
-| Peso de la refrigeración | 30–55 % de la energía de un centro de datos (IIR); 7–30 % según la IEA, en función de la eficiencia | IIR · IEA |
-| Precedente | Google recortó un 40 % la energía de refrigeración de sus centros de datos con IA | Technology Magazine (2025) |
-| Siguiente mercado | La climatización (HVAC) supone más de la mitad de la demanda energética de los edificios en países desarrollados | arXiv 2601.23225 |
+| Dato | Cifra |
+| --- | --- |
+| Consumo eléctrico de los centros de datos en 2024 | ~415 TWh, cerca del 1,5 % de la electricidad mundial<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Previsión para 2030 | ~945 TWh, algo más que todo Japón hoy<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Centros de datos optimizados para IA | Su consumo se multiplicará por más de 4 de aquí a 2030<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Peso de la refrigeración | 30–55 % de la energía de un centro de datos (IIR); 7–30 % según la IEA, en función de la eficiencia<br><sub>IIR · IEA</sub> |
+| Precedente | Google recortó un 40 % la energía de refrigeración de sus centros de datos con IA<br><sub>Technology Magazine (2025)</sub> |
+| Siguiente mercado | La climatización (HVAC) supone más de la mitad de la demanda energética de los edificios en países desarrollados<br><sub>arXiv 2601.23225</sub> |
 
 **Mensaje clave:** cada punto de ahorro en refrigeración es dinero recurrente para el operador y menos emisiones.
 
@@ -47,7 +47,8 @@ CoolEvolve es un agente que **escribe, prueba y evoluciona controladores en cód
 poblacion = [controlador_base]
 
 for generacion in range(N):
-    padres = seleccionar(poblacion, k=4)              # los mejores + diversidad
+    # los mejores, más diversidad
+    padres = seleccionar(poblacion, k=4)
     hijo = llm.mutar(padres, contexto=informe_errores)
     resultado = simulador.ejecutar(hijo, episodio="semana_tipo")
     puntuacion = energia(resultado) + penalizacion_termica(resultado)
@@ -89,13 +90,13 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 
 ## 4. El diferencial: código legible, no caja negra
 
-| Criterio | Control estándar | RL (PPO / SAC) | **CoolEvolve** |
-|---|---|---|---|
-| Ahorro energético | Referencia | Alto en simulación | **Objetivo: igual o mejor que RL** |
-| Interpretabilidad | Total | Caja negra | **Código legible** |
-| Ensayos necesarios | Pocos | Miles de episodios, cada uno un año simulado | **Menos (a medir)** |
-| Despliegue en sistemas existentes | Directo | Difícil | **Directo: es código** |
-| Confianza del operador | Alta | Baja | **Alta: auditable** |
+| Criterio | Cómo queda cada uno |
+| --- | --- |
+| Ahorro energético | *Control estándar:* referencia<br>*RL:* alto en simulación<br>**CoolEvolve:** igual o mejor que RL (el objetivo) |
+| Interpretabilidad | *Control estándar:* total<br>*RL:* caja negra<br>**CoolEvolve:** código legible |
+| Ensayos necesarios | *Control estándar:* pocos<br>*RL:* miles de episodios, cada uno un año simulado<br>**CoolEvolve:** menos (a medir) |
+| Despliegue en sistemas existentes | *Control estándar:* directo<br>*RL:* difícil<br>**CoolEvolve:** directo, porque es código |
+| Confianza del operador | *Control estándar:* alta<br>*RL:* baja<br>**CoolEvolve:** alta, porque se puede auditar |
 
 **Objetivo del TFG:** igualar o superar al RL en ahorro, con menos simulaciones y un resultado que un ingeniero pueda leer.
 
@@ -135,26 +136,26 @@ El agente optimiza lo que mide el evaluador, así que tiene que ser imposible de
 
 ## 7. Métricas de éxito
 
-| Métrica | Qué mide | Objetivo |
-|---|---|---|
-| Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym | [por definir] |
-| Violaciones térmicas | Tiempo con temperatura fuera de rango | No peor que el baseline |
-| Eficiencia muestral | Simulaciones necesarias frente a PPO y SAC | Menos |
-| Generalización | Rendimiento en climas y cargas no vistos | Sin caída grave |
-| Interpretabilidad | Tamaño y claridad del controlador final | Legible por un ingeniero sin ayuda |
+| Métrica | Qué mide |
+| --- | --- |
+| Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym<br>*Objetivo:* [por definir] |
+| Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline |
+| Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos |
+| Generalización | Rendimiento en climas y cargas no vistos<br>*Objetivo:* sin caída grave |
+| Interpretabilidad | Tamaño y claridad del controlador final<br>*Objetivo:* legible por un ingeniero sin ayuda |
 
 ---
 
 ## 8. Hoja de ruta
 
-| Fase | Fechas | Qué |
-|---|---|---|
-| **F0 · Base técnica** *(ahora)* | Oct–nov 2026 | Python a fondo, reproducir un ejemplo de ShinkaEvolve y ejecutar Sinergym |
-| **F1 · MVP** | Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público |
-| **F2 · Rigor** | Mar–jun 2027 | Tutor y cotutor, varios climas y cargas, competición actúaupm y post técnico |
-| **F3 · Paper** | Jun–ago 2027 | Envío a un workshop de NeurIPS o ICLR y primeras charlas con operadores |
-| **F4 · Piloto** | Sep–dic 2027 | Piloto con un gemelo digital real |
-| **F5 · TFG y lanzamiento** | Ene–jun 2028 | Memoria, defensa y solicitud a Y Combinator |
+| Fase | Qué |
+| --- | --- |
+| **F0 · Base técnica** *(ahora)*<br>Oct–nov 2026 | Python a fondo, reproducir un ejemplo de ShinkaEvolve y ejecutar Sinergym |
+| **F1 · MVP**<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público |
+| **F2 · Rigor**<br>Mar–jun 2027 | Tutor y cotutor, varios climas y cargas, competición actúaupm y post técnico |
+| **F3 · Paper**<br>Jun–ago 2027 | Envío a un workshop de NeurIPS o ICLR y primeras charlas con operadores |
+| **F4 · Piloto**<br>Sep–dic 2027 | Piloto con un gemelo digital real |
+| **F5 · TFG y lanzamiento**<br>Ene–jun 2028 | Memoria, defensa y solicitud a Y Combinator |
 
 ---
 

@@ -19,14 +19,14 @@ CoolEvolve is an agent that **writes, tests and evolves controllers as code**, s
 
 ## 2. The problem: AI has an energy problem
 
-| What | Figure | Source |
-|---|---|---|
-| Electricity used by data centres in 2024 | ~415 TWh, about 1.5% of the world's electricity | IEA, *Energy and AI* (2025) |
-| Forecast for 2030 | ~945 TWh, slightly more than all of Japan today | IEA, *Energy and AI* (2025) |
-| Data centres built for AI | Their consumption will grow more than fourfold by 2030 | IEA, *Energy and AI* (2025) |
-| Cooling's share | 30–55% of a data centre's energy (IIR); 7–30% according to the IEA, depending on how efficient it is | IIR · IEA |
-| Precedent | Google cut the cooling energy of its data centres by 40% with AI | Technology Magazine (2025) |
-| Next market | Heating, ventilation and air conditioning (HVAC) is more than half of the energy demand of buildings in developed countries | arXiv 2601.23225 |
+| What | Figure |
+| --- | --- |
+| Electricity used by data centres in 2024 | ~415 TWh, about 1.5% of the world's electricity<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Forecast for 2030 | ~945 TWh, slightly more than all of Japan today<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Data centres built for AI | Their consumption will grow more than fourfold by 2030<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Cooling's share | 30–55% of a data centre's energy (IIR); 7–30% according to the IEA, depending on how efficient it is<br><sub>IIR · IEA</sub> |
+| Precedent | Google cut the cooling energy of its data centres by 40% with AI<br><sub>Technology Magazine (2025)</sub> |
+| Next market | Heating, ventilation and air conditioning (HVAC) is more than half of the energy demand of buildings in developed countries<br><sub>arXiv 2601.23225</sub> |
 
 **The message:** every point saved in cooling is recurring money for the operator and fewer emissions.
 
@@ -47,7 +47,8 @@ CoolEvolve is an agent that **writes, tests and evolves controllers as code**, s
 population = [base_controller]
 
 for generation in range(N):
-    parents = select(population, k=4)                 # the best ones + diversity
+    # the best ones, plus diversity
+    parents = select(population, k=4)
     child = llm.mutate(parents, context=error_report)
     result = simulator.run(child, episode="typical_week")
     score = energy(result) + thermal_penalty(result)
@@ -89,13 +90,13 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 
 ## 4. The difference: readable code, not a black box
 
-| Criterion | Standard control | RL (PPO / SAC) | **CoolEvolve** |
-|---|---|---|---|
-| Energy savings | The reference | High in simulation | **Goal: as good as RL, or better** |
-| Interpretability | Full | Black box | **Readable code** |
-| Trials needed | Few | Thousands of episodes, each one a simulated year | **Fewer (to be measured)** |
-| Deployment in existing systems | Direct | Hard | **Direct: it is code** |
-| Trust of the operator | High | Low | **High: it can be audited** |
+| Criterion | How each one does |
+| --- | --- |
+| Energy savings | *Standard control:* the reference<br>*RL:* high in simulation<br>**CoolEvolve:** as good as RL, or better (the goal) |
+| Interpretability | *Standard control:* full<br>*RL:* black box<br>**CoolEvolve:** readable code |
+| Trials needed | *Standard control:* few<br>*RL:* thousands of episodes, each one a simulated year<br>**CoolEvolve:** fewer (to be measured) |
+| Deployment in existing systems | *Standard control:* direct<br>*RL:* hard<br>**CoolEvolve:** direct, because it is code |
+| Trust of the operator | *Standard control:* high<br>*RL:* low<br>**CoolEvolve:** high, because it can be audited |
 
 **Goal of the thesis:** to match or beat RL in savings, with fewer simulations and a result that an engineer can read.
 
@@ -135,26 +136,26 @@ The agent optimises whatever the evaluator measures, so it has to be impossible 
 
 ## 7. Measures of success
 
-| Measure | What it tells | Goal |
-|---|---|---|
-| Cooling energy saved | Against Sinergym's default control | [to be defined] |
-| Thermal violations | Time with the temperature out of range | No worse than the baseline |
-| Sample efficiency | Simulations needed, against PPO and SAC | Fewer |
-| Generalisation | Performance in climates and loads it has not seen | No serious drop |
-| Interpretability | Size and clarity of the final controller | An engineer can read it without help |
+| Measure | What it tells |
+| --- | --- |
+| Cooling energy saved | Against Sinergym's default control<br>*Goal:* [to be defined] |
+| Thermal violations | Time with the temperature out of range<br>*Goal:* no worse than the baseline |
+| Sample efficiency | Simulations needed, against PPO and SAC<br>*Goal:* fewer |
+| Generalisation | Performance in climates and loads it has not seen<br>*Goal:* no serious drop |
+| Interpretability | Size and clarity of the final controller<br>*Goal:* an engineer can read it without help |
 
 ---
 
 ## 8. Roadmap
 
-| Phase | Dates | What |
-|---|---|---|
-| **F0 · Groundwork** *(now)* | Oct–Nov 2026 | Python in depth, reproduce a ShinkaEvolve example and run Sinergym |
-| **F1 · MVP** | Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository |
-| **F2 · Rigour** | Mar–Jun 2027 | Supervisor and co-supervisor, several climates and loads, the actúaupm competition and a technical post |
-| **F3 · Paper** | Jun–Aug 2027 | Submission to a NeurIPS or ICLR workshop and first talks with operators |
-| **F4 · Pilot** | Sep–Dec 2027 | Pilot with a real digital twin |
-| **F5 · Thesis and launch** | Jan–Jun 2028 | Write-up, defence and application to Y Combinator |
+| Phase | What |
+| --- | --- |
+| **F0 · Groundwork** *(now)*<br>Oct–Nov 2026 | Python in depth, reproduce a ShinkaEvolve example and run Sinergym |
+| **F1 · MVP**<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository |
+| **F2 · Rigour**<br>Mar–Jun 2027 | Supervisor and co-supervisor, several climates and loads, the actúaupm competition and a technical post |
+| **F3 · Paper**<br>Jun–Aug 2027 | Submission to a NeurIPS or ICLR workshop and first talks with operators |
+| **F4 · Pilot**<br>Sep–Dec 2027 | Pilot with a real digital twin |
+| **F5 · Thesis and launch**<br>Jan–Jun 2028 | Write-up, defence and application to Y Combinator |
 
 ---
 
