@@ -57,8 +57,10 @@ Lo único ejecutable por ahora es la web (Next.js, estática, en español en `/`
 ```bash
 cd web
 npm ci
-npm run dev      # http://localhost:3000
+npm run dev
 ```
+
+Se abre en `http://localhost:3000`.
 
 Comprobaciones, desde `web/`:
 
