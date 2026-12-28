@@ -26,6 +26,28 @@ CoolEvolve es un TFG (ETSII-UPM) para que un LLM escriba y evolucione controlado
 El objetivo es un controlador en código legible y auditable que gaste menos energía de refrigeración que el control estándar.
 Hoy, en la fase F0, el repo contiene el documento del proyecto y su web; el motor evolutivo (`engine/`) todavía no está escrito.
 
+## Prueba el bucle
+
+Hay una versión de juguete en el navegador: **[evoluciona uno](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona)**. Los cambios los propone el azar en vez de un LLM y la sala es un balance de calor en vez de EnergyPlus, así que lo que ahorra no dice nada del proyecto.
+
+<p>
+<a href="https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/readme/evolve-tall-es.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/evolve-wide-es.webp">
+  <source type="image/avif" media="(max-width: 600px)" srcset="docs/readme/evolve-tall-es.avif">
+  <source type="image/avif" srcset="docs/readme/evolve-wide-es.avif">
+  <source media="(max-width: 600px)" srcset="docs/readme/evolve-tall-es.webp">
+  <img src="docs/readme/evolve-wide-es.webp" width="100%" alt="Una evolución del juguete: 40 generaciones de puntos, uno por programa. El mejor gasta menos cada vez, los naranjas que se calientan de más se tiran y al lado el código del ganador crece hasta tres reglas que se leen.">
+</picture>
+</a>
+</p>
+
+Lo que sí enseña es por qué el evaluador es la pieza crítica:
+
+- **Sin el límite de temperatura,** el ganador deja los servidores a 35 °C.
+- **Sin días ocultos,** nadie se daría cuenta de que casi la mitad de los ganadores fallan en una ola de calor que no habían visto.
+
 ## Cómo se ejecuta
 
 <img src="docs/readme/web.webp" alt="Portada de la web de CoolEvolve: el titular «AI is running hot» junto a una pared de racks coloreados de frío a calor, rotulada como ilustración y no como datos reales" width="100%">

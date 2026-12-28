@@ -39,6 +39,28 @@ How it compares with what exists:
 
 The evaluator is the critical piece, because the agent will exploit whatever it measures. The design has hard temperature limits, hidden test episodes, unseen climates and loads, sandboxed execution and a manual review of the winner.
 
+## Try the loop
+
+A toy version runs in the browser: **[evolve one yourself](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona)**. Chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus, so its savings say nothing about the real one.
+
+<p>
+<a href="https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/readme/evolve-tall-en.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/evolve-wide-en.webp">
+  <source type="image/avif" media="(max-width: 600px)" srcset="docs/readme/evolve-tall-en.avif">
+  <source type="image/avif" srcset="docs/readme/evolve-wide-en.avif">
+  <source media="(max-width: 600px)" srcset="docs/readme/evolve-tall-en.webp">
+  <img src="docs/readme/evolve-wide-en.webp" width="100%" alt="A run of the toy: 40 generations of dots, one per program. The best one uses less energy each time, the orange ones that get too hot are thrown away, and next to it the code of the winner grows into three readable rules.">
+</picture>
+</a>
+</p>
+
+What it does show is why the evaluator is the critical piece:
+
+- **Without the temperature limit,** the winner leaves the servers at 35 °C.
+- **Without hidden days,** nobody would notice that almost half of the winners fail in a heatwave they had never seen.
+
 ## Roadmap
 
 | Phase | What |
