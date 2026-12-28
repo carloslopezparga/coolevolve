@@ -19,14 +19,14 @@ CoolEvolve es un agente que **escribe, prueba y evoluciona controladores en cód
 
 ## 2. El problema: la IA tiene un problema de energía
 
-| Dato | Cifra | Fuente |
-|---|---|---|
-| Consumo eléctrico de los centros de datos en 2024 | ~415 TWh, cerca del 1,5 % de la electricidad mundial | IEA, *Energy and AI* (2025) |
-| Previsión para 2030 | ~945 TWh, algo más que todo Japón hoy | IEA, *Energy and AI* (2025) |
-| Centros de datos optimizados para IA | Su consumo se multiplicará por más de 4 de aquí a 2030 | IEA, *Energy and AI* (2025) |
-| Peso de la refrigeración | 30–55 % de la energía de un centro de datos (IIR); 7–30 % según la IEA, en función de la eficiencia | IIR · IEA |
-| Precedente | Google recortó un 40 % la energía de refrigeración de sus centros de datos con IA | Technology Magazine (2025) |
-| Siguiente mercado | La climatización (HVAC) supone más de la mitad de la demanda energética de los edificios en países desarrollados | arXiv 2601.23225 |
+| Dato | Cifra |
+| --- | --- |
+| Consumo eléctrico de los centros de datos en 2024 | ~415 TWh, cerca del 1,5 % de la electricidad mundial<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Previsión para 2030 | ~945 TWh, algo más que todo Japón hoy<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Centros de datos optimizados para IA | Su consumo se multiplicará por más de 4 de aquí a 2030<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Peso de la refrigeración | 30–55 % de la energía de un centro de datos (IIR); 7–30 % según la IEA, en función de la eficiencia<br><sub>IIR · IEA</sub> |
+| Precedente | Google recortó un 40 % la energía de refrigeración de sus centros de datos con IA<br><sub>Technology Magazine (2025)</sub> |
+| Siguiente mercado | La climatización (HVAC) supone más de la mitad de la demanda energética de los edificios en países desarrollados<br><sub>arXiv 2601.23225</sub> |
 
 **Mensaje clave:** cada punto de ahorro en refrigeración es dinero recurrente para el operador y menos emisiones.
 
@@ -47,7 +47,8 @@ CoolEvolve es un agente que **escribe, prueba y evoluciona controladores en cód
 poblacion = [controlador_base]
 
 for generacion in range(N):
-    padres = seleccionar(poblacion, k=4)              # los mejores + diversidad
+    # los mejores, más diversidad
+    padres = seleccionar(poblacion, k=4)
     hijo = llm.mutar(padres, contexto=informe_errores)
     resultado = simulador.ejecutar(hijo, episodio="semana_tipo")
     puntuacion = energia(resultado) + penalizacion_termica(resultado)

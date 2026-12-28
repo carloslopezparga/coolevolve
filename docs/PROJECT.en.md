@@ -19,14 +19,14 @@ CoolEvolve is an agent that **writes, tests and evolves controllers as code**, s
 
 ## 2. The problem: AI has an energy problem
 
-| What | Figure | Source |
-|---|---|---|
-| Electricity used by data centres in 2024 | ~415 TWh, about 1.5% of the world's electricity | IEA, *Energy and AI* (2025) |
-| Forecast for 2030 | ~945 TWh, slightly more than all of Japan today | IEA, *Energy and AI* (2025) |
-| Data centres built for AI | Their consumption will grow more than fourfold by 2030 | IEA, *Energy and AI* (2025) |
-| Cooling's share | 30–55% of a data centre's energy (IIR); 7–30% according to the IEA, depending on how efficient it is | IIR · IEA |
-| Precedent | Google cut the cooling energy of its data centres by 40% with AI | Technology Magazine (2025) |
-| Next market | Heating, ventilation and air conditioning (HVAC) is more than half of the energy demand of buildings in developed countries | arXiv 2601.23225 |
+| What | Figure |
+| --- | --- |
+| Electricity used by data centres in 2024 | ~415 TWh, about 1.5% of the world's electricity<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Forecast for 2030 | ~945 TWh, slightly more than all of Japan today<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Data centres built for AI | Their consumption will grow more than fourfold by 2030<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Cooling's share | 30–55% of a data centre's energy (IIR); 7–30% according to the IEA, depending on how efficient it is<br><sub>IIR · IEA</sub> |
+| Precedent | Google cut the cooling energy of its data centres by 40% with AI<br><sub>Technology Magazine (2025)</sub> |
+| Next market | Heating, ventilation and air conditioning (HVAC) is more than half of the energy demand of buildings in developed countries<br><sub>arXiv 2601.23225</sub> |
 
 **The message:** every point saved in cooling is recurring money for the operator and fewer emissions.
 
@@ -47,7 +47,8 @@ CoolEvolve is an agent that **writes, tests and evolves controllers as code**, s
 population = [base_controller]
 
 for generation in range(N):
-    parents = select(population, k=4)                 # the best ones + diversity
+    # the best ones, plus diversity
+    parents = select(population, k=4)
     child = llm.mutate(parents, context=error_report)
     result = simulator.run(child, episode="typical_week")
     score = energy(result) + thermal_penalty(result)
