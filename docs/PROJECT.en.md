@@ -23,7 +23,7 @@ CoolEvolve is an agent that **writes, tests and evolves controllers as code**, s
 | --- | --- |
 | Electricity used by data centres in 2024 | ~415 TWh, about 1.5% of the world's electricity<br><sub>IEA, *Energy and AI* (2025)</sub> |
 | Forecast for 2030 | ~945 TWh, slightly more than all of Japan today<br><sub>IEA, *Energy and AI* (2025)</sub> |
-| Data centres built for AI | Their consumption will grow more than fourfold by 2030<br><sub>IEA, *Energy and AI* (2025)</sub> |
+| Data centres built for AI | Their consumption will be more than 4 times today's by 2030<br><sub>IEA, *Energy and AI* (2025)</sub> |
 | Cooling's share | 30–55% of a data centre's energy (IIR); 7–30% according to the IEA, depending on how efficient it is<br><sub>IIR · IEA</sub> |
 | Precedent | Google cut the cooling energy of its data centres by 40% with AI<br><sub>Technology Magazine (2025)</sub> |
 | Next market | Heating, ventilation and air conditioning (HVAC) is more than half of the energy demand of buildings in developed countries<br><sub>arXiv 2601.23225</sub> |
