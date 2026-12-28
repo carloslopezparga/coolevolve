@@ -13,7 +13,7 @@
 
 **An AI agent that writes, tests and evolves control code you can read. First mission: cooling data centres.**
 
-[Project document](docs/PROJECT.md) (Spanish) &nbsp;·&nbsp; [Versión en español](README.es.md)
+[Project document](docs/PROJECT.en.md) &nbsp;·&nbsp; [Versión en español](README.es.md)
 
 [Open the machine in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve): turn it, stop it and look into [the controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#1), [the simulator](https://motionforge-gamma.vercel.app/workshop/coolevolve#2), [what cooling costs](https://motionforge-gamma.vercel.app/workshop/coolevolve#3), [what is controlled](https://motionforge-gamma.vercel.app/workshop/coolevolve#4) and [the score](https://motionforge-gamma.vercel.app/workshop/coolevolve#5).
 
@@ -22,7 +22,7 @@
 
 ## The idea
 
-Cooling takes 7 to 30 % of a data centre's energy according to the IEA, and up to 55 % according to the IIR ([sources](docs/PROJECT.md#14-fuentes)). It is usually run by fixed rules; research has tried reinforcement learning, which saves energy but leaves a network that nobody can read.
+Cooling takes 7 to 30% of a data centre's energy according to the IEA, and up to 55% according to the IIR ([sources](docs/PROJECT.en.md#14-sources)). It is usually run by fixed rules; research has tried reinforcement learning, which saves energy but leaves a network that nobody can read.
 
 CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a simulator scores them, and the best ones breed the next generation. What comes out is a short program that an engineer can read, audit and deploy.
 
@@ -74,7 +74,7 @@ What it does show is why the evaluator is the critical piece:
 
 ## What is in this repository
 
-- **Project document**, in [`docs/PROJECT.md`](docs/PROJECT.md). Written (Spanish). It holds the problem, loop, metrics, risks, sources.
+- **Project document**, in [`docs/PROJECT.en.md`](docs/PROJECT.en.md) ([Spanish](docs/PROJECT.md)). Written. It holds the problem, loop, metrics, risks, sources.
 - **Project website, in Spanish and English**, in [`web/`](web/). Runs locally, not published yet.
 - **Evolution engine**, in [`engine/`](engine/). Empty: planned for F1.
 

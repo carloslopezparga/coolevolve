@@ -1,0 +1,235 @@
+# CoolEvolve
+
+**An AI agent that discovers industrial control algorithms. First mission: cooling the infrastructure of AI.**
+
+[Versión en español](PROJECT.md) &nbsp;·&nbsp; [← README](../README.md)
+
+> **Status:** in development (phase F0, November 2026). Final-year project of the degree in Industrial Technologies Engineering (ETSII-UPM), with the ambition of becoming a startup. There are no published results yet: the figures in this document describe the problem and the goals, not achievements.
+
+---
+
+## 1. The idea in one sentence
+
+CoolEvolve is an agent that **writes, tests and evolves controllers as code**, scored by a simulator, until they beat the industry standard.
+
+- **First application:** cooling data centres.
+- **After that:** any industrial system that has a simulator.
+
+---
+
+## 2. The problem: AI has an energy problem
+
+| What | Figure | Source |
+|---|---|---|
+| Electricity used by data centres in 2024 | ~415 TWh, about 1.5% of the world's electricity | IEA, *Energy and AI* (2025) |
+| Forecast for 2030 | ~945 TWh, slightly more than all of Japan today | IEA, *Energy and AI* (2025) |
+| Data centres built for AI | Their consumption will grow more than fourfold by 2030 | IEA, *Energy and AI* (2025) |
+| Cooling's share | 30–55% of a data centre's energy (IIR); 7–30% according to the IEA, depending on how efficient it is | IIR · IEA |
+| Precedent | Google cut the cooling energy of its data centres by 40% with AI | Technology Magazine (2025) |
+| Next market | Heating, ventilation and air conditioning (HVAC) is more than half of the energy demand of buildings in developed countries | arXiv 2601.23225 |
+
+**The message:** every point saved in cooling is recurring money for the operator and fewer emissions.
+
+---
+
+## 3. How it works: an evolutionary loop
+
+1. **Propose.** An LLM writes a variant of the controller in Python by mutating the best programs so far.
+2. **Simulate.** Sinergym + EnergyPlus simulate the operation of the data centre with that controller.
+3. **Score.** An evaluator measures the cooling energy and penalises temperatures out of range.
+4. **Select.** The best programs survive in a database and feed the next generation.
+
+**Result:** after many generations, a final controller in **code that can be read, audited and deployed** in the building management system.
+
+### The loop in pseudocode
+
+```python
+population = [base_controller]
+
+for generation in range(N):
+    parents = select(population, k=4)                 # the best ones + diversity
+    child = llm.mutate(parents, context=error_report)
+    result = simulator.run(child, episode="typical_week")
+    score = energy(result) + thermal_penalty(result)
+    if meets_constraints(result):
+        population.add(child, score)
+
+best = validate_on_hidden_episodes(top(population))
+```
+
+### An illustration of how a controller could evolve
+
+> **Careful:** this is an example to explain the idea, **not a result**.
+
+Generation 0, a fixed setpoint:
+
+```python
+def controller(obs):
+    return {"cooling_setpoint": 24.0, "heating_setpoint": 18.0}
+```
+
+Generation N, illustrative:
+
+```python
+def controller(obs):
+    t_out, load, t_in = obs["outdoor_temp"], obs["it_load"], obs["zone_temp"]
+
+    # Use cold outdoor air (free cooling)
+    if t_out < 16 and t_in < 26:
+        return {"cooling_setpoint": 27.0, "heating_setpoint": 18.0}
+
+    # Get ahead of load peaks by lowering the setpoint with a margin
+    margin = 0.8 if load > 0.75 else 0.0
+    return {"cooling_setpoint": round(25.5 - margin, 1), "heating_setpoint": 18.0}
+```
+
+You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in the browser. There, chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus.
+
+---
+
+## 4. The difference: readable code, not a black box
+
+| Criterion | Standard control | RL (PPO / SAC) | **CoolEvolve** |
+|---|---|---|---|
+| Energy savings | The reference | High in simulation | **Goal: as good as RL, or better** |
+| Interpretability | Full | Black box | **Readable code** |
+| Trials needed | Few | Thousands of episodes, each one a simulated year | **Fewer (to be measured)** |
+| Deployment in existing systems | Direct | Hard | **Direct: it is code** |
+| Trust of the operator | High | Low | **High: it can be audited** |
+
+**Goal of the thesis:** to match or beat RL in savings, with fewer simulations and a result that an engineer can read.
+
+---
+
+## 5. Why now
+
+- **AlphaEvolve opened the way.** DeepMind's evolutionary coding agent discovered new algorithms in mathematics and improved Google's infrastructure.
+- **Open source already competes.** CodeEvolve matches or beats AlphaEvolve in 5 of the 9 problems of its benchmark. ShinkaEvolve was accepted at ICLR 2026.
+- **It is moving into engineering.** It is already applied to the physical design of chips (GoalEvolve) and to computer architecture (data prefetchers).
+- **The gap:** industrial control and energy, almost unexplored.
+
+---
+
+## 6. Technical architecture
+
+| Part | Tool |
+|---|---|
+| Evolutionary engine | ShinkaEvolve, OpenEvolve or CodeEvolve (open source) |
+| Simulator | Sinergym + EnergyPlus, with a Gymnasium interface (a two-zone data centre) |
+| Evaluator | Its own: cooling energy + thermal penalty + hard limits |
+| Baselines | Sinergym's default control, PPO and SAC (Stable-Baselines3) |
+| LLMs | Claude or Gemini API; an open model as an option |
+| Tracking | Git, GitHub and Weights & Biases |
+
+### Principles of the evaluator (the critical piece)
+
+The agent optimises whatever the evaluator measures, so it has to be impossible to cheat:
+
+- Hard temperature limits: a controller that breaks them is discarded.
+- Hidden test episodes that the agent never sees while it evolves.
+- Validation in climates and loads it has not seen.
+- Sandboxed execution, and a limit on how complex the code can be.
+- Manual review of the winning controller.
+
+---
+
+## 7. Measures of success
+
+| Measure | What it tells | Goal |
+|---|---|---|
+| Cooling energy saved | Against Sinergym's default control | [to be defined] |
+| Thermal violations | Time with the temperature out of range | No worse than the baseline |
+| Sample efficiency | Simulations needed, against PPO and SAC | Fewer |
+| Generalisation | Performance in climates and loads it has not seen | No serious drop |
+| Interpretability | Size and clarity of the final controller | An engineer can read it without help |
+
+---
+
+## 8. Roadmap
+
+| Phase | Dates | What |
+|---|---|---|
+| **F0 · Groundwork** *(now)* | Oct–Nov 2026 | Python in depth, reproduce a ShinkaEvolve example and run Sinergym |
+| **F1 · MVP** | Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository |
+| **F2 · Rigour** | Mar–Jun 2027 | Supervisor and co-supervisor, several climates and loads, the actúaupm competition and a technical post |
+| **F3 · Paper** | Jun–Aug 2027 | Submission to a NeurIPS or ICLR workshop and first talks with operators |
+| **F4 · Pilot** | Sep–Dec 2027 | Pilot with a real digital twin |
+| **F5 · Thesis and launch** | Jan–Jun 2028 | Write-up, defence and application to Y Combinator |
+
+---
+
+## 9. Vision: CoolEvolve Sites (phase 2, a concept)
+
+**From cooling data centres to creating them.** AI needs computing capacity faster than new data centres can be built. Meanwhile, many existing buildings are underused.
+
+**The idea:**
+
+- Companies, property owners or private individuals register their building.
+- The platform combines AI and structural analysis to find out whether it can host computing:
+  - load capacity of the floors, for the racks;
+  - electrical power available;
+  - cooling options;
+  - vibration.
+- With that, it generates the retrofit plan.
+- The owner earns money by providing space and energy.
+- Once it is running, CoolEvolve controls the cooling.
+
+**Status:** an idea, for after the thesis.
+
+---
+
+## 10. One engine, many markets
+
+Change the evaluator and you change the industry:
+
+- **Factory planning:** heuristics to sequence orders and machines.
+- **Process control:** control loops and setpoints in chemical or food plants.
+- **Batteries and grid:** when to charge, discharge and sell energy.
+- **Buildings:** hospitals and offices, with benchmarks such as BOPTEST or Sinergym.
+- **Robotics:** motion policies evaluated in MuJoCo.
+- **Trading:** strategies with the backtest as the evaluator.
+
+---
+
+## 11. Business model
+
+1. **The client provides** the digital twin (an EnergyPlus model) of its data centre, and operating data.
+2. **CoolEvolve delivers** a controller as code, validated in simulation, with a report of the savings expected.
+3. **Payment:** a percentage of the verified savings, or a yearly licence.
+
+**First clients:** colocation operators, maintenance engineering firms and makers of building management systems.
+
+**Expansion:** data centres → hospitals and offices → process control → factory planning.
+
+---
+
+## 12. Risks, and how they are managed
+
+| Risk | What reduces it |
+|---|---|
+| The jump from simulation to reality | The thesis lives in simulation; the real pilot is a startup phase. Validation in several climates and loads |
+| Cheating the evaluator | Hard limits, hidden test episodes and a manual review of the winning code |
+| API cost | Cheap models to mutate and expensive ones only to refine; short episodes to filter |
+| Slow simulation | Run in parallel, and start with episodes of weeks, not of whole years |
+| Somebody publishes it first | Speed, a public repository early, and standing out in experimental rigour and deployment |
+
+---
+
+## 13. About the author
+
+**Carlos López Parga**, student of Industrial Technologies Engineering at ETSII-UPM (Madrid). He is building CoolEvolve as his final-year project, with the ambition of becoming a startup.
+
+- GitHub: [github.com/carloslopezparga](https://github.com/carloslopezparga)
+- LinkedIn: [linkedin.com/in/carloslopezparga](https://linkedin.com/in/carloslopezparga)
+
+---
+
+## 14. Sources
+
+- IEA, *Energy and AI* (2025): consumption of data centres in 2024 and forecast for 2030.
+- IIR (International Institute of Refrigeration): cooling's share of a data centre's consumption.
+- Technology Magazine (September 2025): Google's 40% cut in cooling with AI.
+- Sinergym (Jiménez-Raboso et al., 2021): simulator and data centre environment on top of EnergyPlus.
+- *Agile RL through Separable Neural Architecture* (arXiv 2601.23225): cost of the training episodes, the IEA's range and HVAC's share.
+- AlphaEvolve (DeepMind, 2025) · CodeEvolve (arXiv 2510.14150) · ShinkaEvolve (ICLR 2026).
+- GoalEvolve (arXiv 2608.16733) · ArchAgent v2 (arXiv 2608.09874).
