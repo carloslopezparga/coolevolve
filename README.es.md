@@ -1,3 +1,4 @@
+<a href="https://motionforge-gamma.vercel.app/taller/coolevolve">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="docs/readme/banner-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/banner-light.webp">
@@ -6,12 +7,15 @@
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
   <img src="docs/readme/banner-light.webp" width="100%" alt="Una sala de servidores en miniatura: el aire frío, en cian, entra por el suelo a los racks y sale caliente, en naranja, hacia los ventiladores; delante, una página de código del controlador.">
 </picture>
+</a>
 
 # CoolEvolve
 
 **Un agente de IA que escribe, prueba y evoluciona código de control que se puede leer. Primera misión: enfriar centros de datos.**
 
 [Documento del proyecto](docs/PROJECT.md) &nbsp;·&nbsp; [English version](README.md)
+
+[Abre la máquina en 3D](https://motionforge-gamma.vercel.app/taller/coolevolve): gírala, párala y mira por dentro [el controlador](https://motionforge-gamma.vercel.app/taller/coolevolve#1), [el simulador](https://motionforge-gamma.vercel.app/taller/coolevolve#2), [lo que cuesta enfriar](https://motionforge-gamma.vercel.app/taller/coolevolve#3), [lo que se controla](https://motionforge-gamma.vercel.app/taller/coolevolve#4) y [la nota](https://motionforge-gamma.vercel.app/taller/coolevolve#5).
 
 > [!NOTE]
 > **En desarrollo, fase F0.** El motor evolutivo todavía no está escrito, así que no hay resultados. La imagen ilustra la idea, no es una simulación.
