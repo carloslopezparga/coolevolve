@@ -85,10 +85,10 @@ What it does show is why the evaluator is the critical piece:
 ```bash
 cd web
 npm ci
-npm run dev      # http://localhost:3000 (Spanish) · /en (English)
+npm run dev
 ```
 
-`npm run lint` and `npm run build` are the checks. Its charts are labelled as illustrative.
+It opens at `http://localhost:3000`, in Spanish; the English version is at `/en`. `npm run lint` and `npm run build` are the checks. Its charts are labelled as illustrative.
 
 <details>
 <summary>Deploying it</summary>
