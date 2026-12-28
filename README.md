@@ -41,8 +41,9 @@ The evaluator is the critical piece, because the agent will exploit whatever it 
 
 ## Try the loop
 
-A toy version runs in the browser: **[evolve one yourself](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona)**. Chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus, so what it saves means nothing here.
+A toy version runs in the browser: **[evolve one yourself](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona)**. Chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus, so its savings say nothing about the real one.
 
+<p>
 <a href="https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/readme/evolve-tall-en.webp">
@@ -53,6 +54,7 @@ A toy version runs in the browser: **[evolve one yourself](https://motionforge-g
   <img src="docs/readme/evolve-wide-en.webp" width="100%" alt="A run of the toy: 40 generations of dots, one per program. The best one uses less energy each time, the orange ones that get too hot are thrown away, and next to it the code of the winner grows into three readable rules.">
 </picture>
 </a>
+</p>
 
 What it does show is why the evaluator is the critical piece:
 

@@ -30,6 +30,7 @@ Hoy, en la fase F0, el repo contiene el documento del proyecto y su web; el moto
 
 Hay una versión de juguete en el navegador: **[evoluciona uno](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona)**. Los cambios los propone el azar en vez de un LLM y la sala es un balance de calor en vez de EnergyPlus, así que lo que ahorra no dice nada del proyecto.
 
+<p>
 <a href="https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/readme/evolve-tall-es.webp">
@@ -40,6 +41,7 @@ Hay una versión de juguete en el navegador: **[evoluciona uno](https://motionfo
   <img src="docs/readme/evolve-wide-es.webp" width="100%" alt="Una evolución del juguete: 40 generaciones de puntos, uno por programa. El mejor gasta menos cada vez, los naranjas que se calientan de más se tiran y al lado el código del ganador crece hasta tres reglas que se leen.">
 </picture>
 </a>
+</p>
 
 Lo que sí enseña es por qué el evaluador es la pieza crítica:
 
