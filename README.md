@@ -1,3 +1,4 @@
+<a href="https://motionforge-gamma.vercel.app/workshop/coolevolve">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="docs/readme/banner-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/banner-light.webp">
@@ -6,12 +7,15 @@
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
   <img src="docs/readme/banner-light.webp" width="100%" alt="A small data hall: cyan beads of cold air run along the floor into the server racks and come out orange, up to the fans of the cooling unit; in front, a page of controller code.">
 </picture>
+</a>
 
 # CoolEvolve
 
 **An AI agent that writes, tests and evolves control code you can read. First mission: cooling data centres.**
 
 [Project document](docs/PROJECT.md) (Spanish) &nbsp;·&nbsp; [Versión en español](README.es.md)
+
+[Open the machine in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve): turn it, stop it and look into [the controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#1), [the simulator](https://motionforge-gamma.vercel.app/workshop/coolevolve#2), [what cooling costs](https://motionforge-gamma.vercel.app/workshop/coolevolve#3), [what is controlled](https://motionforge-gamma.vercel.app/workshop/coolevolve#4) and [the score](https://motionforge-gamma.vercel.app/workshop/coolevolve#5).
 
 > [!NOTE]
 > **In development, phase F0.** The project document and its website are written. The evolution engine is not, so there are no results yet: everything below describes the design. The picture is an illustration of the idea, not a simulation.
