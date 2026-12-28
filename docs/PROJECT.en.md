@@ -92,11 +92,11 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 
 | Criterion | How each one does |
 | --- | --- |
-| Energy savings | *Standard control:* the reference<br>*RL:* high in simulation<br>**CoolEvolve:** goal: as good as RL, or better |
+| Energy savings | *Standard control:* the reference<br>*RL:* high in simulation<br>**CoolEvolve:** as good as RL, or better (the goal) |
 | Interpretability | *Standard control:* full<br>*RL:* black box<br>**CoolEvolve:** readable code |
 | Trials needed | *Standard control:* few<br>*RL:* thousands of episodes, each one a simulated year<br>**CoolEvolve:** fewer (to be measured) |
-| Deployment in existing systems | *Standard control:* direct<br>*RL:* hard<br>**CoolEvolve:** direct: it is code |
-| Trust of the operator | *Standard control:* high<br>*RL:* low<br>**CoolEvolve:** high: it can be audited |
+| Deployment in existing systems | *Standard control:* direct<br>*RL:* hard<br>**CoolEvolve:** direct, because it is code |
+| Trust of the operator | *Standard control:* high<br>*RL:* low<br>**CoolEvolve:** high, because it can be audited |
 
 **Goal of the thesis:** to match or beat RL in savings, with fewer simulations and a result that an engineer can read.
 

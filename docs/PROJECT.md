@@ -92,11 +92,11 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 
 | Criterio | Cómo queda cada uno |
 | --- | --- |
-| Ahorro energético | *Control estándar:* referencia<br>*RL:* alto en simulación<br>**CoolEvolve:** objetivo: igual o mejor que RL |
+| Ahorro energético | *Control estándar:* referencia<br>*RL:* alto en simulación<br>**CoolEvolve:** igual o mejor que RL (el objetivo) |
 | Interpretabilidad | *Control estándar:* total<br>*RL:* caja negra<br>**CoolEvolve:** código legible |
 | Ensayos necesarios | *Control estándar:* pocos<br>*RL:* miles de episodios, cada uno un año simulado<br>**CoolEvolve:** menos (a medir) |
-| Despliegue en sistemas existentes | *Control estándar:* directo<br>*RL:* difícil<br>**CoolEvolve:** directo: es código |
-| Confianza del operador | *Control estándar:* alta<br>*RL:* baja<br>**CoolEvolve:** alta: auditable |
+| Despliegue en sistemas existentes | *Control estándar:* directo<br>*RL:* difícil<br>**CoolEvolve:** directo, porque es código |
+| Confianza del operador | *Control estándar:* alta<br>*RL:* baja<br>**CoolEvolve:** alta, porque se puede auditar |
 
 **Objetivo del TFG:** igualar o superar al RL en ahorro, con menos simulaciones y un resultado que un ingeniero pueda leer.
 
@@ -140,7 +140,7 @@ El agente optimiza lo que mide el evaluador, así que tiene que ser imposible de
 | --- | --- |
 | Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym<br>*Objetivo:* [por definir] |
 | Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline |
-| Eficiencia muestral | Simulaciones necesarias frente a PPO y SAC<br>*Objetivo:* menos |
+| Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos |
 | Generalización | Rendimiento en climas y cargas no vistos<br>*Objetivo:* sin caída grave |
 | Interpretabilidad | Tamaño y claridad del controlador final<br>*Objetivo:* legible por un ingeniero sin ayuda |
 
