@@ -94,16 +94,18 @@ El porcentaje es la parte de la electricidad de frío del propio edificio que de
 
 Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como viene. Frente a los tres números fijos, que cualquiera podría poner a mano, un 12 %.
 
-[El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una. En las semanas de las que aprendió:
+[El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una:
 
-| Sin la regla que… | Ahorra |
-| --- | --- |
-| …sigue al aire de fuera mientras está fresco | 24,5 % |
-| …deja que las salas suban a 27 °C | 28,0 % |
-| …recuerda la carga de ayer | 30,7 % |
-| …deja fuera el aire húmedo | 30,9 % |
-| …cambia la temperatura del agua | 34,1 % |
-| Ninguna: el programa entero | **35,0 %** |
+| Sin… | Al aprender | Examen |
+| --- | --- | --- |
+| …seguir al aire de fuera mientras está fresco | 24,5 % | 16,8 % |
+| …dejar que las salas suban a 27 °C | 28,0 % | 24,2 % |
+| …recordar la carga de ayer | 30,7 % | 32,0 % |
+| …dejar fuera el aire húmedo | 30,9 % | 31,7 % |
+| …cambiar la temperatura del agua | 34,1 % | 32,2 % |
+| Nada: el programa entero | 35,0 % | **32,8 %** |
+
+Recordar el día de ayer se lleva la mitad de las líneas, y vale cuatro puntos donde aprendió. En el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Quien tenga que cuidar del programa puede preferir el corto.
 
 Lo que enseñó la tanda:
 

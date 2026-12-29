@@ -94,16 +94,18 @@ The percentage is how much of the building's own cooling electricity the whole s
 
 With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%.
 
-[The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth. In the weeks that it learnt from:
+[The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth:
 
-| Without the rule that… | It saves |
-| --- | --- |
-| …follows the air outside while it is cool | 24.5% |
-| …lets the rooms warm up to 27 °C | 28.0% |
-| …remembers yesterday's load | 30.7% |
-| …shuts out the humid air | 30.9% |
-| …changes the temperature of the water | 34.1% |
-| None: the whole program | **35.0%** |
+| Without… | Learning | Exam |
+| --- | --- | --- |
+| …following the air outside while it is cool | 24.5% | 16.8% |
+| …letting the rooms warm up to 27 °C | 28.0% | 24.2% |
+| …remembering yesterday's load | 30.7% | 32.0% |
+| …shutting out the humid air | 30.9% | 31.7% |
+| …changing the temperature of the water | 34.1% | 32.2% |
+| Nothing: the whole program | 35.0% | **32.8%** |
+
+Remembering yesterday takes half of the lines, and is worth four points where it learnt. In the exam it is worth less than one: it wins six in Chicago and loses two in Granada. Whoever has to look after the program may well prefer the short one.
 
 What the run taught:
 

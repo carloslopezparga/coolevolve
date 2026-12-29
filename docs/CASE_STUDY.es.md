@@ -69,7 +69,7 @@ def controller(obs, memory):
             "air": min(air, warmest)}
 ```
 
-Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engine/README.es.md#la-primera-tanda). Seguir al aire de fuera vale diez puntos. Acordarse de ayer, cuatro.
+Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engine/README.es.md#la-primera-tanda). En el examen, seguir al aire de fuera vale dieciséis puntos. Acordarse de ayer se lleva la mitad de las líneas, valía cuatro puntos donde aprendió y en el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Con una red, nadie se habría enterado.
 
 Puedes [mirar cómo decide](https://motionforge-gamma.vercel.app/taller/coolevolve#ganador), línea a línea y hora a hora.
 

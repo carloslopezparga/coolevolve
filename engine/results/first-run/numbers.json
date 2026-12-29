@@ -1204,23 +1204,180 @@
  "parts": {
   "follows the air outside": {
    "saving": 24.47,
-   "safe": true
+   "safe": true,
+   "exam": {
+    "saving": 16.79,
+    "safe": true,
+    "each": [
+     21.62,
+     18.36,
+     4.56,
+     18.22,
+     9.39,
+     22.39,
+     23.01
+    ]
+   }
   },
   "lets the rooms warm up": {
    "saving": 28.02,
-   "safe": true
+   "safe": true,
+   "exam": {
+    "saving": 24.21,
+    "safe": true,
+    "each": [
+     26.02,
+     13.51,
+     39.23,
+     19.62,
+     33.85,
+     5.32,
+     31.93
+    ]
+   }
   },
   "remembers yesterday's load": {
    "saving": 30.71,
-   "safe": true
+   "safe": true,
+   "exam": {
+    "saving": 31.98,
+    "safe": true,
+    "each": [
+     24.08,
+     20.29,
+     46.63,
+     31.93,
+     38.08,
+     23.48,
+     39.4
+    ]
+   }
   },
   "shuts out the humid air": {
    "saving": 30.94,
-   "safe": true
+   "safe": true,
+   "exam": {
+    "saving": 31.68,
+    "safe": true,
+    "each": [
+     25.89,
+     20.98,
+     46.12,
+     29.3,
+     37.46,
+     23.25,
+     38.77
+    ]
+   }
   },
   "changes the water": {
    "saving": 34.09,
-   "safe": true
+   "safe": true,
+   "exam": {
+    "saving": 32.16,
+    "safe": true,
+    "each": [
+     30.17,
+     20.92,
+     45.36,
+     27.63,
+     38.78,
+     22.9,
+     39.37
+    ]
+   }
+  }
+ },
+ "sensors": {
+  "winner": {
+   "saving": [
+    30.81,
+    30.44,
+    30.25,
+    30.27,
+    30.25
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.01,
+   "wear": 12.72
+  },
+  "fixed": {
+   "saving": [
+    22.2,
+    22.2,
+    22.2,
+    22.2,
+    22.2
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.01,
+   "wear": 1.0
+  },
+  "chance, the best at learning": {
+   "saving": [
+    29.1,
+    29.17,
+    29.3,
+    29.0,
+    29.29
+   ],
+   "safe": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "hottest": 28.17,
+   "wear": 57.94
+  },
+  "chance": {
+   "saving": [
+    24.11,
+    23.76,
+    24.1,
+    23.56,
+    23.59
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.01,
+   "wear": 2.54
+  },
+  "ppo": {
+   "saving": [
+    26.4,
+    26.57,
+    25.57,
+    25.75,
+    27.07
+   ],
+   "safe": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "hottest": 27.88,
+   "wear": 182.05
   }
  }
 }

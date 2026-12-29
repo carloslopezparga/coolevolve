@@ -69,7 +69,7 @@ def controller(obs, memory):
             "air": min(air, warmest)}
 ```
 
-As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). Following the air outside is worth ten points. Remembering yesterday, four.
+As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). In the exam, following the air outside is worth sixteen points. Remembering yesterday takes half of the lines, was worth four points where it learnt, and is worth less than one in the exam: it wins six in Chicago and loses two in Granada. With a network, nobody would have found out.
 
 You can [watch it decide](https://motionforge-gamma.vercel.app/workshop/coolevolve#ganador), line by line and hour by hour.
 

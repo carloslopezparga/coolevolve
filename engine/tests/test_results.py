@@ -63,11 +63,17 @@ def test_the_seven_years_together(lang):
 
 @pytest.mark.parametrize("lang", PAGES)
 def test_what_each_rule_is_worth(lang):
-    worth = [share(part["saving"], lang) for part in NUMBERS["parts"].values()]
-    table = [row[1] for row in rows(PAGES[lang])]
+    parts, whole = NUMBERS["parts"], NUMBERS["exam"]["winner"]
+    worth = [[share(part["saving"], lang), share(part["exam"]["saving"], lang)] for part in parts.values()]
+    table = [row[1:] for row in rows(PAGES[lang])]
     start = table.index(worth[0])
-    assert table[start:start + len(worth) + 1] == [*worth, share(NUMBERS["learn"]["climb"]["claude"][-1][1], lang)]
-    assert all(part["safe"] for part in NUMBERS["parts"].values())
+    everything = [share(NUMBERS["learn"]["climb"]["claude"][-1][1], lang), share(whole["saving"], lang)]
+    assert table[start:start + len(worth) + 1] == [*worth, everything]
+    assert all(part["safe"] and part["exam"]["safe"] for part in parts.values())
+    # what remembering yesterday is worth in each year
+    memory = parts["remembers yesterday's load"]
+    won = [r["saving"] - less for r, less in zip(whole["results"], memory["exam"]["each"])]
+    assert round(won[0]) == 6 and round(won[3]) == -2 and 0 < whole["saving"] - memory["exam"]["saving"] < 1
 
 
 @pytest.mark.parametrize("lang", PAGES)

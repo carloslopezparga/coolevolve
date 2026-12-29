@@ -1,7 +1,8 @@
 """From the archives of the first run to its numbers. Everything the README says comes out of results/first-run/numbers.json.
 
     python scripts/first_run.py             # choose, sit the exam and write numbers.json and winner.py: some minutes
-    python scripts/first_run.py parts trap agents       # only what each rule is worth, what the servers do and the networks
+    python scripts/first_run.py agents      # only one part: parts (what each rule is worth), trap (what the servers do),
+                                            # agents (the networks) or sensors (thermometers that are not perfect)
 
 The order matters. First the finalists are marked in episodes where nobody has learnt, and one wins. Only then does the
 winner sit the exam, next to the best that chance found and to the best fixed numbers, which are there to compare.
@@ -17,7 +18,8 @@ import numpy as np
 
 from coolevolve import rl
 from coolevolve.baselines import GRID, best_fixed
-from coolevolve.evaluate import SUITES, Episode, reference, run, score
+from coolevolve.controller import load
+from coolevolve.evaluate import SUITES, Episode, real_sensors, reference, run, score
 from coolevolve.evolve import Archive, choose, exam
 
 HERE = Path(__file__).resolve().parents[1] / "results" / "first-run"
@@ -75,16 +77,19 @@ def main() -> None:
         "agents": agents(),
     }
     write(numbers)
+    write({**numbers, "sensors": sensors(numbers)})
     (HERE / "winner.py").write_text(winner.code, encoding="utf-8")
 
 
 def parts(code: str) -> dict:
-    """The winner without each of its rules, in the weeks that it learnt from. With a neural network this cannot be done."""
+    """The winner without each of its rules, where it learnt and in the exam. With a neural network this cannot be done."""
     out = {}
     for rule, (there, without) in RULES.items():
         assert code.count(there) == 1, rule
-        mark = score(code.replace(there, without), "learn")
-        out[rule] = {"saving": mark.saving, "safe": mark.safe}
+        less = code.replace(there, without)
+        mark, sat = score(less, "learn"), exam(less)
+        out[rule] = {"saving": mark.saving, "safe": mark.safe,
+                     "exam": {"saving": sat.saving, "safe": sat.safe, "each": [r.saving for r in sat.results]}}
         print("without", rule, out[rule], flush=True)
     return out
 
@@ -118,6 +123,24 @@ def agents() -> dict:
     return out
 
 
+def sensors(numbers: dict) -> dict:
+    """Each one in the weeks that it learnt from, with thermometers and meters that are not perfect, five times."""
+    rows = {name: Archive(HERE / name).rows for name in BY_CHANCE}
+    learnt = max((row for r in rows.values() for row in r if row["score"]["safe"]), key=lambda row: row["score"]["saving"])
+    lucky = next(c for c in numbers["choose"] if c["by"] in BY_CHANCE)
+    who = {"winner": load((HERE / "winner.py").read_text(encoding="utf-8")),
+           "fixed": load(numbers["learn"]["fixed"]["code"]),
+           "chance, the best at learning": load(learnt["code"]), "chance": load(rows[lucky["by"]][lucky["id"]]["code"]),
+           **{name: rl.frozen(HERE / name / "network.npz") for name in ("ppo", "sac") if (HERE / name).exists()}}
+    out = {}
+    for name, controller in who.items():
+        marks = [rl.mark(real_sensors(controller, seed), SUITES["learn"]) for seed in range(5)]
+        out[name] = {"saving": [m.saving for m in marks], "safe": [m.safe for m in marks],
+                     "hottest": max(m.results[0].hottest for m in marks), "wear": max(m.results[0].wear for m in marks)}
+        print(name, out[name], flush=True)
+    return out
+
+
 def write(numbers: dict) -> None:
     (HERE / "numbers.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -127,5 +150,6 @@ if __name__ == "__main__":
         main()
     else:
         done = json.loads((HERE / "numbers.json").read_text(encoding="utf-8"))
-        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "trap": trap, "agents": agents}
+        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "trap": trap, "agents": agents,
+                 "sensors": lambda: sensors(done)}
         write({**done, **{name: again[name]() for name in sys.argv[1:]}})

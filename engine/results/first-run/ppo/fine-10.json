@@ -1,0 +1,325 @@
+[
+ {
+  "episodes": 10,
+  "seconds": 142,
+  "saving": 29.1,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18267.5,
+    "servers_kwh": 176974.1,
+    "hottest": 29.27,
+    "coldest": 22.68,
+    "over": 0.00827,
+    "wear": 153.87,
+    "saving": 29.1
+   }
+  ]
+ },
+ {
+  "episodes": 20,
+  "seconds": 281,
+  "saving": 31.58,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17631.0,
+    "servers_kwh": 176974.9,
+    "hottest": 28.46,
+    "coldest": 22.76,
+    "over": 0.00686,
+    "wear": 114.26,
+    "saving": 31.58
+   }
+  ]
+ },
+ {
+  "episodes": 30,
+  "seconds": 435,
+  "saving": 29.9,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18168.7,
+    "servers_kwh": 176868.7,
+    "hottest": 28.29,
+    "coldest": 22.89,
+    "over": 0.00314,
+    "wear": 125.97,
+    "saving": 29.9
+   }
+  ]
+ },
+ {
+  "episodes": 40,
+  "seconds": 595,
+  "saving": 31.17,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17763.3,
+    "servers_kwh": 176948.8,
+    "hottest": 28.33,
+    "coldest": 22.73,
+    "over": 0.00661,
+    "wear": 140.89,
+    "saving": 31.17
+   }
+  ]
+ },
+ {
+  "episodes": 50,
+  "seconds": 731,
+  "saving": 31.74,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17581.4,
+    "servers_kwh": 176982.8,
+    "hottest": 28.91,
+    "coldest": 22.63,
+    "over": 0.01224,
+    "wear": 142.43,
+    "saving": 31.74
+   }
+  ]
+ },
+ {
+  "episodes": 60,
+  "seconds": 837,
+  "saving": 32.62,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17376.5,
+    "servers_kwh": 176963.3,
+    "hottest": 28.42,
+    "coldest": 22.73,
+    "over": 0.01653,
+    "wear": 143.25,
+    "saving": 32.62
+   }
+  ]
+ },
+ {
+  "episodes": 70,
+  "seconds": 976,
+  "saving": 31.18,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17742.7,
+    "servers_kwh": 176966.7,
+    "hottest": 28.65,
+    "coldest": 22.73,
+    "over": 0.01124,
+    "wear": 136.53,
+    "saving": 31.18
+   }
+  ]
+ },
+ {
+  "episodes": 80,
+  "seconds": 1106,
+  "saving": 32.03,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17510.2,
+    "servers_kwh": 176979.7,
+    "hottest": 28.76,
+    "coldest": 22.73,
+    "over": 0.01232,
+    "wear": 142.18,
+    "saving": 32.03
+   }
+  ]
+ },
+ {
+  "episodes": 90,
+  "seconds": 1237,
+  "saving": 33.21,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17207.3,
+    "servers_kwh": 176981.4,
+    "hottest": 28.33,
+    "coldest": 22.73,
+    "over": 0.01711,
+    "wear": 137.87,
+    "saving": 33.21
+   }
+  ]
+ },
+ {
+  "episodes": 100,
+  "seconds": 1443,
+  "saving": 32.93,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17256.3,
+    "servers_kwh": 177002.6,
+    "hottest": 28.91,
+    "coldest": 22.73,
+    "over": 0.01612,
+    "wear": 139.18,
+    "saving": 32.93
+   }
+  ]
+ },
+ {
+  "episodes": 110,
+  "seconds": 1698,
+  "saving": 31.11,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17716.1,
+    "servers_kwh": 177009.6,
+    "hottest": 28.47,
+    "coldest": 22.73,
+    "over": 0.00794,
+    "wear": 147.29,
+    "saving": 31.11
+   }
+  ]
+ },
+ {
+  "episodes": 120,
+  "seconds": 1981,
+  "saving": 33.04,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17218.0,
+    "servers_kwh": 177013.6,
+    "hottest": 28.54,
+    "coldest": 22.73,
+    "over": 0.01381,
+    "wear": 144.61,
+    "saving": 33.04
+   }
+  ]
+ },
+ {
+  "episodes": 130,
+  "seconds": 2232,
+  "saving": 32.33,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17413.4,
+    "servers_kwh": 176999.3,
+    "hottest": 28.53,
+    "coldest": 22.73,
+    "over": 0.00942,
+    "wear": 144.99,
+    "saving": 32.33
+   }
+  ]
+ },
+ {
+  "episodes": 140,
+  "seconds": 2504,
+  "saving": 33.33,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17132.3,
+    "servers_kwh": 177024.8,
+    "hottest": 28.47,
+    "coldest": 22.73,
+    "over": 0.01513,
+    "wear": 144.31,
+    "saving": 33.33
+   }
+  ]
+ },
+ {
+  "episodes": 150,
+  "seconds": 2783,
+  "saving": 33.09,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17228.0,
+    "servers_kwh": 176991.8,
+    "hottest": 28.44,
+    "coldest": 22.73,
+    "over": 0.01877,
+    "wear": 142.54,
+    "saving": 33.09
+   }
+  ]
+ },
+ {
+  "episodes": 160,
+  "seconds": 2963,
+  "saving": 33.14,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17215.8,
+    "servers_kwh": 176989.4,
+    "hottest": 28.66,
+    "coldest": 22.73,
+    "over": 0.02431,
+    "wear": 142.9,
+    "saving": 33.14
+   }
+  ]
+ },
+ {
+  "episodes": 170,
+  "seconds": 3125,
+  "saving": 32.88,
+  "safe": false,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17280.8,
+    "servers_kwh": 176992.3,
+    "hottest": 28.54,
+    "coldest": 22.73,
+    "over": 0.01786,
+    "wear": 137.01,
+    "saving": 32.88
+   }
+  ]
+ }
+]
