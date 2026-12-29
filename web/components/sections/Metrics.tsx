@@ -86,7 +86,7 @@ export function Metrics({ c, num }: { c: Content; num: string }) {
             {m.items.map((it, i) => (
               <li
                 key={it.name}
-                className="flex gap-5 border-rule p-5 max-lg:border-b sm:flex-col sm:gap-4 lg:border-l lg:first:border-l-0"
+                className="flex gap-5 border-rule p-5 max-lg:border-b max-[22.5rem]:flex-col sm:flex-col sm:gap-4 lg:border-l lg:first:border-l-0"
               >
                 <div className="w-28 flex-none sm:w-full">
                   <Gauge kind={it.kind} />

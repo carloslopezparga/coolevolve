@@ -643,3 +643,80 @@ details > summary::-webkit-details-marker {
 .risk-sign {
   transition: transform 260ms var(--ease-machine);
 }
+
+/* ───────────────── Otras maneras de verla ───────────────── */
+
+/* En papel o en PDF: tinta oscura sobre blanco, los datos con su color y nada fijo encima del texto. */
+@media print {
+  :root {
+    color-scheme: light;
+    --ink-950: #ffffff;
+    --ink-900: #ffffff;
+    --ink-800: #f1eee8;
+    --line: #d5d0c8;
+    --text: #161615;
+    --text-dim: #57534c;
+    --amber: #8a5f10;
+    --accent: #8a5f10;
+    --hot-600: #a83608;
+    --hot-500: #a83608;
+    --cool-300: #0e7f8c;
+    --cool-400: #0e7f8c;
+    --ice: #0e7f8c;
+  }
+
+  .fixed {
+    display: none !important;
+  }
+
+  /* También lo que no se ha llegado a ver. */
+  .js .rv,
+  .js .rv-line,
+  .js .rv-draw {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  [style*="background"],
+  [aria-checked="true"],
+  .dot,
+  .chip,
+  .rv-line {
+    print-color-adjust: exact;
+  }
+
+  li,
+  figure,
+  .panel {
+    break-inside: avoid;
+  }
+}
+
+/* Contraste alto de Windows: quita los fondos, y con ellos las barras y las marcas. */
+@media (forced-colors: active) {
+  /* Lo que los dibujos toman de la paleta. */
+  :root {
+    --ink-950: Canvas;
+    --ink-900: Canvas;
+    --ink-800: Canvas;
+    --line: CanvasText;
+    --text: CanvasText;
+    --text-dim: CanvasText;
+  }
+
+  [style*="background"],
+  .dot {
+    forced-color-adjust: none;
+  }
+
+  header [aria-current="page"],
+  [aria-checked="true"],
+  [aria-checked="true"] * {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
