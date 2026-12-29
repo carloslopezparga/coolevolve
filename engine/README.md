@@ -115,6 +115,8 @@ The limits of water and humidity came after this run. All its programs have been
 
 Remembering yesterday takes half of the lines, and is worth four points where it learnt. In the exam it is worth less than one: it wins six in Chicago and loses two in Granada. Without it, half of the program is left: [`short.py`](results/first-run/short.py), the one at the top of this page. It saves 32.0% in the exam. As it was cut after looking at the exam, another one has to confirm it.
 
+There was little left in its numbers. Trying 192 combinations of them by brute force takes it to 32.4%, still under the whole program.
+
 What the run taught:
 
 - **Chance learns its weeks by heart.** Of its twelve finalists, ten got too hot in the second group: eight as soon as the load came in bursts, and the other two in New York.
@@ -163,6 +165,7 @@ Here SAC does better: it loses nothing, and the program loses four points. It ca
 - **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
 - **The lever of the air is not in Sinergym's benchmark,** so these figures cannot be set next to those of the papers that use it.
 - **The servers do not always get good air.** With the winner it is too humid or too dry for their class (ASHRAE's A3) during 58 to 2,179 hours of each year. The building leaves it worse in all seven, from 269 to 3,915, and has no machine to put it right. The evaluator only asks that it does not get worse.
+- **None of its ideas is new.** Following the air outside, warm rooms and water that changes with the weather are what the trade already does, and an engineer could write `short.py` by hand. What the run shows is that the loop gets there by itself, and puts a figure on each rule.
 - **It is one run.** There is no telling yet how much of it is luck.
 - **Claude wrote from Claude Code** (Opus 5.6, with `ask` and `tell`), and it had seen what the fixed numbers do before it started. The way through the API is only tested with made-up answers.
 

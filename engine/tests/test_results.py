@@ -165,6 +165,14 @@ def test_the_short_one_is_the_winner_without_its_memory():
 
 
 @pytest.mark.parametrize("lang", PAGES)
+def test_what_was_left_in_its_numbers(lang):
+    tuned, whole = NUMBERS["tuned"], NUMBERS["exam"]["winner"]["saving"]
+    assert tuned["exam"]["safe"] and NUMBERS["short"]["exam"]["saving"] < tuned["exam"]["saving"] < whole
+    line = line_of(PAGES[lang], "There was little left", "En sus números")
+    assert f" {tuned['tried']} " in line and share(tuned["exam"]["saving"], lang) in line
+
+
+@pytest.mark.parametrize("lang", PAGES)
 def test_the_networks_in_the_same_exam(lang):
     agents, winner, table = NUMBERS["agents"], NUMBERS["exam"]["winner"]["results"], rows(PAGES[lang])
     story = STORIES[lang]

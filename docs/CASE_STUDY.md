@@ -71,6 +71,8 @@ def controller(obs, memory):
 
 As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). In the exam, following the air outside is worth sixteen points. Remembering yesterday takes half of the lines, was worth four points where it learnt, and is worth less than one in the exam: it wins six in Chicago and loses two in Granada. With a network, nobody would have found out.
 
+None of its ideas is new, and an engineer of the trade could have written its short version by hand. What the loop adds is getting there by itself, with a figure for each rule.
+
 ## 5. Against the networks
 
 What researchers usually try for this is a neural network that learns by trial. Two of them got [the same weeks](../engine/README.md#against-the-networks) as Claude. SAC came close, with 33.7% in 100 episodes; PPO got to 27.6% in 330.
