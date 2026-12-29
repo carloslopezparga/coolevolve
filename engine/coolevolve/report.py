@@ -8,15 +8,14 @@ from statistics import fmean
 
 from .controller import load
 from .evaluate import SLACK, SUITES, WARMEST, Episode
-from .plant import LEVERS, STEPS_PER_HOUR, Trace, simulate
+from .plant import LEVERS, STEPS_PER_HOUR, Trace
 
 BANDS = (-40, -6, 0, 6, 10, 12, 14, 16, 18, 20, 22, 24, 27, 50)      # °C outside
 
 
 @lru_cache(maxsize=32)
 def traces(source: str | None, episode: Episode) -> tuple[Trace, ...]:
-    return tuple(simulate(load(source) if source else None, episode.climate, episode.periods, servers=episode.servers,
-                          load_seed=episode.load_seed))
+    return tuple(episode.simulate(load(source) if source else None))
 
 
 def _by_band(runs: tuple[Trace, ...]) -> list[list[tuple[Trace, int]]]:

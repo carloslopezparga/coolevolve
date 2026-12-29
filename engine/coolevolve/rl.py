@@ -21,7 +21,7 @@ import gymnasium
 import numpy as np
 
 from .evaluate import SLACK, SUITES, WARMEST, Episode, Score, measure, reference, saving
-from .plant import LEVERS, Controller, Trace, simulate
+from .plant import LEVERS, Controller
 
 SCALE = {                               # middle and half of the usual range of each reading
     "outdoor_temp": (10, 20), "outdoor_dewpoint": (5, 15), "it_load": (0.7, 0.3), "east_temp": (25, 2), "west_temp": (25, 2),
@@ -49,15 +49,11 @@ class Over(Exception):
 class Hall(gymnasium.Env):
     """The data centre one step at a time. EnergyPlus runs in a thread and waits for each answer."""
 
-    def __init__(self, episode: Episode = SUITES["learn"][0]):
-        self.episode, self.thread = episode, None
+    def __init__(self, episode: Episode = SUITES["learn"][0], heat: float = 10.0):
+        self.episode, self.heat, self.thread = episode, heat, None
         self.observation_space = gymnasium.spaces.Box(-3, 3, (2 + len(SCALE),), np.float32)
         self.action_space = gymnasium.spaces.Box(-1, 1, (len(LEVERS),), np.float32)
-        self.alone = [c + s for t in self._run(None) for c, s in zip(t.cooling_kwh, t.servers_kwh)]     # kWh of each step
-
-    def _run(self, controller: Controller | None, into: list[Trace] | None = None) -> list[Trace]:
-        e = self.episode
-        return simulate(controller, e.climate, e.periods, servers=e.servers, load_seed=e.load_seed, into=into)
+        self.alone = [c + s for t in episode.simulate(None) for c, s in zip(t.cooling_kwh, t.servers_kwh)]     # kWh a step
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -72,7 +68,7 @@ class Hall(gymnasium.Env):
 
         def live() -> None:
             try:
-                self._run(controller, self.traces)
+                self.episode.simulate(controller, into=self.traces)
             except Over:
                 return
             self.readings.put(None)
@@ -92,8 +88,9 @@ class Hall(gymnasium.Env):
         now = next(t for t in reversed(self.traces) if t.load)
         spent = now.cooling_kwh[-1] + now.servers_kwh[-1]
         too_hot = now.hottest[-1] - WARMEST - SLACK
-        # What the site stops paying in these ten minutes, and a price for heat that no saving makes up for.
-        return self.last, self.alone[self.n] - spent - (1 + 10 * min(too_hot, 3) if too_hot > 0 else 0), False, False, {}
+        # What the site stops paying in these ten minutes, about 1 kWh, and what it costs to go over the limit.
+        fine = self.heat * (1 + min(too_hot, 3)) if too_hot > 0 else 0.0
+        return self.last, self.alone[self.n] - spent - fine, False, False, {}
 
     def close(self) -> None:
         if self.thread is not None and self.thread.is_alive():
@@ -110,12 +107,8 @@ def network(model) -> Controller:
 
 
 def mark(controller: Controller, episodes: tuple[Episode, ...]) -> Score:
-    """The evaluator's marks. The size is that of the network, in weights."""
-    out = []
-    for e in episodes:
-        got = measure(simulate(controller, e.climate, e.periods, servers=e.servers, load_seed=e.load_seed))
-        out.append(saving(got, reference(e)))
-    return Score(tuple(out))
+    """The evaluator's marks."""
+    return Score(tuple(saving(measure(e.simulate(controller)), reference(e)) for e in episodes))
 
 
 def main() -> None:
@@ -127,13 +120,14 @@ def main() -> None:
     ap.add_argument("--episodes", type=int, default=300)
     ap.add_argument("--every", type=int, default=10, help="episodes between marks")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--heat", type=float, default=10.0, help="kWh that it is fined for each step over the limit")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
 
     import torch
     torch.set_num_threads(1)
-    hall, start = Hall(), time.monotonic()
+    hall, start = Hall(heat=a.heat), time.monotonic()
     steps = len(hall.alone)
     # Every answer shows in the next reading, so it does not look far: a discount of 0.9 is an hour and a half.
     if a.agent == "ppo":

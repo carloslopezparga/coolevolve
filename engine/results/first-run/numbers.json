@@ -1,0 +1,1226 @@
+{
+ "learn": {
+  "tried": {
+   "claude": 30,
+   "chance-1": 330,
+   "chance-2": 330,
+   "chance-3": 330
+  },
+  "climb": {
+   "claude": [
+    [
+     1,
+     8.29
+    ],
+    [
+     13,
+     29.92
+    ],
+    [
+     14,
+     30.6
+    ],
+    [
+     18,
+     30.67
+    ],
+    [
+     21,
+     33.12
+    ],
+    [
+     22,
+     34.38
+    ],
+    [
+     24,
+     34.76
+    ],
+    [
+     28,
+     35.0
+    ],
+    [
+     30,
+     35.0
+    ]
+   ],
+   "chance-1": [
+    [
+     1,
+     8.29
+    ],
+    [
+     2,
+     8.39
+    ],
+    [
+     4,
+     10.62
+    ],
+    [
+     10,
+     19.17
+    ],
+    [
+     12,
+     19.62
+    ],
+    [
+     25,
+     21.88
+    ],
+    [
+     33,
+     22.22
+    ],
+    [
+     48,
+     22.3
+    ],
+    [
+     51,
+     24.8
+    ],
+    [
+     60,
+     24.84
+    ],
+    [
+     64,
+     25.49
+    ],
+    [
+     73,
+     26.16
+    ],
+    [
+     76,
+     26.73
+    ],
+    [
+     81,
+     26.81
+    ],
+    [
+     90,
+     26.85
+    ],
+    [
+     110,
+     27.03
+    ],
+    [
+     127,
+     27.45
+    ],
+    [
+     160,
+     27.81
+    ],
+    [
+     222,
+     27.83
+    ],
+    [
+     228,
+     27.85
+    ],
+    [
+     237,
+     27.88
+    ],
+    [
+     257,
+     28.23
+    ],
+    [
+     291,
+     29.13
+    ],
+    [
+     318,
+     29.77
+    ],
+    [
+     330,
+     29.77
+    ]
+   ],
+   "chance-2": [
+    [
+     1,
+     8.29
+    ],
+    [
+     2,
+     8.33
+    ],
+    [
+     4,
+     8.34
+    ],
+    [
+     10,
+     8.87
+    ],
+    [
+     13,
+     10.42
+    ],
+    [
+     21,
+     23.08
+    ],
+    [
+     27,
+     23.11
+    ],
+    [
+     29,
+     23.4
+    ],
+    [
+     32,
+     23.46
+    ],
+    [
+     33,
+     23.48
+    ],
+    [
+     34,
+     23.5
+    ],
+    [
+     35,
+     23.53
+    ],
+    [
+     37,
+     24.42
+    ],
+    [
+     46,
+     24.6
+    ],
+    [
+     51,
+     24.8
+    ],
+    [
+     71,
+     24.81
+    ],
+    [
+     72,
+     25.27
+    ],
+    [
+     74,
+     25.74
+    ],
+    [
+     78,
+     25.75
+    ],
+    [
+     79,
+     25.81
+    ],
+    [
+     97,
+     26.07
+    ],
+    [
+     107,
+     26.1
+    ],
+    [
+     146,
+     27.03
+    ],
+    [
+     154,
+     27.04
+    ],
+    [
+     168,
+     27.24
+    ],
+    [
+     183,
+     27.28
+    ],
+    [
+     185,
+     27.29
+    ],
+    [
+     194,
+     27.3
+    ],
+    [
+     206,
+     27.65
+    ],
+    [
+     283,
+     27.72
+    ],
+    [
+     305,
+     27.81
+    ],
+    [
+     311,
+     27.94
+    ],
+    [
+     330,
+     27.94
+    ]
+   ],
+   "chance-3": [
+    [
+     1,
+     8.29
+    ],
+    [
+     3,
+     9.57
+    ],
+    [
+     7,
+     22.07
+    ],
+    [
+     9,
+     22.29
+    ],
+    [
+     17,
+     22.72
+    ],
+    [
+     29,
+     22.78
+    ],
+    [
+     49,
+     22.79
+    ],
+    [
+     53,
+     22.82
+    ],
+    [
+     100,
+     22.83
+    ],
+    [
+     125,
+     22.87
+    ],
+    [
+     127,
+     23.18
+    ],
+    [
+     141,
+     23.66
+    ],
+    [
+     160,
+     23.7
+    ],
+    [
+     175,
+     23.76
+    ],
+    [
+     190,
+     23.77
+    ],
+    [
+     195,
+     23.8
+    ],
+    [
+     199,
+     24.25
+    ],
+    [
+     201,
+     24.26
+    ],
+    [
+     304,
+     24.45
+    ],
+    [
+     320,
+     24.47
+    ],
+    [
+     321,
+     24.49
+    ],
+    [
+     326,
+     25.07
+    ],
+    [
+     330,
+     25.07
+    ]
+   ]
+  },
+  "fixed": {
+   "code": "def controller(obs, memory):\n    return {\"room\": 27.0, \"water\": 10.0, \"air\": 18.0}\n",
+   "saving": 22.2,
+   "tried": 72,
+   "grid": {
+    "room": [
+     25.0,
+     26.0,
+     27.0
+    ],
+    "water": [
+     5.0,
+     7.0,
+     10.0
+    ],
+    "air": [
+     15.0,
+     16.0,
+     17.0,
+     17.5,
+     18.0,
+     18.5,
+     19.0,
+     20.0
+    ]
+   }
+  }
+ },
+ "choose": [
+  {
+   "by": "claude",
+   "id": 27,
+   "size": 144,
+   "learnt": 35.0,
+   "saving": 30.7,
+   "safe": true,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17701.8,
+     "servers_kwh": 170090.2,
+     "hottest": 27.01,
+     "coldest": 20.48,
+     "over": 0.0,
+     "wear": 9.03,
+     "saving": 30.76
+    },
+    {
+     "cooling_kwh": 81687.5,
+     "servers_kwh": 769087.9,
+     "hottest": 27.02,
+     "coldest": 21.57,
+     "over": 0.0,
+     "wear": 9.33,
+     "saving": 30.64
+    }
+   ]
+  },
+  {
+   "by": "claude",
+   "id": 29,
+   "size": 144,
+   "learnt": 34.51,
+   "saving": 30.66,
+   "safe": true,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17712.5,
+     "servers_kwh": 170085.7,
+     "hottest": 27.01,
+     "coldest": 20.48,
+     "over": 0.0,
+     "wear": 9.55,
+     "saving": 30.73
+    },
+    {
+     "cooling_kwh": 81800.4,
+     "servers_kwh": 769038.6,
+     "hottest": 27.02,
+     "coldest": 21.57,
+     "over": 0.0,
+     "wear": 9.23,
+     "saving": 30.59
+    }
+   ]
+  },
+  {
+   "by": "claude",
+   "id": 23,
+   "size": 144,
+   "learnt": 34.76,
+   "saving": 30.44,
+   "safe": true,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17847.9,
+     "servers_kwh": 170085.7,
+     "hottest": 27.01,
+     "coldest": 20.48,
+     "over": 0.0,
+     "wear": 9.11,
+     "saving": 30.19
+    },
+    {
+     "cooling_kwh": 81679.6,
+     "servers_kwh": 769038.6,
+     "hottest": 27.02,
+     "coldest": 21.57,
+     "over": 0.0,
+     "wear": 9.46,
+     "saving": 30.69
+    }
+   ]
+  },
+  {
+   "by": "claude",
+   "id": 28,
+   "size": 147,
+   "learnt": 34.7,
+   "saving": 30.38,
+   "safe": true,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17811.3,
+     "servers_kwh": 170108.2,
+     "hottest": 27.01,
+     "coldest": 20.48,
+     "over": 0.0,
+     "wear": 8.98,
+     "saving": 30.24
+    },
+    {
+     "cooling_kwh": 81784.7,
+     "servers_kwh": 769144.3,
+     "hottest": 27.02,
+     "coldest": 21.57,
+     "over": 0.0,
+     "wear": 9.58,
+     "saving": 30.51
+    }
+   ]
+  },
+  {
+   "by": "chance-3",
+   "id": 320,
+   "size": 67,
+   "learnt": 24.49,
+   "saving": 23.1,
+   "safe": true,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17890.3,
+     "servers_kwh": 171179.3,
+     "hottest": 27.01,
+     "coldest": 22.34,
+     "over": 0.0,
+     "wear": 1.47,
+     "saving": 25.61
+    },
+    {
+     "cooling_kwh": 89804.4,
+     "servers_kwh": 772768.7,
+     "hottest": 27.02,
+     "coldest": 23.08,
+     "over": 0.0,
+     "wear": 0.78,
+     "saving": 20.59
+    }
+   ]
+  },
+  {
+   "by": "chance-3",
+   "id": 303,
+   "size": 67,
+   "learnt": 24.45,
+   "saving": 22.96,
+   "safe": true,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17957.1,
+     "servers_kwh": 171170.9,
+     "hottest": 27.01,
+     "coldest": 22.33,
+     "over": 0.0,
+     "wear": 1.47,
+     "saving": 25.37
+    },
+    {
+     "cooling_kwh": 89872.9,
+     "servers_kwh": 772730.7,
+     "hottest": 27.02,
+     "coldest": 23.08,
+     "over": 0.0,
+     "wear": 0.78,
+     "saving": 20.56
+    }
+   ]
+  },
+  {
+   "by": "chance-2",
+   "id": 311,
+   "size": 93,
+   "learnt": 27.83,
+   "saving": 24.66,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17572.7,
+     "servers_kwh": 171022.9,
+     "hottest": 27.96,
+     "coldest": 23.05,
+     "over": 0.00248,
+     "wear": 21.88,
+     "saving": 27.52
+    },
+    {
+     "cooling_kwh": 88639.2,
+     "servers_kwh": 772518.4,
+     "hottest": 27.6,
+     "coldest": 23.08,
+     "over": 0.00327,
+     "wear": 18.92,
+     "saving": 21.8
+    }
+   ]
+  },
+  {
+   "by": "chance-2",
+   "id": 310,
+   "size": 93,
+   "learnt": 27.94,
+   "saving": 24.81,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17480.4,
+     "servers_kwh": 171065.2,
+     "hottest": 27.97,
+     "coldest": 23.05,
+     "over": 0.00265,
+     "wear": 21.14,
+     "saving": 27.72
+    },
+    {
+     "cooling_kwh": 88314.5,
+     "servers_kwh": 772725.6,
+     "hottest": 27.72,
+     "coldest": 23.08,
+     "over": 0.00647,
+     "wear": 18.08,
+     "saving": 21.9
+    }
+   ]
+  },
+  {
+   "by": "chance-2",
+   "id": 320,
+   "size": 107,
+   "learnt": 27.84,
+   "saving": 24.66,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17536.0,
+     "servers_kwh": 171065.2,
+     "hottest": 27.97,
+     "coldest": 23.05,
+     "over": 0.00265,
+     "wear": 21.27,
+     "saving": 27.49
+    },
+    {
+     "cooling_kwh": 88393.9,
+     "servers_kwh": 772725.6,
+     "hottest": 27.72,
+     "coldest": 23.08,
+     "over": 0.00647,
+     "wear": 18.2,
+     "saving": 21.83
+    }
+   ]
+  },
+  {
+   "by": "chance-1",
+   "id": 290,
+   "size": 90,
+   "learnt": 29.13,
+   "saving": 25.55,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17217.6,
+     "servers_kwh": 171092.3,
+     "hottest": 28.29,
+     "coldest": 23.05,
+     "over": 0.00413,
+     "wear": 24.3,
+     "saving": 28.67
+    },
+    {
+     "cooling_kwh": 88117.0,
+     "servers_kwh": 772281.8,
+     "hottest": 27.02,
+     "coldest": 23.08,
+     "over": 0.0,
+     "wear": 26.92,
+     "saving": 22.44
+    }
+   ]
+  },
+  {
+   "by": "chance-3",
+   "id": 327,
+   "size": 78,
+   "learnt": 25.01,
+   "saving": 23.87,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17649.2,
+     "servers_kwh": 171143.0,
+     "hottest": 27.01,
+     "coldest": 21.72,
+     "over": 0.0,
+     "wear": 4.4,
+     "saving": 26.73
+    },
+    {
+     "cooling_kwh": 89410.9,
+     "servers_kwh": 772683.7,
+     "hottest": 27.19,
+     "coldest": 23.08,
+     "over": 0.00207,
+     "wear": 4.54,
+     "saving": 21.0
+    }
+   ]
+  },
+  {
+   "by": "chance-1",
+   "id": 304,
+   "size": 90,
+   "learnt": 29.07,
+   "saving": 25.34,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17314.5,
+     "servers_kwh": 171092.3,
+     "hottest": 28.29,
+     "coldest": 23.05,
+     "over": 0.00413,
+     "wear": 24.29,
+     "saving": 28.28
+    },
+    {
+     "cooling_kwh": 88152.0,
+     "servers_kwh": 772281.8,
+     "hottest": 27.02,
+     "coldest": 23.08,
+     "over": 0.0,
+     "wear": 26.92,
+     "saving": 22.41
+    }
+   ]
+  },
+  {
+   "by": "chance-3",
+   "id": 325,
+   "size": 78,
+   "learnt": 25.07,
+   "saving": 23.6,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17751.1,
+     "servers_kwh": 171143.0,
+     "hottest": 27.01,
+     "coldest": 21.72,
+     "over": 0.0,
+     "wear": 4.36,
+     "saving": 26.31
+    },
+    {
+     "cooling_kwh": 89528.0,
+     "servers_kwh": 772683.7,
+     "hottest": 27.19,
+     "coldest": 23.08,
+     "over": 0.00207,
+     "wear": 4.54,
+     "saving": 20.9
+    }
+   ]
+  },
+  {
+   "by": "chance-1",
+   "id": 318,
+   "size": 115,
+   "learnt": 29.6,
+   "saving": 24.72,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17350.3,
+     "servers_kwh": 171152.2,
+     "hottest": 28.55,
+     "coldest": 23.05,
+     "over": 0.00463,
+     "wear": 29.8,
+     "saving": 27.89
+    },
+    {
+     "cooling_kwh": 88786.9,
+     "servers_kwh": 772654.7,
+     "hottest": 27.26,
+     "coldest": 23.08,
+     "over": 0.00055,
+     "wear": 32.6,
+     "saving": 21.55
+    }
+   ]
+  },
+  {
+   "by": "chance-2",
+   "id": 304,
+   "size": 68,
+   "learnt": 27.81,
+   "saving": 24.71,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17051.9,
+     "servers_kwh": 171455.9,
+     "hottest": 28.57,
+     "coldest": 23.05,
+     "over": 0.00703,
+     "wear": 13.27,
+     "saving": 27.87
+    },
+    {
+     "cooling_kwh": 87191.5,
+     "servers_kwh": 774246.6,
+     "hottest": 27.26,
+     "coldest": 23.08,
+     "over": 0.00067,
+     "wear": 13.98,
+     "saving": 21.56
+    }
+   ]
+  },
+  {
+   "by": "chance-1",
+   "id": 317,
+   "size": 129,
+   "learnt": 29.77,
+   "saving": 25.3,
+   "safe": false,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17193.7,
+     "servers_kwh": 171151.2,
+     "hottest": 28.7,
+     "coldest": 23.05,
+     "over": 0.00463,
+     "wear": 38.42,
+     "saving": 28.53
+    },
+    {
+     "cooling_kwh": 88184.9,
+     "servers_kwh": 772649.8,
+     "hottest": 27.26,
+     "coldest": 23.08,
+     "over": 0.00055,
+     "wear": 44.17,
+     "saving": 22.07
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "episodes": [
+   "chicago, a year",
+   "tucson, a year",
+   "port-angeles, a year",
+   "granada, a year",
+   "helsinki, a year",
+   "tucson, a year, load in bursts",
+   "helsinki, a year, load in bursts"
+  ],
+  "building": [
+   {
+    "cooling_kwh": 118467.8,
+    "servers_kwh": 769412.1,
+    "hottest": 24.0,
+    "coldest": 22.99,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   {
+    "cooling_kwh": 146150.8,
+    "servers_kwh": 769378.8,
+    "hottest": 24.04,
+    "coldest": 22.97,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   {
+    "cooling_kwh": 45984.9,
+    "servers_kwh": 769167.5,
+    "hottest": 23.99,
+    "coldest": 23.0,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   {
+    "cooling_kwh": 81988.8,
+    "servers_kwh": 769370.9,
+    "hottest": 24.03,
+    "coldest": 22.99,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   {
+    "cooling_kwh": 60974.0,
+    "servers_kwh": 769352.6,
+    "hottest": 23.98,
+    "coldest": 22.99,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   {
+    "cooling_kwh": 128377.8,
+    "servers_kwh": 640700.4,
+    "hottest": 24.01,
+    "coldest": 22.97,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   {
+    "cooling_kwh": 56052.0,
+    "servers_kwh": 642526.4,
+    "hottest": 23.93,
+    "coldest": 22.93,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   }
+  ],
+  "winner": {
+   "saving": 32.79,
+   "safe": true,
+   "size": 144,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 83348.4,
+     "servers_kwh": 768464.0,
+     "hottest": 27.01,
+     "coldest": 21.0,
+     "over": 0.0,
+     "wear": 10.35,
+     "saving": 30.44
+    },
+    {
+     "cooling_kwh": 111042.9,
+     "servers_kwh": 773075.1,
+     "hottest": 27.02,
+     "coldest": 22.34,
+     "over": 0.0,
+     "wear": 17.66,
+     "saving": 21.49
+    },
+    {
+     "cooling_kwh": 28197.2,
+     "servers_kwh": 765697.9,
+     "hottest": 27.02,
+     "coldest": 22.16,
+     "over": 0.0,
+     "wear": 9.85,
+     "saving": 46.23
+    },
+    {
+     "cooling_kwh": 57671.5,
+     "servers_kwh": 769433.5,
+     "hottest": 27.02,
+     "coldest": 22.19,
+     "over": 0.0,
+     "wear": 17.96,
+     "saving": 29.58
+    },
+    {
+     "cooling_kwh": 41115.7,
+     "servers_kwh": 765475.5,
+     "hottest": 27.01,
+     "coldest": 21.03,
+     "over": 0.0,
+     "wear": 6.33,
+     "saving": 38.93
+    },
+    {
+     "cooling_kwh": 97583.5,
+     "servers_kwh": 641356.1,
+     "hottest": 27.02,
+     "coldest": 20.28,
+     "over": 0.0,
+     "wear": 11.55,
+     "saving": 23.48
+    },
+    {
+     "cooling_kwh": 38759.7,
+     "servers_kwh": 637732.8,
+     "hottest": 27.01,
+     "coldest": 18.94,
+     "over": 0.0,
+     "wear": 5.09,
+     "saving": 39.4
+    }
+   ]
+  },
+  "chance": {
+   "saving": 21.48,
+   "safe": true,
+   "size": 67,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 91724.9,
+     "servers_kwh": 772572.1,
+     "hottest": 27.02,
+     "coldest": 22.97,
+     "over": 0.0,
+     "wear": 0.74,
+     "saving": 19.91
+    },
+    {
+     "cooling_kwh": 117661.7,
+     "servers_kwh": 772452.3,
+     "hottest": 27.02,
+     "coldest": 23.17,
+     "over": 0.0,
+     "wear": 1.04,
+     "saving": 17.39
+    },
+    {
+     "cooling_kwh": 31959.2,
+     "servers_kwh": 772718.9,
+     "hottest": 27.02,
+     "coldest": 23.14,
+     "over": 0.0,
+     "wear": 0.66,
+     "saving": 22.78
+    },
+    {
+     "cooling_kwh": 60554.0,
+     "servers_kwh": 772693.6,
+     "hottest": 27.02,
+     "coldest": 23.16,
+     "over": 0.0,
+     "wear": 0.49,
+     "saving": 22.09
+    },
+    {
+     "cooling_kwh": 44106.8,
+     "servers_kwh": 772279.4,
+     "hottest": 27.01,
+     "coldest": 23.09,
+     "over": 0.0,
+     "wear": 0.47,
+     "saving": 22.86
+    },
+    {
+     "cooling_kwh": 101904.2,
+     "servers_kwh": 642141.4,
+     "hottest": 27.02,
+     "coldest": 23.17,
+     "over": 0.0,
+     "wear": 1.04,
+     "saving": 19.5
+    },
+    {
+     "cooling_kwh": 40303.8,
+     "servers_kwh": 643797.9,
+     "hottest": 27.01,
+     "coldest": 21.4,
+     "over": 0.0,
+     "wear": 0.47,
+     "saving": 25.83
+    }
+   ]
+  },
+  "fixed": {
+   "saving": 20.47,
+   "safe": true,
+   "size": 13,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 92418.7,
+     "servers_kwh": 773493.8,
+     "hottest": 27.01,
+     "coldest": 23.1,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 18.54
+    },
+    {
+     "cooling_kwh": 115619.3,
+     "servers_kwh": 773576.1,
+     "hottest": 27.02,
+     "coldest": 23.17,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 18.02
+    },
+    {
+     "cooling_kwh": 32232.3,
+     "servers_kwh": 773501.8,
+     "hottest": 27.01,
+     "coldest": 23.14,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 20.48
+    },
+    {
+     "cooling_kwh": 59759.0,
+     "servers_kwh": 773524.4,
+     "hottest": 27.02,
+     "coldest": 23.16,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 22.05
+    },
+    {
+     "cooling_kwh": 45225.2,
+     "servers_kwh": 773460.9,
+     "hottest": 27.01,
+     "coldest": 23.09,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 19.09
+    },
+    {
+     "cooling_kwh": 98360.5,
+     "servers_kwh": 643059.9,
+     "hottest": 27.02,
+     "coldest": 23.17,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 21.54
+    },
+    {
+     "cooling_kwh": 40596.4,
+     "servers_kwh": 644764.2,
+     "hottest": 27.01,
+     "coldest": 23.09,
+     "over": 0.0,
+     "wear": 0.02,
+     "saving": 23.58
+    }
+   ]
+  }
+ },
+ "trap": {
+  "published": {
+   "at 23": {
+    "cooling_kwh": 128735.1,
+    "servers_kwh": 906582.5,
+    "hottest": 24.25,
+    "coldest": 23.0,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   "at 27": {
+    "cooling_kwh": 108450.8,
+    "servers_kwh": 1062918.8,
+    "hottest": 27.85,
+    "coldest": 23.0,
+    "over": 0.56865,
+    "wear": 0.01,
+    "saving": -105.68
+   }
+  },
+  "ashrae": {
+   "at 23": {
+    "cooling_kwh": 118467.8,
+    "servers_kwh": 769412.1,
+    "hottest": 24.0,
+    "coldest": 22.99,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0
+   },
+   "at 27": {
+    "cooling_kwh": 92415.6,
+    "servers_kwh": 773482.2,
+    "hottest": 27.01,
+    "coldest": 23.03,
+    "over": 0.0,
+    "wear": 0.01,
+    "saving": 18.56
+   }
+  }
+ },
+ "parts": {
+  "follows the air outside": {
+   "saving": 24.47,
+   "safe": true
+  },
+  "lets the rooms warm up": {
+   "saving": 28.02,
+   "safe": true
+  },
+  "remembers yesterday's load": {
+   "saving": 30.71,
+   "safe": true
+  },
+  "shuts out the humid air": {
+   "saving": 30.94,
+   "safe": true
+  },
+  "changes the water": {
+   "saving": 34.09,
+   "safe": true
+  }
+ }
+}

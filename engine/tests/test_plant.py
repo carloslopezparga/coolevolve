@@ -106,3 +106,10 @@ def test_climates_have_their_design_days(climate):
     assert cold["day_type"] == "WinterDesignDay" and hot["day_type"] == "SummerDesignDay"
     assert cold["maximum_dry_bulb_temperature"] < 5 < 20 < hot["maximum_dry_bulb_temperature"]
     assert -90 < place["latitude"] < 90 and {type(cold["month"]), type(hot["day_of_month"])} == {int}
+
+
+def test_with_the_air_of_the_building_that_lever_does_nothing(july):
+    still, moved = (simulate(lambda obs, memory, air=air: {"room": 25.0, "air": air}, "chicago", july, own_air=True)[0]
+                    for air in (14.0, 22.0))
+    assert still.cooling_kwh == moved.cooling_kwh and still.hottest == moved.hottest
+    assert max(still.hottest) > 24.5                                # and the other two work

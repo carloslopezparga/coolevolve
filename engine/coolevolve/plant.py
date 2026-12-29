@@ -133,7 +133,7 @@ def _place(climate: str) -> tuple[dict, dict]:
             days)
 
 
-def _building(climate: str, periods: Iterable[Period], servers: str, controlled: bool) -> dict:
+def _building(climate: str, periods: Iterable[Period], servers: str, free_air: bool) -> dict:
     model = json.loads((_data() / "buildings" / BUILDING).read_text(encoding="utf-8"))
     model["Site:Location"], model["SizingPeriod:DesignDay"] = _place(climate)
     next(iter(model["Timestep"].values()))["number_of_timesteps_per_hour"] = STEPS_PER_HOUR
@@ -147,7 +147,7 @@ def _building(climate: str, periods: Iterable[Period], servers: str, controlled:
     model["Output:Variable"] = {
         f"o{i}": {"key_value": key, "variable_name": name, "reporting_frequency": "Timestep"}
         for i, (name, key) in enumerate(SENSORS.values())}
-    if controlled:
+    if free_air:
         _free_the_air(model)
     if servers == "ashrae":
         calibrate_servers(model)
@@ -193,14 +193,16 @@ def bursts(steps: int, seed: int) -> list[float]:
 
 # ------------------------------------------------------------------------------------------------------------ simulating
 def simulate(controller: Controller | None, climate: str, periods: Iterable[Period] = YEAR, *, servers: str = "ashrae",
-             load_seed: int | None = None, into: list[Trace] | None = None) -> list[Trace]:
+             load_seed: int | None = None, own_air: bool = False, into: list[Trace] | None = None) -> list[Trace]:
     """Run EnergyPlus once and return what happened in each period. Without a controller, the building as it is.
 
-    With `load_seed` the servers' load comes in blocks (`bursts`) instead of the same day over and over. With `into`, the
-    traces can be followed from outside while they are being written."""
+    With `load_seed` the servers' load comes in blocks (`bursts`) instead of the same day over and over. With `own_air` the
+    building goes on working out the temperature of its air, as in Sinergym's benchmark, and that lever does nothing. With
+    `into`, the traces can be followed from outside while they are being written."""
     from pyenergyplus.api import EnergyPlusAPI
 
     periods = list(periods)
+    free_air = controller is not None and not own_air
     traces = [] if into is None else into
     traces += [Trace() for _ in periods]
     problem: list[BaseException] = []
@@ -215,8 +217,9 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
             handles[name] = ex.get_variable_handle(s, variable, key)
         for meter in chain(*METERS.values()):
             handles[meter] = ex.get_meter_handle(s, meter)
-        for lever, schedule in {**(SCHEDULES if controller else {}), "load": "Data Center CPU Loading Schedule"}.items():
-            handles[f"set {lever}"] = ex.get_actuator_handle(s, "Schedule:Compact", "Schedule Value", schedule)
+        for lever, schedule in {**SCHEDULES, "load": "Data Center CPU Loading Schedule"}.items():
+            if lever != "air" or free_air:
+                handles[f"set {lever}"] = ex.get_actuator_handle(s, "Schedule:Compact", "Schedule Value", schedule)
         missing = [name for name, handle in handles.items() if handle < 0]
         if missing:
             raise SimulationFailed(f"EnergyPlus does not know: {', '.join(missing)}")
@@ -251,7 +254,7 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
             asked = controller({"month": ex.month(s), "hour": ex.hour(s) + ex.minutes(s) / 60, **read, **levers},
                                now["memory"]) if controller else {}
             for lever, (low, high) in LEVERS.items():
-                if lever not in asked:
+                if lever not in asked or f"set {lever}" not in handles:
                     continue
                 wanted = float(asked[lever])
                 if wanted != wanted:
@@ -270,7 +273,7 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
     folder = Path(tempfile.mkdtemp(prefix="coolevolve-"))
     try:
         model = folder / "model.epJSON"
-        model.write_text(json.dumps(_building(climate, periods, servers, controller is not None)), encoding="utf-8")
+        model.write_text(json.dumps(_building(climate, periods, servers, free_air)), encoding="utf-8")
         code = api.runtime.run_energyplus(state, [
             "-w", str(_data() / "weather" / f"{CLIMATES[climate]}.epw"), "-d", str(folder / "out"), str(model)])
         if problem:

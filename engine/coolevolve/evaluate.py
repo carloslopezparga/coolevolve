@@ -16,7 +16,7 @@ from functools import cache
 from itertools import pairwise
 
 from .controller import NotAllowed, load, size
-from .plant import LEVERS, STEPS_PER_HOUR, YEAR, Period, Trace, simulate
+from .plant import LEVERS, STEPS_PER_HOUR, YEAR, Controller, Period, Trace, simulate
 
 WARMEST, COLDEST = 27.0, 18.0       # °C, the range that ASHRAE recommends for the air of a data centre
 SLACK = 0.1                         # a thermostat goes a few hundredths over what it is asked for
@@ -32,6 +32,11 @@ class Episode:
     periods: tuple[Period, ...] = YEAR
     load_seed: int | None = None            # None: the load of the model, the same day over and over
     servers: str = "ashrae"
+    own_air: bool = False                   # True: Sinergym's benchmark as it is, with its two levers
+
+    def simulate(self, controller: Controller | None, **more) -> list[Trace]:
+        return simulate(controller, self.climate, self.periods, servers=self.servers, load_seed=self.load_seed,
+                        own_air=self.own_air, **more)
 
     @property
     def name(self) -> str:
@@ -78,8 +83,7 @@ def measure(traces: list[Trace]) -> Result:
 @cache
 def reference(episode: Episode) -> Result:
     """The building with nobody touching it: its own schedules."""
-    return measure(simulate(None, episode.climate, episode.periods, servers=episode.servers,
-                            load_seed=episode.load_seed))
+    return measure(episode.simulate(None))
 
 
 def saving(got: Result, base: Result) -> Result:
@@ -88,8 +92,7 @@ def saving(got: Result, base: Result) -> Result:
 
 
 def run(source: str, episode: Episode) -> Result:
-    traces = simulate(load(source), episode.climate, episode.periods, servers=episode.servers, load_seed=episode.load_seed)
-    return saving(measure(traces), reference(episode))
+    return saving(measure(episode.simulate(load(source))), reference(episode))
 
 
 @dataclass(frozen=True)
