@@ -13,12 +13,12 @@
 
 **Un agente de IA que escribe, prueba y evoluciona código de control que se puede leer. Primera misión: enfriar centros de datos.**
 
-[Documento del proyecto](docs/PROJECT.md) &nbsp;·&nbsp; [In English](README.md)
+[El motor](engine/README.es.md) &nbsp;·&nbsp; [La historia de su primera tanda](docs/CASE_STUDY.es.md) &nbsp;·&nbsp; [Documento del proyecto](docs/PROJECT.md) &nbsp;·&nbsp; [In English](README.md)
 
 [Abre la máquina en 3D](https://motionforge-gamma.vercel.app/taller/coolevolve): gírala, párala y mira por dentro [el controlador](https://motionforge-gamma.vercel.app/taller/coolevolve#1), [el simulador](https://motionforge-gamma.vercel.app/taller/coolevolve#2), [lo que cuesta enfriar](https://motionforge-gamma.vercel.app/taller/coolevolve#3), [lo que se controla](https://motionforge-gamma.vercel.app/taller/coolevolve#4) y [la nota](https://motionforge-gamma.vercel.app/taller/coolevolve#5).
 
 > [!NOTE]
-> **En desarrollo, fase F0.** El documento del proyecto y su web están escritos. El motor evolutivo no, así que todavía no hay resultados: todo lo que sigue describe el diseño. La imagen ilustra la idea, no es una simulación.
+> **En desarrollo, fase F1.** El motor funciona y ha hecho [su primera tanda](#primeros-resultados), en simulación. Es un solo edificio y una sola tanda: [esto es lo que no demuestra](engine/README.es.md#lo-que-no-demuestra). La imagen de arriba ilustra la idea.
 
 ## La idea
 
@@ -27,8 +27,8 @@ La refrigeración se lleva entre el 7 y el 30 % de la energía de un centro de d
 CoolEvolve busca una tercera vía: un LLM propone controladores en Python corriente, un simulador los puntúa y de los mejores sale la siguiente generación. Lo que queda es un programa corto que un ingeniero puede leer, auditar y poner en marcha.
 
 1. **Proponer.** Un LLM cambia los mejores controladores.
-2. **Simular.** Sinergym y EnergyPlus hacen funcionar el centro de datos con cada uno.
-3. **Puntuar.** La energía de refrigeración, más una penalización por temperatura.
+2. **Simular.** EnergyPlus hace funcionar el centro de datos de [Sinergym](https://github.com/ugr-sail/sinergym) con cada uno.
+3. **Puntuar.** La electricidad que deja de pagar todo el edificio. El calor es un límite: quien se lo salta queda fuera.
 4. **Seleccionar.** Sobreviven los mejores, con algo de diversidad, y vuelta a empezar.
 
 Comparado con lo que hay:
@@ -37,11 +37,26 @@ Comparado con lo que hay:
 - **El aprendizaje por refuerzo** ahorra mucho en simulación, pero necesita miles de episodios y acaba siendo una caja negra.
 - **CoolEvolve** aspira a ahorrar lo mismo o más, con código que se lee y con menos simulaciones. Eso está por medir.
 
-El evaluador es la pieza crítica, porque el agente se aprovechará de cualquier cosa que mida. El diseño lleva límites duros de temperatura, episodios de prueba ocultos, climas y cargas que no ha visto, ejecución aislada y una revisión del ganador a mano.
+El evaluador es la pieza crítica, porque el agente se aprovechará de cualquier cosa que mida. Lleva límites duros de temperatura, episodios de prueba ocultos, climas y cargas de los que nadie ha aprendido, y revisa cada programa antes de ejecutarlo. Falta una parte del diseño: que otra persona revise a mano al ganador.
+
+## Primeros resultados
+
+Claude escribió 29 controladores. El mejor ahorra un **32,8 %** de la electricidad de frío en un examen de siete años enteros simulados, en cinco climas, y ninguna sala pasa de 27,02 °C. El mejor de 987 escritos al azar ahorra un 21,5 %, y tres números fijos, elegidos lo mejor posible, un 20,5 %.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/first-run-tall-es-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/readme/first-run-tall-es-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/first-run-wide-es-dark.svg">
+  <img src="docs/readme/first-run-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los programas probados en doce semanas de Chicago: Claude llega al 35,0 % con el 27.º; el azar, al 29,8 % en la mejor de sus tres tandas de 329; tres números fijos, al 22,2 %. A la derecha, los siete años del examen: el ganador ahorra entre el 21,5 % de Tucson y el 46,2 % de Port Angeles, y en todos más que los otros dos.">
+</picture>
+
+- **Se puede leer.** [El ganador](engine/results/first-run/winner.py) tiene 18 líneas, y cada una de sus reglas se puede quitar para ver [cuánto vale](engine/README.es.md#la-primera-tanda). La que más hace es seguir al aire de fuera mientras está fresco.
+- **Contar solo el frío elige al que no es.** En el modelo del propio banco de pruebas, las salas más calientes gastan un 16 % menos en frío y hacen gastar tanto más a los servidores que [todo el edificio paga un 13 % más](engine/README.es.md#qué-cuenta-como-mejor).
+- **El azar se aprende sus semanas de memoria.** Diez de sus doce finalistas se calentaron de más en episodios que no habían visto. Por eso hay un grupo para aprender y otro para elegir.
 
 ## Prueba el bucle
 
-Hay una versión de juguete en el navegador: **[evoluciona uno](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona)**. Los cambios los propone el azar en vez de un LLM y la sala es un balance de calor en vez de EnergyPlus, así que lo que ahorra no dice nada del de verdad.
+El de verdad son tres líneas, y sin clave: [el motor](engine/README.es.md). Y hay una versión de juguete en el navegador: **[evoluciona uno](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona)**. Ahí los cambios los propone el azar en vez de un LLM y la sala es un balance de calor en vez de EnergyPlus, así que lo que ahorra no dice nada del de verdad.
 
 <p>
 <a href="https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona">
@@ -56,7 +71,7 @@ Hay una versión de juguete en el navegador: **[evoluciona uno](https://motionfo
 </a>
 </p>
 
-Lo que sí enseña es por qué el evaluador es la pieza crítica:
+Lo que sí enseña el juguete es por qué el evaluador es la pieza crítica:
 
 - **Sin el límite de temperatura,** el ganador deja los servidores a 35 °C.
 - **Sin días ocultos,** nadie se daría cuenta de que casi la mitad de los ganadores fallan en una ola de calor que no habían visto.
@@ -65,8 +80,8 @@ Lo que sí enseña es por qué el evaluador es la pieza crítica:
 
 | Fase | Qué |
 | --- | --- |
-| **F0 · Base técnica** (ahora)<br>Oct–nov 2026 | Reproducir un ejemplo de ShinkaEvolve y ejecutar Sinergym |
-| F1 · MVP<br>Dic 2026–feb 2027 | Las referencias (control por defecto, PPO, SAC) y el primer controlador evolucionado |
+| F0 · Base técnica<br>Oct–nov 2026 | Ejecutar Sinergym: hecho. Reproducir un ejemplo de ShinkaEvolve: pendiente |
+| **F1 · MVP** (ahora)<br>Dic 2026–feb 2027 | Control por defecto y primer controlador evolucionado: hechos. PPO y SAC: en marcha |
 | F2 · Rigor<br>Mar–jun 2027 | Varios climas y cargas |
 | F3 · Paper<br>Jun–ago 2027 | Envío a un workshop |
 | F4 · Piloto<br>Sep–dic 2027 | Piloto con un gemelo digital real |
@@ -76,7 +91,7 @@ Lo que sí enseña es por qué el evaluador es la pieza crítica:
 
 - **Documento del proyecto**, en [`docs/PROJECT.md`](docs/PROJECT.md) ([en inglés](docs/PROJECT.en.md)). Escrito. Problema, bucle, métricas, riesgos y fuentes.
 - **Web del proyecto, en español y en inglés**, en [`web/`](web/). Funciona en local; todavía no está publicada.
-- **Motor evolutivo**, en [`engine/`](engine/). Vacío: previsto para la F1.
+- **Motor evolutivo**, en [`engine/`](engine/). Funciona y se prueba en Linux y en Windows. Con todos los programas de la primera tanda.
 
 ## Abrir la web
 

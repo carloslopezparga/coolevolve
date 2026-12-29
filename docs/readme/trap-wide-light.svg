@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 206" width="830" height="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<text x="4.0" y="18.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">20 MWh less for cooling, 156 more for the servers</text>
+<text x="4.0" y="38.0" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400">A year in Chicago, with the benchmark&#x27;s own servers</text>
+<path d="M4.0 60.0L22.0 60.0" stroke="#1598a8" stroke-width="8"/>
+<text x="30.0" y="64.5" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">cooling</text>
+<path d="M90.0 60.0L108.0 60.0" stroke="#e8551a" stroke-width="8"/>
+<text x="116.0" y="64.5" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">servers</text>
+<text x="4.0" y="111.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">Rooms at 23 °C</text>
+<text x="720.0" y="111.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">1,035.3 MWh</text>
+<rect x="118.0" y="88.0" width="63.8" height="36.0" rx="2" fill="#1598a8"/>
+<rect x="183.8" y="88.0" width="455.6" height="36.0" rx="2" fill="#e8551a"/>
+<text x="149.9" y="111.0" font-size="13" fill="#0d1117" text-anchor="middle" font-weight="600">128.7</text>
+<text x="194.8" y="111.0" font-size="13" fill="#0d1117" text-anchor="start" font-weight="600">906.6</text>
+<text x="4.0" y="167.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">Rooms at 27 °C</text>
+<text x="720.0" y="159.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">1,171.4 MWh</text>
+<text x="720.0" y="177.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">+13%</text>
+<rect x="118.0" y="144.0" width="53.6" height="36.0" rx="2" fill="#1598a8"/>
+<rect x="173.6" y="144.0" width="534.4" height="36.0" rx="2" fill="#e8551a"/>
+<text x="144.8" y="167.0" font-size="13" fill="#0d1117" text-anchor="middle" font-weight="600">108.5</text>
+<text x="184.6" y="167.0" font-size="13" fill="#0d1117" text-anchor="start" font-weight="600">1,062.9</text>
+</svg>

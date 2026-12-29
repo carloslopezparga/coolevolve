@@ -1,13 +1,129 @@
-# engine
+[← CoolEvolve](../README.md) &nbsp;·&nbsp; [En español](README.es.md)
 
-Empty for now. The evolution engine is planned for phase F1 of the [roadmap](../README.md#roadmap).
+# The engine
 
-What it will be is already written down: [the loop](../docs/PROJECT.en.md#3-how-it-works-an-evolutionary-loop), [the architecture](../docs/PROJECT.en.md#6-technical-architecture) and [how it will be measured](../docs/PROJECT.en.md#7-measures-of-success).
-A toy version of the loop [runs in the browser](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona).
+Controllers are text. EnergyPlus runs a data centre with each one, an evaluator marks it, and the best ones are where the next one starts from.
 
----
+```bash
+cd engine
+pip install -e .
 
-Vacío por ahora. El motor evolutivo está previsto para la fase F1 de la [hoja de ruta](../README.es.md#hoja-de-ruta).
+# the best that three fixed
+# numbers can do
+python -m coolevolve fixed
 
-Lo que será ya está escrito: [el bucle](../docs/PROJECT.md#3-cómo-funciona-un-bucle-evolutivo), [la arquitectura](../docs/PROJECT.md#6-arquitectura-técnica) y [cómo se medirá](../docs/PROJECT.md#7-métricas-de-éxito).
-Una versión de juguete del bucle [corre en el navegador](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona).
+# a hundred by chance: no key
+python -m coolevolve \
+  evolve mine --budget 100
+
+# where the electricity goes
+python -m coolevolve look \
+  results/first-run/winner.py
+```
+
+Python 3.12 or later, on Linux, Windows or a Mac with Apple silicon. EnergyPlus comes with the install. A whole year of the data centre takes about ten seconds.
+
+## A controller
+
+A Python function that runs every ten minutes of the simulation:
+
+```python
+def controller(obs, memory):
+    air = 18.0
+    out = obs["outdoor_temp"]
+    if out < 11:
+        air = 13.0
+    return {
+        "room": 27.0,
+        "water": 10.0,
+        "air": air,
+    }
+```
+
+- **It moves three things,** in °C: what the thermostats of the rooms ask for (20 to 27), the water that leaves the chiller (5 to 10) and the air that goes to the servers (12 to 24). None of them moves more than one degree at a time.
+- **It reads what a real building knows:** the weather outside, the load of the servers, the temperature of the two rooms, the power of the cooling, the hour and its own levers. `memory` keeps what it wants to remember.
+- **It can only do arithmetic.** The text may have been written by a language model, so [`controller.py`](coolevolve/controller.py) checks it before it runs. No imports, no `while`, no recursion: it always ends. And 300 nodes of syntax at most, some thirty lines, because one that nobody reads is not a result of this project.
+
+The data centre is the two-zone one of [Sinergym](https://github.com/ugr-sail/sinergym)'s benchmark, with its weather files. Its two levers are there, and one more: the temperature of the supply air, which the benchmark leaves fixed and is the first thing that a real plant moves. [A test](tests/test_plant.py) checks that the building spends here what Sinergym says.
+
+## What counts as better
+
+An agent optimises whatever it is measured by, so [`evaluate.py`](coolevolve/evaluate.py) is where the care goes.
+
+**The whole site pays.** This is why. In the model that the benchmark brings, the power of the processors follows the example curve of EnergyPlus's manual, and doubles between 15 and 30 °C. A year in Chicago with it:
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/trap-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/trap-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/trap-wide-dark.svg">
+  <img src="../docs/readme/trap-wide-light.svg" width="100%" alt="Two bars with the electricity of a year in Chicago. With the rooms at 23 °C, as built, 128.7 MWh for cooling and 906.6 for the servers: 1,035.3. With the rooms at 27 °C, 108.5 and 1,062.9: 1,171.4, 13% more.">
+</picture>
+
+Warming the rooms saves 16% of the cooling, and whoever looks only at that picks the controller that raises the bill. ASHRAE puts that growth of the servers at [3 to 7%](https://www.ashrae.org/File%20Library/Technical%20Resources/Publication%20Errata%20and%20Updates/Errata_DataProcessing3rdEd.pdf) and not at 100%, so here they are set to 5%. And what a controller makes them spend is charged to it, with any curve.
+
+**Heat is a limit and not a cost.** Neither room above 27 °C, except for one step in a thousand, and never above 28. No saving makes up for it.
+
+**There are three groups of episodes.** Twelve weeks of Chicago to learn from. Others to choose the winner with: the same weeks with a load that comes in bursts, and a year in New York. And an exam that is only looked at when all is decided: seven whole years in five climates.
+
+## Who writes them
+
+- **Chance** changes a program at random: a number, a rule, a piece of another. No network and no key. It is the rival that a language model has to beat to earn its cost.
+- **Claude,** through Anthropic's API, with the task, the best programs and [a report](coolevolve/report.py) of where the electricity goes: `pip install -e .[llm]`, `ANTHROPIC_API_KEY` in the environment, and `evolve mine --with claude`.
+- **Anyone else.** `ask` prints what the next author needs to know and `tell` marks what comes back, from a person or from an agent that is not an API.
+
+Every program that is tried stays in an archive, with who wrote it and its marks. A run can stop and go on from there.
+
+## The first run
+
+Claude wrote 29 programs. Chance wrote 987, in three separate runs. The four best of each one went through the second group, and only then did the winner sit the exam, next to the best that chance found and to the best fixed numbers.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/first-run-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/first-run-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/first-run-wide-dark.svg">
+  <img src="../docs/readme/first-run-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by programs tried in twelve weeks of Chicago: Claude reaches 35.0% with its 27th; chance, 29.8% in the best of its three runs of 329; three fixed numbers, 22.2%. On the right, the seven years of the exam: the winner saves between 21.5% in Tucson and 46.2% in Port Angeles, and in all of them more than the other two.">
+</picture>
+
+| | Learning | Exam |
+| --- | --- | --- |
+| Claude, 29 programs | 35.0% | **32.8%** |
+| Chance, 987 programs | 29.8% | 21.5% |
+| Three fixed numbers, 72 tries | 22.2% | 20.5% |
+
+The percentage is how much of the building's own cooling electricity the whole site stops paying, on average over the years. In the exam, no room went above 27.02 °C with any of the three.
+
+With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%.
+
+[The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth. In the weeks that it learnt from:
+
+| Without the rule that… | It saves |
+| --- | --- |
+| …follows the air outside while it is cool | 24.5% |
+| …lets the rooms warm up to 27 °C | 28.0% |
+| …remembers yesterday's load | 30.7% |
+| …shuts out the humid air | 30.9% |
+| …changes the temperature of the water | 34.1% |
+| None: the whole program | **35.0%** |
+
+What the run taught:
+
+- **Chance learns its weeks by heart.** Of its twelve finalists, ten got too hot in the second group: eight as soon as the load came in bursts, and the other two in New York.
+- **The limit is the hard part.** Claude's first eleven programs saved up to 36% and all of them broke it, for one to three steps in every thousand. The twelfth is always ready for the load to jump. The twentieth learns when it does.
+
+## What it does not show
+
+- **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
+- **The lever of the air is not in Sinergym's benchmark,** so these figures cannot be set next to those of the papers that use it.
+- **Nobody watches the humidity.** The limit is on the temperature of the rooms, as in the benchmark. The air that the servers take in is colder, and too humid or too dry for their class during 58 to 2,179 hours of each year. With the building as it comes, during 269 to 3,916. [`inlet.py`](scripts/inlet.py) counts them.
+- **It is one run.** There is no telling yet how much of it is luck.
+- **Claude wrote from Claude Code** (Opus 5.6, with `ask` and `tell`), and it had seen what the fixed numbers do before it started. The way through the API is only tested with made-up answers.
+
+What comes next, in this order: a limit on the air that the servers take in, and the same run again through the API, several times.
+
+## In each file
+
+- [`plant.py`](coolevolve/plant.py): the data centre in EnergyPlus, its levers and its load.
+- [`controller.py`](coolevolve/controller.py): what a program can do, and how it is checked.
+- [`evaluate.py`](coolevolve/evaluate.py): the marks and the three groups.
+- [`propose.py`](coolevolve/propose.py) and [`evolve.py`](coolevolve/evolve.py): who writes the next one, and the loop with its archive.
+- [`first_run.py`](scripts/first_run.py): from the [archives](results/first-run) of the run to the figures of this page. [`charts.py`](scripts/charts.py) draws them, and [a test](tests/test_results.py) checks that they are the ones written here.

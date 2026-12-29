@@ -1,0 +1,365 @@
+{
+ "building": [
+  {
+   "episode": "chicago, a year",
+   "temp": [
+    15.1,
+    18.8
+   ],
+   "dewpoint": [
+    -21.6,
+    18.4
+   ],
+   "humidity": [
+    4,
+    98
+   ],
+   "hours_outside": 2742,
+   "hours": 8760
+  },
+  {
+   "episode": "tucson, a year",
+   "temp": [
+    15.2,
+    18.8
+   ],
+   "dewpoint": [
+    -19.2,
+    18.3
+   ],
+   "humidity": [
+    6,
+    97
+   ],
+   "hours_outside": 3916,
+   "hours": 8760
+  },
+  {
+   "episode": "port-angeles, a year",
+   "temp": [
+    15.0,
+    18.8
+   ],
+   "dewpoint": [
+    -13.2,
+    18.3
+   ],
+   "humidity": [
+    9,
+    97
+   ],
+   "hours_outside": 269,
+   "hours": 8760
+  },
+  {
+   "episode": "granada, a year",
+   "temp": [
+    15.2,
+    18.8
+   ],
+   "dewpoint": [
+    -3.2,
+    18.1
+   ],
+   "humidity": [
+    22,
+    96
+   ],
+   "hours_outside": 1486,
+   "hours": 8760
+  },
+  {
+   "episode": "helsinki, a year",
+   "temp": [
+    15.1,
+    18.8
+   ],
+   "dewpoint": [
+    -19.3,
+    18.5
+   ],
+   "humidity": [
+    6,
+    98
+   ],
+   "hours_outside": 777,
+   "hours": 8760
+  },
+  {
+   "episode": "tucson, a year, load in bursts",
+   "temp": [
+    15.1,
+    18.9
+   ],
+   "dewpoint": [
+    -18.9,
+    18.3
+   ],
+   "humidity": [
+    5,
+    97
+   ],
+   "hours_outside": 3300,
+   "hours": 8760
+  },
+  {
+   "episode": "helsinki, a year, load in bursts",
+   "temp": [
+    15.1,
+    19.1
+   ],
+   "dewpoint": [
+    -18.9,
+    18.5
+   ],
+   "humidity": [
+    6,
+    98
+   ],
+   "hours_outside": 634,
+   "hours": 8760
+  }
+ ],
+ "fixed": [
+  {
+   "episode": "chicago, a year",
+   "temp": [
+    18.7,
+    19.5
+   ],
+   "dewpoint": [
+    -22.7,
+    18.6
+   ],
+   "humidity": [
+    4,
+    96
+   ],
+   "hours_outside": 1734,
+   "hours": 8760
+  },
+  {
+   "episode": "tucson, a year",
+   "temp": [
+    18.7,
+    19.5
+   ],
+   "dewpoint": [
+    -18.9,
+    18.4
+   ],
+   "humidity": [
+    5,
+    95
+   ],
+   "hours_outside": 2180,
+   "hours": 8760
+  },
+  {
+   "episode": "port-angeles, a year",
+   "temp": [
+    18.7,
+    19.5
+   ],
+   "dewpoint": [
+    -13.5,
+    18.3
+   ],
+   "humidity": [
+    9,
+    95
+   ],
+   "hours_outside": 76,
+   "hours": 8760
+  },
+  {
+   "episode": "granada, a year",
+   "temp": [
+    18.7,
+    19.5
+   ],
+   "dewpoint": [
+    -3.4,
+    18.0
+   ],
+   "humidity": [
+    21,
+    92
+   ],
+   "hours_outside": 715,
+   "hours": 8760
+  },
+  {
+   "episode": "helsinki, a year",
+   "temp": [
+    18.7,
+    19.5
+   ],
+   "dewpoint": [
+    -19.2,
+    18.7
+   ],
+   "humidity": [
+    5,
+    96
+   ],
+   "hours_outside": 522,
+   "hours": 8760
+  },
+  {
+   "episode": "tucson, a year, load in bursts",
+   "temp": [
+    18.7,
+    19.6
+   ],
+   "dewpoint": [
+    -18.9,
+    18.4
+   ],
+   "humidity": [
+    5,
+    95
+   ],
+   "hours_outside": 2174,
+   "hours": 8760
+  },
+  {
+   "episode": "helsinki, a year, load in bursts",
+   "temp": [
+    18.7,
+    19.5
+   ],
+   "dewpoint": [
+    -19.1,
+    18.7
+   ],
+   "humidity": [
+    5,
+    96
+   ],
+   "hours_outside": 512,
+   "hours": 8760
+  }
+ ],
+ "winner": [
+  {
+   "episode": "chicago, a year",
+   "temp": [
+    14.4,
+    23.0
+   ],
+   "dewpoint": [
+    -27.0,
+    18.9
+   ],
+   "humidity": [
+    3,
+    95
+   ],
+   "hours_outside": 1228,
+   "hours": 8760
+  },
+  {
+   "episode": "tucson, a year",
+   "temp": [
+    14.7,
+    23.0
+   ],
+   "dewpoint": [
+    -19.1,
+    19.1
+   ],
+   "humidity": [
+    5,
+    93
+   ],
+   "hours_outside": 1259,
+   "hours": 8760
+  },
+  {
+   "episode": "port-angeles, a year",
+   "temp": [
+    14.6,
+    23.0
+   ],
+   "dewpoint": [
+    -14.8,
+    18.5
+   ],
+   "humidity": [
+    10,
+    95
+   ],
+   "hours_outside": 58,
+   "hours": 8760
+  },
+  {
+   "episode": "granada, a year",
+   "temp": [
+    14.6,
+    23.0
+   ],
+   "dewpoint": [
+    -3.7,
+    18.6
+   ],
+   "humidity": [
+    27,
+    92
+   ],
+   "hours_outside": 485,
+   "hours": 8760
+  },
+  {
+   "episode": "helsinki, a year",
+   "temp": [
+    14.4,
+    23.0
+   ],
+   "dewpoint": [
+    -21.9,
+    18.8
+   ],
+   "humidity": [
+    5,
+    95
+   ],
+   "hours_outside": 473,
+   "hours": 8760
+  },
+  {
+   "episode": "tucson, a year, load in bursts",
+   "temp": [
+    14.4,
+    19.8
+   ],
+   "dewpoint": [
+    -19.1,
+    18.6
+   ],
+   "humidity": [
+    5,
+    95
+   ],
+   "hours_outside": 2179,
+   "hours": 8760
+  },
+  {
+   "episode": "helsinki, a year, load in bursts",
+   "temp": [
+    14.1,
+    19.6
+   ],
+   "dewpoint": [
+    -21.8,
+    18.7
+   ],
+   "humidity": [
+    5,
+    96
+   ],
+   "hours_outside": 554,
+   "hours": 8760
+  }
+ ]
+}

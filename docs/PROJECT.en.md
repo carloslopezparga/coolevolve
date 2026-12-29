@@ -4,7 +4,7 @@
 
 [Versión en español](PROJECT.md) &nbsp;·&nbsp; [← README](../README.md)
 
-> **Status:** in development (phase F0, November 2026). Final-year project of the degree in Industrial Technologies Engineering (ETSII-UPM), with the ambition of becoming a startup. There are no published results yet: the figures in this document describe the problem and the goals, not achievements.
+> **Status:** in development (phase F1, December 2026). Final-year project of the degree in Industrial Technologies Engineering (ETSII-UPM), with the ambition of becoming a startup. The engine works and has had [its first run](../engine/README.md#the-first-run), in simulation. Its figures are marked as such in this document; the others describe the problem and the goals.
 
 ---
 
@@ -35,9 +35,9 @@ CoolEvolve is an agent that **writes, tests and evolves controllers as code**, s
 ## 3. How it works: an evolutionary loop
 
 1. **Propose.** An LLM writes a variant of the controller in Python by mutating the best programs so far.
-2. **Simulate.** Sinergym + EnergyPlus simulate the operation of the data centre with that controller.
-3. **Score.** An evaluator measures the cooling energy and penalises temperatures out of range.
-4. **Select.** The best programs survive in a database and feed the next generation.
+2. **Simulate.** EnergyPlus simulates the operation of Sinergym's data centre with that controller.
+3. **Score.** An evaluator measures the electricity that the whole site stops paying. Temperature is a limit: whoever breaks it is out.
+4. **Select.** Every program stays in an archive, and the best ones feed the next generation.
 
 **Result:** after many generations, a final controller in **code that can be read, audited and deployed** in the building management system.
 
@@ -50,39 +50,52 @@ for generation in range(N):
     # the best ones, plus diversity
     parents = select(population, k=4)
     child = llm.mutate(parents, context=error_report)
-    result = simulator.run(child, episode="typical_week")
-    score = energy(result) + thermal_penalty(result)
+    result = simulator.run(child, episode="twelve_weeks")
+    # what the servers spend more is charged to it
+    score = electricity_saved_by_the_site(result)
     if meets_constraints(result):
         population.add(child, score)
 
-best = validate_on_hidden_episodes(top(population))
+best = choose_in_episodes_nobody_learnt_from(top(population))
+exam(best)
 ```
 
-### An illustration of how a controller could evolve
+### From the first program to the winner of the first run
 
-> **Careful:** this is an example to explain the idea, **not a result**.
-
-Generation 0, a fixed setpoint:
+They all start from three fixed numbers, those of the building:
 
 ```python
-def controller(obs):
-    return {"cooling_setpoint": 24.0, "heating_setpoint": 18.0}
+def controller(obs, memory):
+    room = 23.0
+    water = 7.0
+    air = 18.0
+    return {"room": room, "water": water, "air": air}
 ```
 
-Generation N, illustrative:
+This is the winner of 29 December 2026, the 27th that Claude wrote:
 
 ```python
-def controller(obs):
-    t_out, load, t_in = obs["outdoor_temp"], obs["it_load"], obs["zone_temp"]
+DAY = 144
 
-    # Use cold outdoor air (free cooling)
-    if t_out < 16 and t_in < 26:
-        return {"cooling_setpoint": 27.0, "heating_setpoint": 18.0}
 
-    # Get ahead of load peaks by lowering the setpoint with a margin
-    margin = 0.8 if load > 0.75 else 0.0
-    return {"cooling_setpoint": round(25.5 - margin, 1), "heating_setpoint": 18.0}
+def controller(obs, memory):
+    """Warm air whenever the load allows it. The load that counts is the one that is about to come."""
+    seen = memory.setdefault("load", [])
+    seen.append(obs["it_load"])
+    # If the last day went like the one before, the next half hour will be like yesterday's. If not, expect the worst.
+    coming = 1.0
+    if len(seen) > 2 * DAY and max(abs(a - b) for a, b in zip(seen[-DAY:], seen[-2 * DAY:-DAY])) < 0.02:
+        coming = max(seen[-DAY - 1:-DAY + 3])
+    warmest = 27.0 - 8.8 * coming
+    # Outdoor air does the work alone while it is cool and dry: then, as cold as it comes.
+    air = max(obs["outdoor_temp"] + 1.5, 12.0)
+    if obs["outdoor_dewpoint"] > 12.5:
+        air = warmest
+    water = 10.0 if obs["outdoor_temp"] < 18.0 else 5.0
+    return {"room": 27.0, "water": water, "air": min(air, warmest)}
 ```
+
+It saves 32.8% of the cooling electricity on average, in seven simulated years. [What each rule is worth, and what the run does not show](../engine/README.md#the-first-run).
 
 You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in the browser. There, chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus.
 
@@ -92,9 +105,9 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 
 | Criterion | How each one does |
 | --- | --- |
-| Energy savings | *Standard control:* the reference<br>*RL:* high in simulation<br>**CoolEvolve:** as good as RL, or better (the goal) |
+| Energy savings | *Standard control:* the reference<br>*RL:* high in simulation<br>**CoolEvolve:** as good as RL, or better (the goal). First run: 32.8% in simulation |
 | Interpretability | *Standard control:* full<br>*RL:* black box<br>**CoolEvolve:** readable code |
-| Trials needed | *Standard control:* few<br>*RL:* thousands of episodes, each one a simulated year<br>**CoolEvolve:** fewer (to be measured) |
+| Trials needed | *Standard control:* few<br>*RL:* thousands of episodes, each one a simulated year<br>**CoolEvolve:** fewer (the goal). First run: 29 programs |
 | Deployment in existing systems | *Standard control:* direct<br>*RL:* hard<br>**CoolEvolve:** direct, because it is code |
 | Trust of the operator | *Standard control:* high<br>*RL:* low<br>**CoolEvolve:** high, because it can be audited |
 
@@ -115,12 +128,12 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 
 | Part | Tool |
 |---|---|
-| Evolutionary engine | ShinkaEvolve, OpenEvolve or CodeEvolve (open source) |
-| Simulator | Sinergym + EnergyPlus, with a Gymnasium interface (a two-zone data centre) |
-| Evaluator | Its own: cooling energy + thermal penalty + hard limits |
-| Baselines | Sinergym's default control, PPO and SAC (Stable-Baselines3) |
-| LLMs | Claude or Gemini API; an open model as an option |
-| Tracking | Git, GitHub and Weights & Biases |
+| Evolutionary engine | Its own, in [`engine/`](../engine/). ShinkaEvolve, OpenEvolve or CodeEvolve (open source), to compare with |
+| Simulator | EnergyPlus 25.2, with the two-zone data centre and the weather of Sinergym |
+| Evaluator | Its own: the electricity of the whole site, with hard limits of temperature |
+| Baselines | The default control, the best fixed numbers and chance. PPO and SAC (Stable-Baselines3) |
+| LLMs | Claude, through its API or through Claude Code; Gemini or an open model as an option |
+| Tracking | Git and GitHub: every program of a run stays in an archive, with its marks |
 
 ### Principles of the evaluator (the critical piece)
 
@@ -129,8 +142,10 @@ The agent optimises whatever the evaluator measures, so it has to be impossible 
 - Hard temperature limits: a controller that breaks them is discarded.
 - Hidden test episodes that the agent never sees while it evolves.
 - Validation in climates and loads it has not seen.
-- Sandboxed execution, and a limit on how complex the code can be.
-- Manual review of the winning controller.
+- The text is checked before it runs, and there is a limit on how complex it can be.
+- Review of the winning controller by hand, by somebody else. Still to be done for the first one.
+
+The first run already showed why. In the model of the benchmark, the servers spend twice as much at 30 °C as at 15 °C, so a controller that only warms the rooms spends 16% less on cooling and makes the whole site pay 13% more. An evaluator that looked at the cooling alone would have called it the best.
 
 ---
 
@@ -138,11 +153,11 @@ The agent optimises whatever the evaluator measures, so it has to be impossible 
 
 | Measure | What it tells |
 | --- | --- |
-| Cooling energy saved | Against Sinergym's default control<br>*Goal:* [to be defined] |
-| Thermal violations | Time with the temperature out of range<br>*Goal:* no worse than the baseline |
-| Sample efficiency | Simulations needed, against PPO and SAC<br>*Goal:* fewer |
-| Generalisation | Performance in climates and loads it has not seen<br>*Goal:* no serious drop |
-| Interpretability | Size and clarity of the final controller<br>*Goal:* an engineer can read it without help |
+| Cooling energy saved | Against Sinergym's default control<br>*Goal:* [to be defined]<br>*First run:* 32.8% on average |
+| Thermal violations | Time with the temperature out of range<br>*Goal:* no worse than the baseline<br>*First run:* none in the rooms, 27.02 °C at most. The humidity is not watched yet |
+| Sample efficiency | Simulations needed, against PPO and SAC<br>*Goal:* fewer<br>*First run:* 29 programs |
+| Generalisation | Performance in climates and loads it has not seen<br>*Goal:* no serious drop<br>*First run:* 35.0% where it learnt, and from 21.5 to 46.2% in the exam |
+| Interpretability | Size and clarity of the final controller<br>*Goal:* an engineer can read it without help<br>*First run:* 18 lines |
 
 ---
 
@@ -150,8 +165,8 @@ The agent optimises whatever the evaluator measures, so it has to be impossible 
 
 | Phase | What |
 | --- | --- |
-| **F0 · Groundwork** *(now)*<br>Oct–Nov 2026 | Python in depth, reproduce a ShinkaEvolve example and run Sinergym |
-| **F1 · MVP**<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository |
+| **F0 · Groundwork**<br>Oct–Nov 2026 | Python in depth and run Sinergym. Reproducing a ShinkaEvolve example is still to be done |
+| **F1 · MVP** *(now)*<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository. PPO and SAC are under way. Repeating the run through the API is still to be done |
 | **F2 · Rigour**<br>Mar–Jun 2027 | Supervisor and co-supervisor, several climates and loads, the actúaupm competition and a technical post |
 | **F3 · Paper**<br>Jun–Aug 2027 | Submission to a NeurIPS or ICLR workshop and first talks with operators |
 | **F4 · Pilot**<br>Sep–Dec 2027 | Pilot with a real digital twin |

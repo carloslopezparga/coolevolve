@@ -4,7 +4,7 @@
 
 [English version](PROJECT.en.md) &nbsp;·&nbsp; [← README](../README.es.md)
 
-> **Estado:** en desarrollo (fase F0, noviembre de 2026). Proyecto de TFG del Grado en Ingeniería en Tecnologías Industriales (ETSII-UPM) con vocación de startup. Todavía no hay resultados publicados: las cifras de este documento describen el problema y los objetivos, no logros conseguidos.
+> **Estado:** en desarrollo (fase F1, diciembre de 2026). Proyecto de TFG del Grado en Ingeniería en Tecnologías Industriales (ETSII-UPM) con vocación de startup. El motor funciona y ha hecho [su primera tanda](../engine/README.es.md#la-primera-tanda), en simulación. Sus cifras van señaladas en este documento; las demás describen el problema y los objetivos.
 
 ---
 
@@ -35,9 +35,9 @@ CoolEvolve es un agente que **escribe, prueba y evoluciona controladores en cód
 ## 3. Cómo funciona: un bucle evolutivo
 
 1. **Propone.** Un LLM escribe una variante del controlador en Python, mutando los mejores programas anteriores.
-2. **Simula.** Sinergym + EnergyPlus simulan la operación del centro de datos con ese controlador.
-3. **Puntúa.** Un evaluador mide la energía de refrigeración y penaliza las temperaturas fuera de rango.
-4. **Selecciona.** Los mejores programas sobreviven en una base de datos y alimentan la siguiente generación.
+2. **Simula.** EnergyPlus simula la operación del centro de datos de Sinergym con ese controlador.
+3. **Puntúa.** Un evaluador mide la electricidad que deja de pagar todo el edificio. La temperatura es un límite: quien se lo salta queda fuera.
+4. **Selecciona.** Todos los programas se quedan en un archivo, y los mejores alimentan la siguiente generación.
 
 **Resultado:** tras muchas generaciones, un controlador final en **código legible, auditable y desplegable** en el sistema de gestión del edificio.
 
@@ -50,39 +50,52 @@ for generacion in range(N):
     # los mejores, más diversidad
     padres = seleccionar(poblacion, k=4)
     hijo = llm.mutar(padres, contexto=informe_errores)
-    resultado = simulador.ejecutar(hijo, episodio="semana_tipo")
-    puntuacion = energia(resultado) + penalizacion_termica(resultado)
+    resultado = simulador.ejecutar(hijo, episodio="doce_semanas")
+    # lo que gasten de más los servidores se le cobra
+    puntuacion = electricidad_que_ahorra_el_edificio(resultado)
     if cumple_restricciones(resultado):
         poblacion.añadir(hijo, puntuacion)
 
-mejor = validar_en_episodios_ocultos(top(poblacion))
+mejor = elegir_en_episodios_de_los_que_nadie_aprendio(top(poblacion))
+examen(mejor)
 ```
 
-### Ejemplo ilustrativo de evolución
+### Del primer programa al ganador de la primera tanda
 
-> **Ojo:** es un ejemplo para explicar la idea, **no un resultado**.
-
-Generación 0, control por consigna fija:
+Todos parten de tres números fijos, los del edificio:
 
 ```python
-def controller(obs):
-    return {"cooling_setpoint": 24.0, "heating_setpoint": 18.0}
+def controller(obs, memory):
+    room = 23.0
+    water = 7.0
+    air = 18.0
+    return {"room": room, "water": water, "air": air}
 ```
 
-Generación N, ilustrativo:
+Este es el ganador del 29 de diciembre de 2026, el 27.º que escribió Claude. En el motor, el código y sus comentarios van en inglés:
 
 ```python
-def controller(obs):
-    t_out, load, t_in = obs["outdoor_temp"], obs["it_load"], obs["zone_temp"]
+DAY = 144
 
-    # Aprovecha el aire exterior frío (free cooling)
-    if t_out < 16 and t_in < 26:
-        return {"cooling_setpoint": 27.0, "heating_setpoint": 18.0}
 
-    # Anticipa picos de carga bajando la consigna con margen
-    margin = 0.8 if load > 0.75 else 0.0
-    return {"cooling_setpoint": round(25.5 - margin, 1), "heating_setpoint": 18.0}
+def controller(obs, memory):
+    """Warm air whenever the load allows it. The load that counts is the one that is about to come."""
+    seen = memory.setdefault("load", [])
+    seen.append(obs["it_load"])
+    # If the last day went like the one before, the next half hour will be like yesterday's. If not, expect the worst.
+    coming = 1.0
+    if len(seen) > 2 * DAY and max(abs(a - b) for a, b in zip(seen[-DAY:], seen[-2 * DAY:-DAY])) < 0.02:
+        coming = max(seen[-DAY - 1:-DAY + 3])
+    warmest = 27.0 - 8.8 * coming
+    # Outdoor air does the work alone while it is cool and dry: then, as cold as it comes.
+    air = max(obs["outdoor_temp"] + 1.5, 12.0)
+    if obs["outdoor_dewpoint"] > 12.5:
+        air = warmest
+    water = 10.0 if obs["outdoor_temp"] < 18.0 else 5.0
+    return {"room": 27.0, "water": water, "air": min(air, warmest)}
 ```
+
+Ahorra de media un 32,8 % de la electricidad de frío, en siete años simulados. [Lo que vale cada regla y lo que la tanda no demuestra](../engine/README.es.md#la-primera-tanda).
 
 En el navegador se puede [evolucionar un controlador de juguete](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona). Allí los cambios los propone el azar en vez de un LLM, y la sala es un balance de calor en vez de EnergyPlus.
 
@@ -92,9 +105,9 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 
 | Criterio | Cómo queda cada uno |
 | --- | --- |
-| Ahorro energético | *Control estándar:* referencia<br>*RL:* alto en simulación<br>**CoolEvolve:** igual o mejor que RL (el objetivo) |
+| Ahorro energético | *Control estándar:* referencia<br>*RL:* alto en simulación<br>**CoolEvolve:** igual o mejor que RL (el objetivo). Primera tanda: 32,8 % en simulación |
 | Interpretabilidad | *Control estándar:* total<br>*RL:* caja negra<br>**CoolEvolve:** código legible |
-| Ensayos necesarios | *Control estándar:* pocos<br>*RL:* miles de episodios, cada uno un año simulado<br>**CoolEvolve:** menos (a medir) |
+| Ensayos necesarios | *Control estándar:* pocos<br>*RL:* miles de episodios, cada uno un año simulado<br>**CoolEvolve:** menos (el objetivo). Primera tanda: 29 programas |
 | Despliegue en sistemas existentes | *Control estándar:* directo<br>*RL:* difícil<br>**CoolEvolve:** directo, porque es código |
 | Confianza del operador | *Control estándar:* alta<br>*RL:* baja<br>**CoolEvolve:** alta, porque se puede auditar |
 
@@ -115,12 +128,12 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 
 | Pieza | Herramienta |
 |---|---|
-| Motor evolutivo | ShinkaEvolve, OpenEvolve o CodeEvolve (open source) |
-| Simulador | Sinergym + EnergyPlus, con interfaz Gymnasium (entorno de centro de datos de dos zonas) |
-| Evaluador | Propio: energía de refrigeración + penalización térmica + restricciones duras |
-| Baselines | Control por defecto de Sinergym, PPO y SAC (Stable-Baselines3) |
-| LLMs | API de Claude o Gemini; modelo abierto como opción |
-| Seguimiento | Git, GitHub y Weights & Biases |
+| Motor evolutivo | Propio, en [`engine/`](../engine/). ShinkaEvolve, OpenEvolve o CodeEvolve (open source), para comparar |
+| Simulador | EnergyPlus 25.2, con el centro de datos de dos zonas y los climas de Sinergym |
+| Evaluador | Propio: la electricidad de todo el edificio, con límites duros de temperatura |
+| Baselines | El control por defecto, los mejores números fijos y el azar. PPO y SAC (Stable-Baselines3) |
+| LLMs | Claude, por su API o desde Claude Code; Gemini o un modelo abierto como opción |
+| Seguimiento | Git y GitHub: todos los programas de una tanda se quedan en un archivo, con su nota |
 
 ### Principios del evaluador (la pieza crítica)
 
@@ -129,8 +142,10 @@ El agente optimiza lo que mide el evaluador, así que tiene que ser imposible de
 - Restricciones duras de temperatura: si se violan, el controlador queda descartado.
 - Episodios de test ocultos que el agente nunca ve durante la evolución.
 - Validación en climas y cargas no vistos.
-- Ejecución en sandbox y límite de complejidad del código.
-- Revisión manual del controlador ganador.
+- El texto se revisa antes de ejecutarlo, y su complejidad tiene un límite.
+- Revisión a mano del controlador ganador, por otra persona. Está pendiente para el primero.
+
+La primera tanda ya enseñó por qué. En el modelo del banco de pruebas, los servidores gastan el doble a 30 °C que a 15 °C, así que un controlador que solo caliente las salas gasta un 16 % menos en frío y hace que todo el edificio pague un 13 % más. Un evaluador que mirara solo el frío lo habría dado por el mejor.
 
 ---
 
@@ -138,11 +153,11 @@ El agente optimiza lo que mide el evaluador, así que tiene que ser imposible de
 
 | Métrica | Qué mide |
 | --- | --- |
-| Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym<br>*Objetivo:* [por definir] |
-| Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline |
-| Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos |
-| Generalización | Rendimiento en climas y cargas no vistos<br>*Objetivo:* sin caída grave |
-| Interpretabilidad | Tamaño y claridad del controlador final<br>*Objetivo:* legible por un ingeniero sin ayuda |
+| Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym<br>*Objetivo:* [por definir]<br>*Primera tanda:* 32,8 % de media |
+| Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline<br>*Primera tanda:* ninguna en las salas, 27,02 °C como mucho. La humedad todavía no se vigila |
+| Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos<br>*Primera tanda:* 29 programas |
+| Generalización | Rendimiento en climas y cargas no vistos<br>*Objetivo:* sin caída grave<br>*Primera tanda:* 35,0 % donde aprendió, y del 21,5 al 46,2 % en el examen |
+| Interpretabilidad | Tamaño y claridad del controlador final<br>*Objetivo:* legible por un ingeniero sin ayuda<br>*Primera tanda:* 18 líneas |
 
 ---
 
@@ -150,8 +165,8 @@ El agente optimiza lo que mide el evaluador, así que tiene que ser imposible de
 
 | Fase | Qué |
 | --- | --- |
-| **F0 · Base técnica** *(ahora)*<br>Oct–nov 2026 | Python a fondo, reproducir un ejemplo de ShinkaEvolve y ejecutar Sinergym |
-| **F1 · MVP**<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público |
+| **F0 · Base técnica**<br>Oct–nov 2026 | Python a fondo y ejecutar Sinergym. Queda pendiente reproducir un ejemplo de ShinkaEvolve |
+| **F1 · MVP** *(ahora)*<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. PPO y SAC están en marcha. Queda pendiente repetir la tanda por la API |
 | **F2 · Rigor**<br>Mar–jun 2027 | Tutor y cotutor, varios climas y cargas, competición actúaupm y post técnico |
 | **F3 · Paper**<br>Jun–ago 2027 | Envío a un workshop de NeurIPS o ICLR y primeras charlas con operadores |
 | **F4 · Piloto**<br>Sep–dic 2027 | Piloto con un gemelo digital real |

@@ -9,10 +9,10 @@ export const en: Content = {
   meta: {
     title: "CoolEvolve — AI that discovers how to cool AI",
     description:
-      "CoolEvolve is an agent that writes, tests and evolves controllers as code, scored by a simulator. First mission: data center cooling. Project in development (phase F0).",
+      "CoolEvolve is an agent that writes, tests and evolves controllers as code, scored by a simulator. First mission: data center cooling. Project in development (phase F1).",
     ogAlt: "CoolEvolve: AI is running hot. A wall of racks goes from hot to cold.",
     ogKicker: "AI that discovers how to cool AI",
-    ogFoot: "in development · F0 · illustrative visualization",
+    ogFoot: "in development · F1 · illustrative visualization",
   },
   sections: {
     idea: { id: "idea", tag: "idea" },
@@ -54,7 +54,7 @@ export const en: Content = {
     generation: "gen",
   },
   hero: {
-    status: "in development · F0",
+    status: "in development · F1",
     headline: ["AI is", "running", "hot."],
     sub: "CoolEvolve is an agent that writes, tests and evolves controllers as code, scored by a simulator, until they beat the industry standard.",
     points: [
@@ -66,7 +66,7 @@ export const en: Content = {
     wallLabel: "Illustrative visualization · not real data",
     wallCota: "rack wall · 12 × 8",
     wallAgent: "agent sweep",
-    note: "Bachelor's thesis at ETSII-UPM with startup ambitions. November 2026: no published results yet.",
+    note: "Bachelor's thesis at ETSII-UPM with startup ambitions. December 2026: first run of the engine, in simulation.",
     scrollHint: "Scroll: the page cools down as you read",
   },
   problem: {
@@ -125,15 +125,15 @@ export const en: Content = {
       },
       {
         name: "Simulate",
-        text: "Sinergym + EnergyPlus simulate the operation of the data center with that controller.",
+        text: "EnergyPlus simulates the operation of Sinergym's data center with that controller.",
       },
       {
         name: "Score",
-        text: "An evaluator measures cooling energy and penalizes out-of-range temperatures.",
+        text: "An evaluator measures the electricity that the whole site stops paying. Temperature is a limit: whoever breaks it is out.",
       },
       {
         name: "Select",
-        text: "The best programs survive in a database and feed the next generation.",
+        text: "Every program stays in an archive, and the best ones feed the next generation.",
       },
     ],
     resultLabel: "result",
@@ -147,65 +147,70 @@ export const en: Content = {
 for generation in range(N):
     parents = select(population, k=4)                 # the best + diversity
     child = llm.mutate(parents, context=error_report)
-    result = simulator.run(child, episode="typical_week")
-    score = energy(result) + thermal_penalty(result)
+    result = simulator.run(child, episode="twelve_weeks")
+    score = electricity_saved_by_the_site(result)
     if meets_constraints(result):
         population.add(child, score)
 
-best = validate_on_hidden_episodes(top(population))`,
+best = choose_in_episodes_nobody_learnt_from(top(population))
+exam(best)`,
   },
   code: {
     title: "The code evolves",
-    label: "Illustrative example, not a result",
+    label: "Three programs of the first run, without their comments",
     intro:
-      "This is how a controller could change between generation 0 and generation N. It is an example to explain the idea.",
+      "This is how the controller changed in the first run, on December 29, 2026. The saving is that of twelve simulated weeks of Chicago.",
     file: "controller.py",
     stages: [
       {
-        tag: "generation 0",
-        title: "Fixed setpoint",
-        text: "The starting point: fixed-setpoint control, whatever happens outside.",
+        tag: "the first · 8.3%",
+        title: "Three fixed numbers",
+        text: "The starting point: the same all year round, whatever happens outside.",
       },
       {
-        tag: "generation …",
-        title: "Learns free cooling",
-        text: "It uses cold outdoor air: if it is below 16 °C outside and the room is under 26 °C, it relaxes the setpoint.",
+        tag: "the 17th · 30.7%",
+        title: "Follows the air outside",
+        text: "While it is cool and dry outside, it asks for the air that there is. And never above 18.2 °C, in case the load jumps.",
       },
       {
-        tag: "generation N",
-        title: "Anticipates load peaks",
-        text: "When IT load goes above 75%, it lowers the setpoint with a margin before the temperature rises.",
+        tag: "the 27th · 35.0%",
+        title: "Learns the day",
+        text: "If yesterday went like the day before, it knows when the load will rise and keeps the air warmer until then. If not, it expects the worst.",
       },
     ],
     lines: [
-      { text: "def controller(obs):", from: 0 },
-      {
-        text: '    t_out, load, t_in = obs["outdoor_temp"], obs["it_load"], obs["zone_temp"]',
-        from: 1,
-      },
-      { text: "", from: 1 },
-      { text: "    # Use cold outdoor air (free cooling)", from: 1 },
-      { text: "    if t_out < 16 and t_in < 26:", from: 1 },
-      { text: '        return {"cooling_setpoint": 27.0, "heating_setpoint": 18.0}', from: 1 },
-      { text: "", from: 1 },
-      {
-        text: '    return {"cooling_setpoint": 24.0, "heating_setpoint": 18.0}',
-        from: 0,
-        until: 2,
-      },
-      { text: "    # Anticipate load peaks by lowering the setpoint with a margin", from: 2 },
-      { text: "    margin = 0.8 if load > 0.75 else 0.0", from: 2 },
-      {
-        text: '    return {"cooling_setpoint": round(25.5 - margin, 1), "heating_setpoint": 18.0}',
-        from: 2,
-      },
+      { text: "DAY = 144", from: 2 },
+      { text: "", from: 2 },
+      { text: "def controller(obs, memory):", from: 0 },
+      { text: "    room = 23.0", from: 0, until: 1 },
+      { text: "    water = 7.0", from: 0, until: 1 },
+      { text: "    air = 18.0", from: 0, until: 1 },
+      { text: '    t, dew = obs["outdoor_temp"], obs["outdoor_dewpoint"]', from: 1, until: 2 },
+      { text: "    air = max(t + 1.0, 12.5)", from: 1, until: 2 },
+      { text: "    if dew > 13.0 or air > 18.2:", from: 1, until: 2 },
+      { text: "        air = 18.2", from: 1, until: 2 },
+      { text: '    seen = memory.setdefault("load", [])', from: 2 },
+      { text: '    seen.append(obs["it_load"])', from: 2 },
+      { text: "    coming = 1.0", from: 2 },
+      { text: "    if len(seen) > 2 * DAY and max(abs(a - b) for a, b in", from: 2 },
+      { text: "            zip(seen[-DAY:], seen[-2 * DAY:-DAY])) < 0.02:", from: 2 },
+      { text: "        coming = max(seen[-DAY - 1:-DAY + 3])", from: 2 },
+      { text: "    warmest = 27.0 - 8.8 * coming", from: 2 },
+      { text: '    air = max(obs["outdoor_temp"] + 1.5, 12.0)', from: 2 },
+      { text: '    if obs["outdoor_dewpoint"] > 12.5:', from: 2 },
+      { text: "        air = warmest", from: 2 },
+      { text: "    water = 10.0 if t < 18.0 else 5.0", from: 1, until: 2 },
+      { text: "    room = 27.0", from: 1, until: 2 },
+      { text: '    water = 10.0 if obs["outdoor_temp"] < 18.0 else 5.0', from: 2 },
+      { text: '    return {"room": room, "water": water, "air": air}', from: 0, until: 2 },
+      { text: '    return {"room": 27.0, "water": water, "air": min(air, warmest)}', from: 2 },
     ],
     legendAdd: "added line",
     legendDel: "removed line",
   },
   edge: {
     title: "The edge: readable code, not a black box",
-    lead: "The CoolEvolve column lists project targets, not measurements.",
+    lead: "The CoolEvolve column lists project targets. What has been measured so far is in the metrics.",
     columns: ["Criterion", "Standard control", "RL (PPO / SAC)", "CoolEvolve"],
     rows: [
       ["Energy savings", "Baseline", "High in simulation", "Target: equal to or better than RL"],
@@ -264,33 +269,33 @@ best = validate_on_hidden_episodes(top(population))`,
     nodes: {
       engine: {
         name: "Evolutionary engine",
-        tool: "ShinkaEvolve, OpenEvolve or CodeEvolve (open source)",
+        tool: "Its own. ShinkaEvolve, OpenEvolve or CodeEvolve (open source), to compare with",
         role: "Keeps the population of programs and picks the parents of each generation.",
       },
       llm: {
         name: "LLMs",
-        tool: "Claude or Gemini API; an open model as an option",
+        tool: "Claude, through its API or through Claude Code; Gemini or an open model as an option",
         role: "Write each controller variant from the best programs.",
       },
       sim: {
         name: "Simulator",
-        tool: "Sinergym + EnergyPlus, with a Gymnasium interface (two-zone data center environment)",
+        tool: "EnergyPlus 25.2, with the two-zone data center and the weather of Sinergym",
         role: "Simulates the operation of the data center with each controller.",
       },
       evaluator: {
         name: "Evaluator",
-        tool: "Own: cooling energy + thermal penalty + hard constraints",
+        tool: "Its own: the electricity of the whole site, with hard limits of temperature",
         role: "Scores every controller. It is the critical part.",
       },
       baselines: {
         name: "Baselines",
-        tool: "Sinergym's default control, PPO and SAC (Stable-Baselines3)",
+        tool: "The default control, the best fixed numbers and chance. PPO and SAC (Stable-Baselines3)",
         role: "The reference the result is measured against.",
       },
       tracking: {
         name: "Tracking",
-        tool: "Git, GitHub and Weights & Biases",
-        role: "A record of versions and experiments.",
+        tool: "Git and GitHub",
+        role: "Every program of a run stays in an archive, with its marks.",
       },
     },
     edges: {
@@ -310,16 +315,17 @@ best = validate_on_hidden_episodes(top(population))`,
         "Hard temperature constraints: if they are violated, the controller is discarded.",
         "Hidden test episodes the agent never sees during evolution.",
         "Validation on unseen climates and loads.",
-        "Sandboxed execution and a limit on code complexity.",
-        "Manual review of the winning controller.",
+        "The text is checked before it runs, and there is a limit on how complex it can be.",
+        "Review of the winning controller by hand, by somebody else.",
       ],
       checked: "design principle",
     },
   },
   metrics: {
     title: "Success metrics",
-    banner: "Targets, not results. There are no measurements yet.",
+    banner: "In simulation: one building, seven years and five climates.",
     reading: "no reading",
+    measured: "first run",
     columns: { measures: "What it measures", target: "Target", status: "Status" },
     items: [
       {
@@ -328,6 +334,7 @@ best = validate_on_hidden_episodes(top(population))`,
         target: "to be defined",
         ref: "default control",
         kind: "open",
+        read: { value: "32.8%", at: 0.328 },
       },
       {
         name: "Thermal violations",
@@ -335,6 +342,7 @@ best = validate_on_hidden_episodes(top(population))`,
         target: "No worse than the baseline",
         ref: "baseline",
         kind: "below",
+        read: { value: "0%", at: 0 },
       },
       {
         name: "Sample efficiency",
@@ -347,8 +355,9 @@ best = validate_on_hidden_episodes(top(population))`,
         name: "Generalization",
         measures: "Performance on unseen climates and loads",
         target: "No serious drop",
-        ref: "seen climates",
+        ref: "35.0% where it learnt",
         kind: "near",
+        read: { value: "32.8%", at: 0.73 },
       },
       {
         name: "Interpretability",
@@ -363,18 +372,20 @@ best = validate_on_hidden_episodes(top(population))`,
     title: "Roadmap",
     here: "we are here",
     planned: "planned",
+    past: "one thing still to do",
+    now: "F1",
     phases: [
       {
         id: "F0",
         name: "Technical foundation",
         dates: "Oct–Nov 2026",
-        what: "Python in depth, reproduce a ShinkaEvolve example and run Sinergym.",
+        what: "Python in depth and run Sinergym. Reproducing a ShinkaEvolve example is still to be done.",
       },
       {
         id: "F1",
         name: "MVP",
         dates: "Dec 2026–Feb 2027",
-        what: "Baselines (default and PPO/SAC), first evolved controller and public repo.",
+        what: "Baselines (default and PPO/SAC), first evolved controller and public repo. PPO and SAC are under way. Repeating the run through the API is still to be done.",
       },
       {
         id: "F2",
