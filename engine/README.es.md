@@ -110,8 +110,11 @@ Lo que enseñó la tanda:
 
 - **Es un solo edificio, y simulado.** Sus salas apenas guardan calor, así que se calientan antes que las de verdad.
 - **El mando del aire no está en el banco de pruebas de Sinergym,** así que estas cifras no se pueden poner al lado de las de los artículos que lo usan.
+- **Nadie vigila la humedad.** El límite es el de la temperatura de las salas, como en el banco de pruebas. El aire que toman los servidores está más frío, y es demasiado húmedo o demasiado seco para su clase entre 58 y 2.179 horas de cada año. Con el edificio como viene, entre 269 y 3.916. [`inlet.py`](scripts/inlet.py) las cuenta.
 - **Es una sola tanda.** Todavía no se sabe cuánto hay de suerte.
 - **Claude escribió desde Claude Code** (Opus 5.6, con `ask` y `tell`), y antes de empezar había visto lo que dan los números fijos. El camino por la API solo está probado con respuestas inventadas.
+
+Lo que viene, en este orden: un límite para el aire que toman los servidores, y la misma tanda otra vez por la API, varias veces.
 
 ## En cada archivo
 

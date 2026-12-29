@@ -154,7 +154,7 @@ The first run already showed why. In the model of the benchmark, the servers spe
 | Measure | What it tells |
 | --- | --- |
 | Cooling energy saved | Against Sinergym's default control<br>*Goal:* [to be defined]<br>*First run:* 32.8% on average |
-| Thermal violations | Time with the temperature out of range<br>*Goal:* no worse than the baseline<br>*First run:* none, 27.02 °C at most |
+| Thermal violations | Time with the temperature out of range<br>*Goal:* no worse than the baseline<br>*First run:* none in the rooms, 27.02 °C at most. The humidity is not watched yet |
 | Sample efficiency | Simulations needed, against PPO and SAC<br>*Goal:* fewer<br>*First run:* 29 programs |
 | Generalisation | Performance in climates and loads it has not seen<br>*Goal:* no serious drop<br>*First run:* 35.0% where it learnt, and from 21.5 to 46.2% in the exam |
 | Interpretability | Size and clarity of the final controller<br>*Goal:* an engineer can read it without help<br>*First run:* 18 lines |

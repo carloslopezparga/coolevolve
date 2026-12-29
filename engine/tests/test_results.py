@@ -77,6 +77,18 @@ def test_the_story():
     assert all(0.001 < s["results"][0]["over"] < 0.003 for s in first) and archive.rows[12]["score"]["safe"]
 
 
+@pytest.mark.parametrize("lang", PAGES)
+def test_the_air_that_the_servers_take_in(lang):
+    inlet = json.loads((RUN / "inlet.json").read_text(encoding="utf-8"))
+    out = {who: [year["hours_outside"] for year in inlet[who]] for who in ("winner", "building")}
+    assert all(mine < before for mine, before in zip(out["winner"], out["building"]))
+    for hours in out.values():
+        for n in (min(hours), max(hours)):
+            assert (f"{n:,}" if lang == "en" else f"{n:,}".replace(",", ".")) in PAGES[lang]
+    # of temperature it is always inside what the class admits, from 5 to 40 °C: what is outside is the humidity
+    assert all(5 < low and high < 40 for who in out for low, high in (year["temp"] for year in inlet[who]))
+
+
 def bare(code: str) -> str:
     """The program without its comments nor its docstring, however it is laid out."""
     tree = ast.parse(code)

@@ -154,7 +154,7 @@ La primera tanda ya enseñó por qué. En el modelo del banco de pruebas, los se
 | Métrica | Qué mide |
 | --- | --- |
 | Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym<br>*Objetivo:* [por definir]<br>*Primera tanda:* 32,8 % de media |
-| Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline<br>*Primera tanda:* ninguna, 27,02 °C como mucho |
+| Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline<br>*Primera tanda:* ninguna en las salas, 27,02 °C como mucho. La humedad todavía no se vigila |
 | Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos<br>*Primera tanda:* 29 programas |
 | Generalización | Rendimiento en climas y cargas no vistos<br>*Objetivo:* sin caída grave<br>*Primera tanda:* 35,0 % donde aprendió, y del 21,5 al 46,2 % en el examen |
 | Interpretabilidad | Tamaño y claridad del controlador final<br>*Objetivo:* legible por un ingeniero sin ayuda<br>*Primera tanda:* 18 líneas |

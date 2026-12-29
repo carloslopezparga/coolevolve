@@ -18,7 +18,9 @@ from itertools import pairwise
 from .controller import NotAllowed, load, size
 from .plant import LEVERS, STEPS_PER_HOUR, YEAR, Controller, Period, Trace, simulate
 
-WARMEST, COLDEST = 27.0, 18.0       # °C, the range that ASHRAE recommends for the air of a data centre
+# °C, for the rooms: the range of Sinergym's benchmark. ASHRAE recommends the same one for the air that the servers take in,
+# which here is colder, and with limits of humidity that nobody watches yet: scripts/inlet.py says how far it goes.
+WARMEST, COLDEST = 27.0, 18.0
 SLACK = 0.1                         # a thermostat goes a few hundredths over what it is asked for
 OFTEN = 0.001                       # share of the time that it may be above that, nine hours in a year
 NEVER = 28.0                        # and this, not once
