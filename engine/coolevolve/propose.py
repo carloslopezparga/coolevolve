@@ -188,21 +188,29 @@ def code_in(answer: str) -> str:
 ANSWER = 20_000                     # tokens: what it thinks counts too. From 21,333 on the answer would have to be streamed
 
 
-class Claude:
-    """A model through Anthropic's API. It needs `pip install -e engine[llm]` and ANTHROPIC_API_KEY."""
+class Spent(RuntimeError):
+    """The author cannot write any more: the next answer could go over what it was given."""
 
-    def __init__(self, model: str = "claude-sonnet-5-6", client=None):
+
+class Claude:
+    """A model through Anthropic's API. It needs `pip install -e engine[llm]` and ANTHROPIC_API_KEY. With `most`, it stops
+    before it writes more than so many tokens: they are nearly all of what it costs."""
+
+    def __init__(self, model: str = "claude-sonnet-5-6", client=None, most: int | None = None):
         if client is None:
             if not os.environ.get("ANTHROPIC_API_KEY"):
                 raise SystemExit("ANTHROPIC_API_KEY is not set. Without it: --with chance, or ask and tell.")
             from anthropic import Anthropic
             client = Anthropic()
-        self.name, self.client = model, client
+        self.name, self.client, self.most = model, client, most
         self.tokens = {"input": 0, "output": 0}
 
     def __call__(self, parents: Sequence[Program], failures: Sequence[Program] = (), report: Report = str) -> str:
         task, last = brief(parents, failures, report()), ""
         for _ in range(3):                      # one that is not allowed goes back to its author, with the reason
+            if self.most is not None and self.tokens["output"] + ANSWER > self.most:
+                raise Spent(f"it has written {self.tokens['output']:,} tokens, and the next answer could go over "
+                            f"{self.most:,}")
             reply = self.client.messages.create(model=self.name, max_tokens=ANSWER,
                                                 messages=[{"role": "user", "content": task + last}])
             self.tokens["input"] += reply.usage.input_tokens

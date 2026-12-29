@@ -19,11 +19,13 @@ RUNS = Path(__file__).resolve().parents[1] / "runs"
 
 
 def _table(episodes, result: Score) -> str:
-    lines = [f"{'':38s}{'saves':>9s}{'cooling':>14s}{'servers':>14s}{'hottest':>10s}{'over 27 °C':>12s}"]
+    lines = [f"{'':38s}{'saves':>9s}{'cooling':>14s}{'servers':>14s}{'hottest':>10s}{'over 27 °C':>12s}"
+             f"{'water':>8s}{'unfit air':>11s}"]
     for episode, r in zip(episodes, result.results):
         lines.append(f"{episode.name:38s}{r.saving:7.2f} %{r.cooling_kwh:10,.0f} kWh{r.servers_kwh:10,.0f} kWh"
-                     f"{r.hottest:7.2f} °C{100 * r.over:10.2f} %{'' if r.safe else '  NOT SAFE'}")
-    return "\n".join(lines)
+                     f"{r.hottest:7.2f} °C{100 * r.over:10.2f} %{100 * r.more_water:+6.0f} %{100 * r.more_unfit:+9.1f} %"
+                     f"{'' if r.safe else '  NOT SAFE'}")
+    return "\n".join([*lines, "The last two, next to the building by itself: over zero, it is out."])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -42,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--with", dest="who", choices=("chance", "claude"), default="chance")
     p.add_argument("--model", default="claude-sonnet-5-6")
     p.add_argument("--budget", type=int, default=200, help="programs in the archive when it ends")
+    p.add_argument("--most", type=int, help="with claude: tokens that it may write in all, which is what costs money")
     p.add_argument("--seed", type=int, default=0)
     p = sub.add_parser("ask", help="print what the next author needs to know: a person, or an agent without an API")
     p.add_argument("run")
@@ -68,9 +71,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"The best of {tried}:\n\n{code}\n{_table(SUITES['learn'], result)}")
     elif a.cmd == "evolve":
         archive = Archive(RUNS / a.run)
-        best = evolve(archive, Claude(a.model) if a.who == "claude" else Chance(a.seed + len(archive)), a.budget,
-                      workers=a.workers, seed=a.seed)
+        author = Claude(a.model, most=a.most) if a.who == "claude" else Chance(a.seed + len(archive))
+        best = evolve(archive, author, a.budget, workers=a.workers, seed=a.seed)
         print(f"\n{best.code}\n{_table(SUITES['learn'], best.score)}")
+        if a.who == "claude":
+            print(f"\n{author.name}: {author.tokens['input']:,} tokens read and {author.tokens['output']:,} written")
     elif a.cmd == "ask":
         archive = Archive(RUNS / a.run)
         if not archive.rows:

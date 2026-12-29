@@ -11,7 +11,7 @@ from coolevolve import evolve as loop
 from coolevolve.controller import MAX_SIZE, READS, NotAllowed, load, size
 from coolevolve.evaluate import Result, Score
 from coolevolve.evolve import Archive, evolve
-from coolevolve.propose import SEED, TASK, Chance, Claude, Program, brief, code_in
+from coolevolve.propose import ANSWER, SEED, TASK, Chance, Claude, Program, brief, code_in
 
 
 def mark(saving=10.0, over=0.0, nodes=30, cooling=1000.0):
@@ -134,6 +134,19 @@ def test_it_gets_better_and_it_can_stop_and_go_on(tmp_path, monkeypatch):
     assert [row["id"] for row in Archive(tmp_path).rows] == list(range(150))
     assert archive.rows[0]["by"] == "seed" and archive.rows[-1]["by"] == "chance"
     assert all(set(row["parents"]) <= set(range(row["id"])) for row in archive.rows)
+
+
+def test_a_model_stops_before_it_spends_more_than_it_was_given(tmp_path, monkeypatch):
+    monkeypatch.setattr(loop, "Bench", FakeBench)
+    monkeypatch.setattr(loop, "look", lambda *_: "")
+    answers = [f"```python\n{SEED.replace('23.0', str(room))}```" for room in (24.0, 25.0, 26.0, 26.5)]
+    client, said = Fake(*answers), []
+    # the pretend answers are of 10 tokens: with the first two written, a third could go over
+    claude = Claude("a-model", client, most=ANSWER + 15)
+    best = evolve(Archive(tmp_path), claude, 40, say=said.append)
+    assert len(client.asked) == 2 and claude.tokens["output"] == 20
+    assert [row["by"] for row in Archive(tmp_path).rows] == ["seed", "a-model", "a-model"] and "25.0" in best.code
+    assert any("it has written 20 tokens" in line for line in said)
 
 
 def test_what_the_archive_calls_best(tmp_path):

@@ -74,7 +74,7 @@ Calentar las salas ahorra un 16 % del frío, y quien mire solo eso elige el cont
 ## Quién los escribe
 
 - **El azar** cambia un programa a ciegas: un número, una regla, un trozo de otro. Sin red y sin clave. Es el rival al que un modelo de lenguaje tiene que ganar para merecer lo que cuesta.
-- **Claude,** por la API de Anthropic, con la tarea, los mejores programas y [un informe](coolevolve/report.py) de en qué se va la electricidad: `pip install -e .[llm]`, la clave en `ANTHROPIC_API_KEY` y `evolve mine --with claude`.
+- **Claude,** por la API de Anthropic, con la tarea, los mejores programas y [un informe](coolevolve/report.py) de en qué se va la electricidad: `pip install -e .[llm]`, la clave en `ANTHROPIC_API_KEY` y `evolve mine --with claude`. Con `--most 600000` se para antes de escribir más de esos tokens, que son casi todo lo que cuesta. [Un flujo](../.github/workflows/api-run.yml) hace tres tandas en las máquinas de GitHub.
 - **Cualquier otro.** `ask` escribe lo que tiene que saber el siguiente autor y `tell` puntúa lo que devuelve, sea una persona o un agente que no vaya por una API.
 
 Todo lo que se prueba se queda en un archivo, con quién lo escribió y su nota. Una tanda se puede parar y seguir desde ahí.
