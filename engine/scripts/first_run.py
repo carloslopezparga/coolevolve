@@ -103,6 +103,8 @@ def agents() -> dict:
     """The networks of coolevolve/rl.py, with the same marks. The fine is what they pay for each step over the limit."""
     out = {}
     for name in ("ppo", "sac"):
+        if not (HERE / name).exists():
+            continue
         history = json.loads((HERE / name / "history.json").read_text(encoding="utf-8"))
         kept = np.load(HERE / name / "network.npz")
         program = rl.frozen(HERE / name / "network.npz")

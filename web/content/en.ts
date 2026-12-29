@@ -385,7 +385,7 @@ exam(best)`,
         id: "F1",
         name: "MVP",
         dates: "Dec 2026–Feb 2027",
-        what: "Baselines (default and PPO/SAC), first evolved controller and public repo. SAC, and repeating the run through the API, are still to be done.",
+        what: "Baselines (default and PPO/SAC), first evolved controller and public repo. PPO and SAC are under way. Repeating the run through the API is still to be done.",
       },
       {
         id: "F2",

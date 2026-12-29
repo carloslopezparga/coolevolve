@@ -166,7 +166,7 @@ The first run already showed why. In the model of the benchmark, the servers spe
 | Phase | What |
 | --- | --- |
 | **F0 · Groundwork**<br>Oct–Nov 2026 | Python in depth and run Sinergym. Reproducing a ShinkaEvolve example is still to be done |
-| **F1 · MVP** *(now)*<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository. SAC, and repeating the run through the API, are still to be done |
+| **F1 · MVP** *(now)*<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository. PPO and SAC are under way. Repeating the run through the API is still to be done |
 | **F2 · Rigour**<br>Mar–Jun 2027 | Supervisor and co-supervisor, several climates and loads, the actúaupm competition and a technical post |
 | **F3 · Paper**<br>Jun–Aug 2027 | Submission to a NeurIPS or ICLR workshop and first talks with operators |
 | **F4 · Pilot**<br>Sep–Dec 2027 | Pilot with a real digital twin |

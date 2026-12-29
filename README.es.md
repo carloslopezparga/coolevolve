@@ -81,7 +81,7 @@ Lo que sí enseña el juguete es por qué el evaluador es la pieza crítica:
 | Fase | Qué |
 | --- | --- |
 | F0 · Base técnica<br>Oct–nov 2026 | Ejecutar Sinergym: hecho. Reproducir un ejemplo de ShinkaEvolve: pendiente |
-| **F1 · MVP** (ahora)<br>Dic 2026–feb 2027 | Control por defecto y primer controlador evolucionado: hechos. PPO: primer intento. SAC: pendiente |
+| **F1 · MVP** (ahora)<br>Dic 2026–feb 2027 | Control por defecto y primer controlador evolucionado: hechos. PPO y SAC: en marcha |
 | F2 · Rigor<br>Mar–jun 2027 | Varios climas y cargas |
 | F3 · Paper<br>Jun–ago 2027 | Envío a un workshop |
 | F4 · Piloto<br>Sep–dic 2027 | Piloto con un gemelo digital real |

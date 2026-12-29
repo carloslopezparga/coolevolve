@@ -166,7 +166,7 @@ La primera tanda ya enseñó por qué. En el modelo del banco de pruebas, los se
 | Fase | Qué |
 | --- | --- |
 | **F0 · Base técnica**<br>Oct–nov 2026 | Python a fondo y ejecutar Sinergym. Queda pendiente reproducir un ejemplo de ShinkaEvolve |
-| **F1 · MVP** *(ahora)*<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. Quedan pendientes SAC y repetir la tanda por la API |
+| **F1 · MVP** *(ahora)*<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. PPO y SAC están en marcha. Queda pendiente repetir la tanda por la API |
 | **F2 · Rigor**<br>Mar–jun 2027 | Tutor y cotutor, varios climas y cargas, competición actúaupm y post técnico |
 | **F3 · Paper**<br>Jun–ago 2027 | Envío a un workshop de NeurIPS o ICLR y primeras charlas con operadores |
 | **F4 · Piloto**<br>Sep–dic 2027 | Piloto con un gemelo digital real |

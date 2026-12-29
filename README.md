@@ -81,7 +81,7 @@ What the toy does show is why the evaluator is the critical piece:
 | Phase | What |
 | --- | --- |
 | F0 · Groundwork<br>Oct–Nov 2026 | Run Sinergym: done. Reproduce a ShinkaEvolve example: still to do |
-| **F1 · MVP** (current)<br>Dec 2026–Feb 2027 | Default control and first evolved controller: done. PPO: first try. SAC: still to do |
+| **F1 · MVP** (current)<br>Dec 2026–Feb 2027 | Default control and first evolved controller: done. PPO and SAC: under way |
 | F2 · Rigour<br>Mar–Jun 2027 | Several climates and loads |
 | F3 · Paper<br>Jun–Aug 2027 | Workshop submission |
 | F4 · Pilot<br>Sep–Dec 2027 | Pilot with a real digital twin |

@@ -385,7 +385,7 @@ examen(mejor)`,
         id: "F1",
         name: "MVP",
         dates: "Dic 2026–feb 2027",
-        what: "Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. Quedan pendientes SAC y repetir la tanda por la API.",
+        what: "Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. PPO y SAC están en marcha. Queda pendiente repetir la tanda por la API.",
       },
       {
         id: "F2",
