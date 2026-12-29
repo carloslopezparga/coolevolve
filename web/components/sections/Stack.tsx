@@ -21,7 +21,7 @@ export function Stack({ c, num }: { c: Content; num: string }) {
           </div>
           <ul className="lg:col-span-7">
             {s.principles.items.map((item, i) => (
-              <li key={item} className="flex gap-4 border-t border-rule py-4 last:border-b" data-rv="">
+              <li key={item} className="flex gap-4 border-t border-rule py-4" data-rv="">
                 <svg viewBox="0 0 24 24" className="mt-0.5 size-6 flex-none" aria-hidden="true" focusable="false">
                   <rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
                   <path className="tick" d="M6 12.5 10.5 17 18.5 7.5" pathLength="1" fill="none" stroke="var(--accent)" strokeWidth="2.25" style={{ ["--i" as string]: i }} />
@@ -32,6 +32,14 @@ export function Stack({ c, num }: { c: Content; num: string }) {
                 </p>
               </li>
             ))}
+            <li className="flex gap-4 border-y border-rule py-4" data-rv="">
+              <svg viewBox="0 0 24 24" className="mt-0.5 size-6 flex-none" aria-hidden="true" focusable="false">
+                <rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="var(--text-dim)" strokeWidth="1.5" strokeDasharray="3.5 3.5" />
+              </svg>
+              <p className="text-dim">
+                {s.principles.todo.item} <span className="mono whitespace-nowrap">[{s.principles.todo.label}]</span>
+              </p>
+            </li>
           </ul>
         </div>
       </div>

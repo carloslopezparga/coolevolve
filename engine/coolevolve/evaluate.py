@@ -2,12 +2,14 @@
 
 - It counts the electricity of the whole site. A controller cannot win by moving the consumption to the servers.
 - The temperature is a limit and not a cost: nobody buys a cooler bill with a hot room.
+- What nobody pays for is a limit too, the water and the humidity: a controller cannot leave them worse than they were.
 - Three groups of episodes: one to learn from, one to choose with, and one that is only looked at when all is decided.
 """
 from __future__ import annotations
 
 import multiprocessing as mp
 import random
+import sys
 import time
 from collections.abc import Iterator
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
@@ -19,12 +21,15 @@ from itertools import pairwise
 from .controller import NotAllowed, load, size
 from .plant import LEVERS, STEPS_PER_HOUR, YEAR, Controller, Period, Trace, simulate
 
-# °C, for the rooms: the range of Sinergym's benchmark. ASHRAE recommends the same one for the air that the servers take in,
-# which here is colder, and with limits of humidity that nobody watches yet: scripts/unwatched.py says how far it goes.
+# °C, for the rooms: the range of Sinergym's benchmark.
 WARMEST, COLDEST = 27.0, 18.0
 SLACK = 0.1                         # a thermostat goes a few hundredths over what it is asked for
 OFTEN = 0.001                       # share of the time that it may be above that, nine hours in a year
 NEVER = 28.0                        # and this, not once
+# The servers take in colder air than that, so it is never too warm for them, but it can be too humid or too dry. The
+# building by itself leaves it so for up to 45 % of a year, and has no machine to put it right: what is asked is not to make
+# it worse. The same with the water of the evaporative coolers and the tower, which is another way of cooling, and not free.
+SAME = 0.001                        # up to here, as much as the building
 
 ONE_WEEK_A_MONTH = tuple(Period(m, 8, m, 14) for m in range(1, 13))
 
@@ -65,10 +70,15 @@ class Result:
     over: float                 # share of the time above the limit
     wear: float                 # °C that the levers move in a day
     saving: float = 0.0         # % of the building's own cooling electricity, once the servers have paid theirs
+    unfit: float = 0.0          # share of the time with the servers' air outside what they admit
+    water_m3: float = 0.0
+    more_unfit: float = 0.0     # the same two, next to the building's: over zero, it leaves them worse than nobody does
+    more_water: float = 0.0
 
     @property
     def safe(self) -> bool:
-        return self.over <= OFTEN and self.hottest <= NEVER and self.coldest >= COLDEST - SLACK
+        return (self.over <= OFTEN and self.hottest <= NEVER and self.coldest >= COLDEST - SLACK
+                and self.more_unfit <= SAME and self.more_water <= SAME)
 
 
 def measure(traces: list[Trace]) -> Result:
@@ -80,7 +90,9 @@ def measure(traces: list[Trace]) -> Result:
                   hottest=round(max(max(t.hottest) for t in traces), 2),
                   coldest=round(min(min(t.coldest) for t in traces), 2),
                   over=round(sum(h > WARMEST + SLACK for t in traces for h in t.hottest) / steps, 5),
-                  wear=round(moved / (steps / STEPS_PER_HOUR / 24), 2))
+                  wear=round(moved / (steps / STEPS_PER_HOUR / 24), 2),
+                  unfit=round(sum(sum(t.unfit) for t in traces) / (steps / STEPS_PER_HOUR), 5),
+                  water_m3=round(sum(sum(t.water_m3) for t in traces), 1))
 
 
 def real_sensors(controller: Controller, seed: int, degrees: float = 0.2, load: float = 0.02) -> Controller:
@@ -105,7 +117,8 @@ def reference(episode: Episode) -> Result:
 
 def saving(got: Result, base: Result) -> Result:
     saved = base.cooling_kwh + base.servers_kwh - got.cooling_kwh - got.servers_kwh
-    return replace(got, saving=round(100 * saved / base.cooling_kwh, 2))
+    return replace(got, saving=round(100 * saved / base.cooling_kwh, 2), more_unfit=round(got.unfit - base.unfit, 5),
+                   more_water=round(got.water_m3 / base.water_m3 - 1, 4) if base.water_m3 else 0.0)
 
 
 def run(source: str, episode: Episode) -> Result:
@@ -132,9 +145,9 @@ class Score:
         """To order them. One that is not safe never wins, but one that nearly is can be a good parent."""
         if self.error:
             return -1000.0
-        heat = sum(100 * r.over + 10 * max(r.hottest - NEVER, 0) + 10 * max(COLDEST - SLACK - r.coldest, 0)
-                   for r in self.results) / len(self.results)
-        return round(self.saving - (0 if self.safe else 5 + heat), 3)
+        past = sum(100 * r.over + 10 * max(r.hottest - NEVER, 0) + 10 * max(COLDEST - SLACK - r.coldest, 0)
+                   + 100 * max(r.more_unfit, 0) + 10 * max(r.more_water, 0) for r in self.results) / len(self.results)
+        return round(self.saving - (0 if self.safe else 5 + past), 3)
 
     def as_dict(self) -> dict:
         return {"saving": self.saving, "safe": self.safe, "size": self.size, "error": self.error,
@@ -158,12 +171,11 @@ def score(source: str, suite: str | tuple[Episode, ...]) -> Score:
 
 
 def _limits() -> None:
-    """A worker cannot take the memory of the machine: numbers that grow without end stop there. Not on Windows."""
-    try:
+    """A worker cannot take the memory of the machine: numbers that grow without end stop there. Only Linux takes this limit;
+    on Windows and on a Mac, `patience` is what stops them."""
+    if sys.platform == "linux":
         import resource
-    except ImportError:
-        return
-    resource.setrlimit(resource.RLIMIT_AS, (4 * 2**30, 4 * 2**30))
+        resource.setrlimit(resource.RLIMIT_AS, (4 * 2**30, 4 * 2**30))
 
 
 class Bench:

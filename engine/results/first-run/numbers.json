@@ -165,10 +165,6 @@
      8.87
     ],
     [
-     13,
-     10.42
-    ],
-    [
      21,
      23.08
     ],
@@ -421,7 +417,11 @@
      "coldest": 20.48,
      "over": 0.0,
      "wear": 9.03,
-     "saving": 30.76
+     "saving": 30.76,
+     "unfit": 0.19854,
+     "water_m3": 100.9,
+     "more_unfit": -0.03658,
+     "more_water": -0.4293
     },
     {
      "cooling_kwh": 81687.5,
@@ -430,7 +430,11 @@
      "coldest": 21.57,
      "over": 0.0,
      "wear": 9.33,
-     "saving": 30.64
+     "saving": 30.64,
+     "unfit": 0.12929,
+     "water_m3": 604.4,
+     "more_unfit": -0.21167,
+     "more_water": -0.4018
     }
    ]
   },
@@ -450,7 +454,11 @@
      "coldest": 20.48,
      "over": 0.0,
      "wear": 9.55,
-     "saving": 30.73
+     "saving": 30.73,
+     "unfit": 0.19829,
+     "water_m3": 98.7,
+     "more_unfit": -0.03683,
+     "more_water": -0.4417
     },
     {
      "cooling_kwh": 81800.4,
@@ -459,7 +467,11 @@
      "coldest": 21.57,
      "over": 0.0,
      "wear": 9.23,
-     "saving": 30.59
+     "saving": 30.59,
+     "unfit": 0.12954,
+     "water_m3": 604.2,
+     "more_unfit": -0.21142,
+     "more_water": -0.402
     }
    ]
   },
@@ -479,7 +491,11 @@
      "coldest": 20.48,
      "over": 0.0,
      "wear": 9.11,
-     "saving": 30.19
+     "saving": 30.19,
+     "unfit": 0.19829,
+     "water_m3": 103.4,
+     "more_unfit": -0.03683,
+     "more_water": -0.4152
     },
     {
      "cooling_kwh": 81679.6,
@@ -488,7 +504,11 @@
      "coldest": 21.57,
      "over": 0.0,
      "wear": 9.46,
-     "saving": 30.69
+     "saving": 30.69,
+     "unfit": 0.12954,
+     "water_m3": 604.5,
+     "more_unfit": -0.21142,
+     "more_water": -0.4017
     }
    ]
   },
@@ -508,7 +528,11 @@
      "coldest": 20.48,
      "over": 0.0,
      "wear": 8.98,
-     "saving": 30.24
+     "saving": 30.24,
+     "unfit": 0.19858,
+     "water_m3": 102.4,
+     "more_unfit": -0.03654,
+     "more_water": -0.4208
     },
     {
      "cooling_kwh": 81784.7,
@@ -517,7 +541,11 @@
      "coldest": 21.57,
      "over": 0.0,
      "wear": 9.58,
-     "saving": 30.51
+     "saving": 30.51,
+     "unfit": 0.12955,
+     "water_m3": 603.4,
+     "more_unfit": -0.21141,
+     "more_water": -0.4028
     }
    ]
   },
@@ -537,7 +565,11 @@
      "coldest": 22.34,
      "over": 0.0,
      "wear": 1.47,
-     "saving": 25.61
+     "saving": 25.61,
+     "unfit": 0.19089,
+     "water_m3": 97.9,
+     "more_unfit": -0.04423,
+     "more_water": -0.4463
     },
     {
      "cooling_kwh": 89804.4,
@@ -546,7 +578,11 @@
      "coldest": 23.08,
      "over": 0.0,
      "wear": 0.78,
-     "saving": 20.59
+     "saving": 20.59,
+     "unfit": 0.20795,
+     "water_m3": 657.1,
+     "more_unfit": -0.13301,
+     "more_water": -0.3497
     }
    ]
   },
@@ -566,7 +602,11 @@
      "coldest": 22.33,
      "over": 0.0,
      "wear": 1.47,
-     "saving": 25.37
+     "saving": 25.37,
+     "unfit": 0.19362,
+     "water_m3": 100.6,
+     "more_unfit": -0.0415,
+     "more_water": -0.431
     },
     {
      "cooling_kwh": 89872.9,
@@ -575,7 +615,11 @@
      "coldest": 23.08,
      "over": 0.0,
      "wear": 0.78,
-     "saving": 20.56
+     "saving": 20.56,
+     "unfit": 0.20772,
+     "water_m3": 661.4,
+     "more_unfit": -0.13324,
+     "more_water": -0.3454
     }
    ]
   },
@@ -595,7 +639,11 @@
      "coldest": 23.05,
      "over": 0.00248,
      "wear": 21.88,
-     "saving": 27.52
+     "saving": 27.52,
+     "unfit": 0.15385,
+     "water_m3": 96.0,
+     "more_unfit": -0.08127,
+     "more_water": -0.457
     },
     {
      "cooling_kwh": 88639.2,
@@ -604,7 +652,11 @@
      "coldest": 23.08,
      "over": 0.00327,
      "wear": 18.92,
-     "saving": 21.8
+     "saving": 21.8,
+     "unfit": 0.17008,
+     "water_m3": 656.6,
+     "more_unfit": -0.17088,
+     "more_water": -0.3502
     }
    ]
   },
@@ -624,7 +676,11 @@
      "coldest": 23.05,
      "over": 0.00265,
      "wear": 21.14,
-     "saving": 27.72
+     "saving": 27.72,
+     "unfit": 0.15195,
+     "water_m3": 96.0,
+     "more_unfit": -0.08317,
+     "more_water": -0.457
     },
     {
      "cooling_kwh": 88314.5,
@@ -633,7 +689,11 @@
      "coldest": 23.08,
      "over": 0.00647,
      "wear": 18.08,
-     "saving": 21.9
+     "saving": 21.9,
+     "unfit": 0.16967,
+     "water_m3": 651.6,
+     "more_unfit": -0.17129,
+     "more_water": -0.3551
     }
    ]
   },
@@ -653,7 +713,11 @@
      "coldest": 23.05,
      "over": 0.00265,
      "wear": 21.27,
-     "saving": 27.49
+     "saving": 27.49,
+     "unfit": 0.15195,
+     "water_m3": 96.9,
+     "more_unfit": -0.08317,
+     "more_water": -0.4519
     },
     {
      "cooling_kwh": 88393.9,
@@ -662,7 +726,11 @@
      "coldest": 23.08,
      "over": 0.00647,
      "wear": 18.2,
-     "saving": 21.83
+     "saving": 21.83,
+     "unfit": 0.16965,
+     "water_m3": 651.7,
+     "more_unfit": -0.17131,
+     "more_water": -0.355
     }
    ]
   },
@@ -682,7 +750,11 @@
      "coldest": 23.05,
      "over": 0.00413,
      "wear": 24.3,
-     "saving": 28.67
+     "saving": 28.67,
+     "unfit": 0.14645,
+     "water_m3": 98.0,
+     "more_unfit": -0.08867,
+     "more_water": -0.4457
     },
     {
      "cooling_kwh": 88117.0,
@@ -691,7 +763,11 @@
      "coldest": 23.08,
      "over": 0.0,
      "wear": 26.92,
-     "saving": 22.44
+     "saving": 22.44,
+     "unfit": 0.17617,
+     "water_m3": 687.2,
+     "more_unfit": -0.16479,
+     "more_water": -0.3199
     }
    ]
   },
@@ -711,7 +787,11 @@
      "coldest": 21.72,
      "over": 0.0,
      "wear": 4.4,
-     "saving": 26.73
+     "saving": 26.73,
+     "unfit": 0.18457,
+     "water_m3": 96.3,
+     "more_unfit": -0.05055,
+     "more_water": -0.4553
     },
     {
      "cooling_kwh": 89410.9,
@@ -720,7 +800,11 @@
      "coldest": 23.08,
      "over": 0.00207,
      "wear": 4.54,
-     "saving": 21.0
+     "saving": 21.0,
+     "unfit": 0.18994,
+     "water_m3": 656.5,
+     "more_unfit": -0.15102,
+     "more_water": -0.3503
     }
    ]
   },
@@ -740,7 +824,11 @@
      "coldest": 23.05,
      "over": 0.00413,
      "wear": 24.29,
-     "saving": 28.28
+     "saving": 28.28,
+     "unfit": 0.14645,
+     "water_m3": 100.0,
+     "more_unfit": -0.08867,
+     "more_water": -0.4344
     },
     {
      "cooling_kwh": 88152.0,
@@ -749,7 +837,11 @@
      "coldest": 23.08,
      "over": 0.0,
      "wear": 26.92,
-     "saving": 22.41
+     "saving": 22.41,
+     "unfit": 0.17617,
+     "water_m3": 688.0,
+     "more_unfit": -0.16479,
+     "more_water": -0.3191
     }
    ]
   },
@@ -769,7 +861,11 @@
      "coldest": 21.72,
      "over": 0.0,
      "wear": 4.36,
-     "saving": 26.31
+     "saving": 26.31,
+     "unfit": 0.18457,
+     "water_m3": 98.0,
+     "more_unfit": -0.05055,
+     "more_water": -0.4457
     },
     {
      "cooling_kwh": 89528.0,
@@ -778,7 +874,11 @@
      "coldest": 23.08,
      "over": 0.00207,
      "wear": 4.54,
-     "saving": 20.9
+     "saving": 20.9,
+     "unfit": 0.18994,
+     "water_m3": 658.9,
+     "more_unfit": -0.15102,
+     "more_water": -0.3479
     }
    ]
   },
@@ -798,7 +898,11 @@
      "coldest": 23.05,
      "over": 0.00463,
      "wear": 29.8,
-     "saving": 27.89
+     "saving": 27.89,
+     "unfit": 0.14612,
+     "water_m3": 96.5,
+     "more_unfit": -0.089,
+     "more_water": -0.4542
     },
     {
      "cooling_kwh": 88786.9,
@@ -807,7 +911,11 @@
      "coldest": 23.08,
      "over": 0.00055,
      "wear": 32.6,
-     "saving": 21.55
+     "saving": 21.55,
+     "unfit": 0.17045,
+     "water_m3": 643.7,
+     "more_unfit": -0.17051,
+     "more_water": -0.3629
     }
    ]
   },
@@ -827,7 +935,11 @@
      "coldest": 23.05,
      "over": 0.00703,
      "wear": 13.27,
-     "saving": 27.87
+     "saving": 27.87,
+     "unfit": 0.14145,
+     "water_m3": 92.6,
+     "more_unfit": -0.09367,
+     "more_water": -0.4762
     },
     {
      "cooling_kwh": 87191.5,
@@ -836,7 +948,11 @@
      "coldest": 23.08,
      "over": 0.00067,
      "wear": 13.98,
-     "saving": 21.56
+     "saving": 21.56,
+     "unfit": 0.17047,
+     "water_m3": 626.4,
+     "more_unfit": -0.17049,
+     "more_water": -0.38
     }
    ]
   },
@@ -856,7 +972,11 @@
      "coldest": 23.05,
      "over": 0.00463,
      "wear": 38.42,
-     "saving": 28.53
+     "saving": 28.53,
+     "unfit": 0.14612,
+     "water_m3": 92.0,
+     "more_unfit": -0.089,
+     "more_water": -0.4796
     },
     {
      "cooling_kwh": 88184.9,
@@ -865,7 +985,11 @@
      "coldest": 23.08,
      "over": 0.00055,
      "wear": 44.17,
-     "saving": 22.07
+     "saving": 22.07,
+     "unfit": 0.17026,
+     "water_m3": 641.2,
+     "more_unfit": -0.1707,
+     "more_water": -0.3654
     }
    ]
   }
@@ -888,7 +1012,11 @@
     "coldest": 22.99,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.31301,
+    "water_m3": 973.2,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    },
    {
     "cooling_kwh": 146150.8,
@@ -897,7 +1025,11 @@
     "coldest": 22.97,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.44697,
+    "water_m3": 2730.0,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    },
    {
     "cooling_kwh": 45984.9,
@@ -906,7 +1038,11 @@
     "coldest": 23.0,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.03068,
+    "water_m3": 135.6,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    },
    {
     "cooling_kwh": 81988.8,
@@ -915,7 +1051,11 @@
     "coldest": 22.99,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.16967,
+    "water_m3": 1047.6,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    },
    {
     "cooling_kwh": 60974.0,
@@ -924,7 +1064,11 @@
     "coldest": 22.99,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.08872,
+    "water_m3": 179.2,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    },
    {
     "cooling_kwh": 128377.8,
@@ -933,7 +1077,11 @@
     "coldest": 22.97,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.37674,
+    "water_m3": 2305.5,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    },
    {
     "cooling_kwh": 56052.0,
@@ -942,7 +1090,11 @@
     "coldest": 22.93,
     "over": 0.0,
     "wear": 0.0,
-    "saving": 0.0
+    "saving": 0.0,
+    "unfit": 0.07238,
+    "water_m3": 126.7,
+    "more_unfit": 0.0,
+    "more_water": 0.0
    }
   ],
   "winner": {
@@ -958,7 +1110,11 @@
      "coldest": 21.0,
      "over": 0.0,
      "wear": 10.35,
-     "saving": 30.44
+     "saving": 30.44,
+     "unfit": 0.1402,
+     "water_m3": 568.2,
+     "more_unfit": -0.17281,
+     "more_water": -0.4162
     },
     {
      "cooling_kwh": 111042.9,
@@ -967,7 +1123,11 @@
      "coldest": 22.34,
      "over": 0.0,
      "wear": 17.66,
-     "saving": 21.49
+     "saving": 21.49,
+     "unfit": 0.14368,
+     "water_m3": 1941.0,
+     "more_unfit": -0.30329,
+     "more_water": -0.289
     },
     {
      "cooling_kwh": 28197.2,
@@ -976,7 +1136,11 @@
      "coldest": 22.16,
      "over": 0.0,
      "wear": 9.85,
-     "saving": 46.23
+     "saving": 46.23,
+     "unfit": 0.00662,
+     "water_m3": 47.4,
+     "more_unfit": -0.02406,
+     "more_water": -0.6504
     },
     {
      "cooling_kwh": 57671.5,
@@ -985,7 +1149,11 @@
      "coldest": 22.19,
      "over": 0.0,
      "wear": 17.96,
-     "saving": 29.58
+     "saving": 29.58,
+     "unfit": 0.05534,
+     "water_m3": 673.1,
+     "more_unfit": -0.11433,
+     "more_water": -0.3575
     },
     {
      "cooling_kwh": 41115.7,
@@ -994,7 +1162,11 @@
      "coldest": 21.03,
      "over": 0.0,
      "wear": 6.33,
-     "saving": 38.93
+     "saving": 38.93,
+     "unfit": 0.05397,
+     "water_m3": 73.0,
+     "more_unfit": -0.03475,
+     "more_water": -0.5926
     },
     {
      "cooling_kwh": 97583.5,
@@ -1003,7 +1175,11 @@
      "coldest": 20.28,
      "over": 0.0,
      "wear": 11.55,
-     "saving": 23.48
+     "saving": 23.48,
+     "unfit": 0.24876,
+     "water_m3": 1912.4,
+     "more_unfit": -0.12798,
+     "more_water": -0.1705
     },
     {
      "cooling_kwh": 38759.7,
@@ -1012,7 +1188,11 @@
      "coldest": 18.94,
      "over": 0.0,
      "wear": 5.09,
-     "saving": 39.4
+     "saving": 39.4,
+     "unfit": 0.06319,
+     "water_m3": 61.7,
+     "more_unfit": -0.00919,
+     "more_water": -0.513
     }
    ]
   },
@@ -1029,7 +1209,11 @@
      "coldest": 22.97,
      "over": 0.0,
      "wear": 0.74,
-     "saving": 19.91
+     "saving": 19.91,
+     "unfit": 0.20319,
+     "water_m3": 642.1,
+     "more_unfit": -0.10982,
+     "more_water": -0.3402
     },
     {
      "cooling_kwh": 117661.7,
@@ -1038,7 +1222,11 @@
      "coldest": 23.17,
      "over": 0.0,
      "wear": 1.04,
-     "saving": 17.39
+     "saving": 17.39,
+     "unfit": 0.20784,
+     "water_m3": 2277.3,
+     "more_unfit": -0.23913,
+     "more_water": -0.1658
     },
     {
      "cooling_kwh": 31959.2,
@@ -1047,7 +1235,11 @@
      "coldest": 23.14,
      "over": 0.0,
      "wear": 0.66,
-     "saving": 22.78
+     "saving": 22.78,
+     "unfit": 0.00917,
+     "water_m3": 59.4,
+     "more_unfit": -0.02151,
+     "more_water": -0.5619
     },
     {
      "cooling_kwh": 60554.0,
@@ -1056,7 +1248,11 @@
      "coldest": 23.16,
      "over": 0.0,
      "wear": 0.49,
-     "saving": 22.09
+     "saving": 22.09,
+     "unfit": 0.0821,
+     "water_m3": 742.2,
+     "more_unfit": -0.08757,
+     "more_water": -0.2915
     },
     {
      "cooling_kwh": 44106.8,
@@ -1065,7 +1261,11 @@
      "coldest": 23.09,
      "over": 0.0,
      "wear": 0.47,
-     "saving": 22.86
+     "saving": 22.86,
+     "unfit": 0.06243,
+     "water_m3": 86.4,
+     "more_unfit": -0.02629,
+     "more_water": -0.5179
     },
     {
      "cooling_kwh": 101904.2,
@@ -1074,7 +1274,11 @@
      "coldest": 23.17,
      "over": 0.0,
      "wear": 1.04,
-     "saving": 19.5
+     "saving": 19.5,
+     "unfit": 0.24997,
+     "water_m3": 2128.5,
+     "more_unfit": -0.12677,
+     "more_water": -0.0768
     },
     {
      "cooling_kwh": 40303.8,
@@ -1083,7 +1287,11 @@
      "coldest": 21.4,
      "over": 0.0,
      "wear": 0.47,
-     "saving": 25.83
+     "saving": 25.83,
+     "unfit": 0.06224,
+     "water_m3": 67.9,
+     "more_unfit": -0.01014,
+     "more_water": -0.4641
     }
    ]
   },
@@ -1100,7 +1308,11 @@
      "coldest": 23.1,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 18.54
+     "saving": 18.54,
+     "unfit": 0.19795,
+     "water_m3": 645.0,
+     "more_unfit": -0.11506,
+     "more_water": -0.3372
     },
     {
      "cooling_kwh": 115619.3,
@@ -1109,7 +1321,11 @@
      "coldest": 23.17,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 18.02
+     "saving": 18.02,
+     "unfit": 0.24885,
+     "water_m3": 2062.5,
+     "more_unfit": -0.19812,
+     "more_water": -0.2445
     },
     {
      "cooling_kwh": 32232.3,
@@ -1118,7 +1334,11 @@
      "coldest": 23.14,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 20.48
+     "saving": 20.48,
+     "unfit": 0.00872,
+     "water_m3": 57.0,
+     "more_unfit": -0.02196,
+     "more_water": -0.5796
     },
     {
      "cooling_kwh": 59759.0,
@@ -1127,7 +1347,11 @@
      "coldest": 23.16,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 22.05
+     "saving": 22.05,
+     "unfit": 0.0816,
+     "water_m3": 712.3,
+     "more_unfit": -0.08807,
+     "more_water": -0.3201
     },
     {
      "cooling_kwh": 45225.2,
@@ -1136,7 +1360,11 @@
      "coldest": 23.09,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 19.09
+     "saving": 19.09,
+     "unfit": 0.05961,
+     "water_m3": 88.7,
+     "more_unfit": -0.02911,
+     "more_water": -0.505
     },
     {
      "cooling_kwh": 98360.5,
@@ -1145,7 +1373,11 @@
      "coldest": 23.17,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 21.54
+     "saving": 21.54,
+     "unfit": 0.24813,
+     "water_m3": 1932.2,
+     "more_unfit": -0.12861,
+     "more_water": -0.1619
     },
     {
      "cooling_kwh": 40596.4,
@@ -1154,51 +1386,13 @@
      "coldest": 23.09,
      "over": 0.0,
      "wear": 0.02,
-     "saving": 23.58
+     "saving": 23.58,
+     "unfit": 0.0585,
+     "water_m3": 66.6,
+     "more_unfit": -0.01388,
+     "more_water": -0.4743
     }
    ]
-  }
- },
- "trap": {
-  "published": {
-   "at 23": {
-    "cooling_kwh": 128735.1,
-    "servers_kwh": 906582.5,
-    "hottest": 24.25,
-    "coldest": 23.0,
-    "over": 0.0,
-    "wear": 0.0,
-    "saving": 0.0
-   },
-   "at 27": {
-    "cooling_kwh": 108450.8,
-    "servers_kwh": 1062918.8,
-    "hottest": 27.85,
-    "coldest": 23.0,
-    "over": 0.56865,
-    "wear": 0.01,
-    "saving": -105.68
-   }
-  },
-  "ashrae": {
-   "at 23": {
-    "cooling_kwh": 118467.8,
-    "servers_kwh": 769412.1,
-    "hottest": 24.0,
-    "coldest": 22.99,
-    "over": 0.0,
-    "wear": 0.0,
-    "saving": 0.0
-   },
-   "at 27": {
-    "cooling_kwh": 92415.6,
-    "servers_kwh": 773482.2,
-    "hottest": 27.01,
-    "coldest": 23.03,
-    "over": 0.0,
-    "wear": 0.01,
-    "saving": 18.56
-   }
   }
  },
  "parts": {
@@ -1288,120 +1482,6 @@
    }
   }
  },
- "sensors": {
-  "winner": {
-   "saving": [
-    30.81,
-    30.44,
-    30.25,
-    30.27,
-    30.25
-   ],
-   "safe": [
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "hottest": 27.01,
-   "wear": 12.72,
-   "exam": {
-    "saving": 32.26,
-    "safe": true
-   }
-  },
-  "fixed": {
-   "saving": [
-    22.2,
-    22.2,
-    22.2,
-    22.2,
-    22.2
-   ],
-   "safe": [
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "hottest": 27.01,
-   "wear": 1.0
-  },
-  "chance, the best at learning": {
-   "saving": [
-    29.1,
-    29.17,
-    29.3,
-    29.0,
-    29.29
-   ],
-   "safe": [
-    false,
-    false,
-    false,
-    false,
-    false
-   ],
-   "hottest": 28.17,
-   "wear": 57.94
-  },
-  "chance": {
-   "saving": [
-    24.11,
-    23.76,
-    24.1,
-    23.56,
-    23.59
-   ],
-   "safe": [
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "hottest": 27.01,
-   "wear": 2.54
-  },
-  "ppo": {
-   "saving": [
-    26.4,
-    26.57,
-    25.57,
-    25.75,
-    27.07
-   ],
-   "safe": [
-    false,
-    false,
-    false,
-    true,
-    false
-   ],
-   "hottest": 27.88,
-   "wear": 182.05
-  },
-  "sac": {
-   "saving": [
-    34.02,
-    33.46,
-    33.44,
-    33.9,
-    33.29
-   ],
-   "safe": [
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "hottest": 27.17,
-   "wear": 171.84
-  }
- },
  "short": {
   "learn": {
    "saving": 30.71,
@@ -1416,7 +1496,11 @@
      "coldest": 21.09,
      "over": 0.0,
      "wear": 9.03,
-     "saving": 30.71
+     "saving": 30.71,
+     "unfit": 0.19883,
+     "water_m3": 104.8,
+     "more_unfit": -0.07556,
+     "more_water": -0.4545
     }
    ]
   },
@@ -1433,7 +1517,11 @@
      "coldest": 21.0,
      "over": 0.0,
      "wear": 7.0,
-     "saving": 24.08
+     "saving": 24.08,
+     "unfit": 0.21001,
+     "water_m3": 645.1,
+     "more_unfit": -0.103,
+     "more_water": -0.3371
     },
     {
      "cooling_kwh": 114027.8,
@@ -1442,7 +1530,11 @@
      "coldest": 22.34,
      "over": 0.0,
      "wear": 11.55,
-     "saving": 20.29
+     "saving": 20.29,
+     "unfit": 0.24946,
+     "water_m3": 2051.7,
+     "more_unfit": -0.19751,
+     "more_water": -0.2485
     },
     {
      "cooling_kwh": 28095.1,
@@ -1451,7 +1543,11 @@
      "coldest": 22.16,
      "over": 0.0,
      "wear": 8.94,
-     "saving": 46.63
+     "saving": 46.63,
+     "unfit": 0.00891,
+     "water_m3": 47.1,
+     "more_unfit": -0.02177,
+     "more_water": -0.6527
     },
     {
      "cooling_kwh": 56248.5,
@@ -1460,7 +1556,11 @@
      "coldest": 22.19,
      "over": 0.0,
      "wear": 14.99,
-     "saving": 31.93
+     "saving": 31.93,
+     "unfit": 0.08126,
+     "water_m3": 688.3,
+     "more_unfit": -0.08841,
+     "more_water": -0.343
     },
     {
      "cooling_kwh": 41827.5,
@@ -1469,7 +1569,11 @@
      "coldest": 21.03,
      "over": 0.0,
      "wear": 5.09,
-     "saving": 38.08
+     "saving": 38.08,
+     "unfit": 0.06448,
+     "water_m3": 80.3,
+     "more_unfit": -0.02424,
+     "more_water": -0.5519
     },
     {
      "cooling_kwh": 97583.5,
@@ -1478,7 +1582,11 @@
      "coldest": 20.28,
      "over": 0.0,
      "wear": 11.55,
-     "saving": 23.48
+     "saving": 23.48,
+     "unfit": 0.24876,
+     "water_m3": 1912.4,
+     "more_unfit": -0.12798,
+     "more_water": -0.1705
     },
     {
      "cooling_kwh": 38759.7,
@@ -1487,9 +1595,71 @@
      "coldest": 18.94,
      "over": 0.0,
      "wear": 5.09,
-     "saving": 39.4
+     "saving": 39.4,
+     "unfit": 0.06319,
+     "water_m3": 61.7,
+     "more_unfit": -0.00919,
+     "more_water": -0.513
     }
    ]
+  }
+ },
+ "trap": {
+  "published": {
+   "at 23": {
+    "cooling_kwh": 128735.1,
+    "servers_kwh": 906582.5,
+    "hottest": 24.25,
+    "coldest": 23.0,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0,
+    "unfit": 0.36917,
+    "water_m3": 1152.6,
+    "more_unfit": 0.0,
+    "more_water": 0.0
+   },
+   "at 27": {
+    "cooling_kwh": 108450.8,
+    "servers_kwh": 1062918.8,
+    "hottest": 27.85,
+    "coldest": 23.0,
+    "over": 0.56865,
+    "wear": 0.01,
+    "saving": -105.68,
+    "unfit": 0.19385,
+    "water_m3": 785.3,
+    "more_unfit": -0.17532,
+    "more_water": -0.3187
+   }
+  },
+  "ashrae": {
+   "at 23": {
+    "cooling_kwh": 118467.8,
+    "servers_kwh": 769412.1,
+    "hottest": 24.0,
+    "coldest": 22.99,
+    "over": 0.0,
+    "wear": 0.0,
+    "saving": 0.0,
+    "unfit": 0.31301,
+    "water_m3": 973.2,
+    "more_unfit": 0.0,
+    "more_water": 0.0
+   },
+   "at 27": {
+    "cooling_kwh": 92415.6,
+    "servers_kwh": 773482.2,
+    "hottest": 27.01,
+    "coldest": 23.03,
+    "over": 0.0,
+    "wear": 0.01,
+    "saving": 18.56,
+    "unfit": 0.19817,
+    "water_m3": 642.0,
+    "more_unfit": -0.11484,
+    "more_water": -0.3403
+   }
   }
  },
  "agents": {
@@ -1676,7 +1846,11 @@
       "coldest": 22.89,
       "over": 0.00099,
       "wear": 181.56,
-      "saving": 27.63
+      "saving": 27.63,
+      "unfit": 0.16534,
+      "water_m3": 113.0,
+      "more_unfit": -0.10905,
+      "more_water": -0.4118
      }
     ]
    },
@@ -1693,7 +1867,11 @@
       "coldest": 21.54,
       "over": 0.00182,
       "wear": 183.1,
-      "saving": 26.55
+      "saving": 26.55,
+      "unfit": 0.16431,
+      "water_m3": 101.5,
+      "more_unfit": -0.07081,
+      "more_water": -0.4259
      },
      {
       "cooling_kwh": 92609.0,
@@ -1702,7 +1880,11 @@
       "coldest": 23.08,
       "over": 0.00377,
       "wear": 192.42,
-      "saving": 21.36
+      "saving": 21.36,
+      "unfit": 0.16978,
+      "water_m3": 697.3,
+      "more_unfit": -0.17118,
+      "more_water": -0.3099
      }
     ]
    },
@@ -1719,7 +1901,11 @@
       "coldest": 22.9,
       "over": 0.00373,
       "wear": 179.78,
-      "saving": 22.54
+      "saving": 22.54,
+      "unfit": 0.17813,
+      "water_m3": 655.0,
+      "more_unfit": -0.13488,
+      "more_water": -0.327
      },
      {
       "cooling_kwh": 123493.6,
@@ -1728,7 +1914,11 @@
       "coldest": 23.05,
       "over": 0.05099,
       "wear": 269.54,
-      "saving": 13.62
+      "saving": 13.62,
+      "unfit": 0.14185,
+      "water_m3": 2161.4,
+      "more_unfit": -0.30512,
+      "more_water": -0.2083
      },
      {
       "cooling_kwh": 31254.3,
@@ -1737,7 +1927,11 @@
       "coldest": 23.06,
       "over": 2e-05,
       "wear": 129.27,
-      "saving": 38.59
+      "saving": 38.59,
+      "unfit": 0.01112,
+      "water_m3": 88.3,
+      "more_unfit": -0.01956,
+      "more_water": -0.3488
      },
      {
       "cooling_kwh": 66095.8,
@@ -1746,7 +1940,11 @@
       "coldest": 23.16,
       "over": 0.00108,
       "wear": 214.81,
-      "saving": 19.63
+      "saving": 19.63,
+      "unfit": 0.06762,
+      "water_m3": 802.0,
+      "more_unfit": -0.10205,
+      "more_water": -0.2344
      },
      {
       "cooling_kwh": 44393.4,
@@ -1755,7 +1953,11 @@
       "coldest": 22.99,
       "over": 2e-05,
       "wear": 108.33,
-      "saving": 32.86
+      "saving": 32.86,
+      "unfit": 0.06718,
+      "water_m3": 115.6,
+      "more_unfit": -0.02154,
+      "more_water": -0.3549
      },
      {
       "cooling_kwh": 111335.6,
@@ -1764,7 +1966,11 @@
       "coldest": 21.48,
       "over": 0.01541,
       "wear": 263.67,
-      "saving": 11.83
+      "saving": 11.83,
+      "unfit": 0.12216,
+      "water_m3": 1921.4,
+      "more_unfit": -0.25458,
+      "more_water": -0.1666
      },
      {
       "cooling_kwh": 41574.2,
@@ -1773,7 +1979,11 @@
       "coldest": 21.19,
       "over": 0.00015,
       "wear": 153.8,
-      "saving": 31.51
+      "saving": 31.51,
+      "unfit": 0.06126,
+      "water_m3": 69.4,
+      "more_unfit": -0.01112,
+      "more_water": -0.4522
      }
     ]
    }
@@ -1896,7 +2106,11 @@
       "coldest": 20.85,
       "over": 0.0,
       "wear": 142.65,
-      "saving": 33.7
+      "saving": 33.7,
+      "unfit": 0.13376,
+      "water_m3": 102.4,
+      "more_unfit": -0.14063,
+      "more_water": -0.4669
      }
     ]
    },
@@ -1913,7 +2127,11 @@
       "coldest": 20.46,
       "over": 0.01083,
       "wear": 163.93,
-      "saving": 27.85
+      "saving": 27.85,
+      "unfit": 0.13046,
+      "water_m3": 105.7,
+      "more_unfit": -0.10466,
+      "more_water": -0.4021
      },
      {
       "cooling_kwh": 88734.8,
@@ -1922,7 +2140,11 @@
       "coldest": 20.5,
       "over": 0.0,
       "wear": 141.0,
-      "saving": 24.68
+      "saving": 24.68,
+      "unfit": 0.14952,
+      "water_m3": 632.2,
+      "more_unfit": -0.19144,
+      "more_water": -0.3743
      }
     ]
    },
@@ -1939,7 +2161,11 @@
       "coldest": 20.77,
       "over": 4e-05,
       "wear": 151.1,
-      "saving": 24.17
+      "saving": 24.17,
+      "unfit": 0.15893,
+      "water_m3": 605.6,
+      "more_unfit": -0.15408,
+      "more_water": -0.3777
      },
      {
       "cooling_kwh": 121356.5,
@@ -1948,7 +2174,11 @@
       "coldest": 20.07,
       "over": 0.05099,
       "wear": 190.69,
-      "saving": 15.4
+      "saving": 15.4,
+      "unfit": 0.21764,
+      "water_m3": 2234.7,
+      "more_unfit": -0.22933,
+      "more_water": -0.1814
      },
      {
       "cooling_kwh": 32683.6,
@@ -1957,7 +2187,11 @@
       "coldest": 20.81,
       "over": 0.00011,
       "wear": 117.37,
-      "saving": 34.83
+      "saving": 34.83,
+      "unfit": 0.0065,
+      "water_m3": 58.5,
+      "more_unfit": -0.02418,
+      "more_water": -0.5686
      },
      {
       "cooling_kwh": 62117.4,
@@ -1966,7 +2200,11 @@
       "coldest": 20.73,
       "over": 0.00036,
       "wear": 171.57,
-      "saving": 24.55
+      "saving": 24.55,
+      "unfit": 0.07458,
+      "water_m3": 747.9,
+      "more_unfit": -0.09509,
+      "more_water": -0.2861
      },
      {
       "cooling_kwh": 45151.0,
@@ -1975,7 +2213,11 @@
       "coldest": 20.69,
       "over": 0.0,
       "wear": 110.97,
-      "saving": 31.53
+      "saving": 31.53,
+      "unfit": 0.05416,
+      "water_m3": 79.7,
+      "more_unfit": -0.03456,
+      "more_water": -0.5552
      },
      {
       "cooling_kwh": 112050.5,
@@ -1984,7 +2226,11 @@
       "coldest": 20.0,
       "over": 0.00668,
       "wear": 175.88,
-      "saving": 12.8
+      "saving": 12.8,
+      "unfit": 0.25077,
+      "water_m3": 2159.8,
+      "more_unfit": -0.12597,
+      "more_water": -0.0632
      },
      {
       "cooling_kwh": 43793.1,
@@ -1993,10 +2239,128 @@
       "coldest": 18.97,
       "over": 0.00148,
       "wear": 122.14,
-      "saving": 29.66
+      "saving": 29.66,
+      "unfit": 0.05704,
+      "water_m3": 82.9,
+      "more_unfit": -0.01534,
+      "more_water": -0.3457
      }
     ]
    }
+  }
+ },
+ "sensors": {
+  "winner": {
+   "saving": [
+    30.81,
+    30.44,
+    30.25,
+    30.27,
+    30.25
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.01,
+   "wear": 12.72,
+   "exam": {
+    "saving": 32.26,
+    "safe": true
+   }
+  },
+  "fixed": {
+   "saving": [
+    22.2,
+    22.2,
+    22.2,
+    22.2,
+    22.2
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.01,
+   "wear": 1.0
+  },
+  "chance, the best at learning": {
+   "saving": [
+    29.1,
+    29.17,
+    29.3,
+    29.0,
+    29.29
+   ],
+   "safe": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "hottest": 28.17,
+   "wear": 57.94
+  },
+  "chance": {
+   "saving": [
+    24.11,
+    23.76,
+    24.1,
+    23.56,
+    23.59
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.01,
+   "wear": 2.54
+  },
+  "ppo": {
+   "saving": [
+    26.4,
+    26.57,
+    25.57,
+    25.75,
+    27.07
+   ],
+   "safe": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "hottest": 27.88,
+   "wear": 182.05
+  },
+  "sac": {
+   "saving": [
+    34.02,
+    33.46,
+    33.44,
+    33.9,
+    33.29
+   ],
+   "safe": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hottest": 27.17,
+   "wear": 171.84
   }
  }
 }

@@ -27,7 +27,8 @@ def _by_band(runs: tuple[Trace, ...]) -> list[list[tuple[Trace, int]]]:
 
 
 def look(source: str, others: dict[str, str | None] | None = None, episode: Episode = SUITES["learn"][0]) -> str:
-    """Cooling power by outdoor temperature next to other controllers, and the times that it went over the limit."""
+    """Cooling power by outdoor temperature next to other controllers, what nobody pays for, and the times that it went over
+    the limit."""
     columns = {"this one": source, **(others or {})}
     bands = {name: _by_band(traces(code, episode)) for name, code in columns.items()}
     steps = sum(len(band) for band in bands["this one"])
@@ -41,6 +42,11 @@ def look(source: str, others: dict[str, str | None] | None = None, episode: Epis
         power = [fmean(t.cooling_kwh[i] for t, i in bands[c][b]) * STEPS_PER_HOUR for c in columns]
         out.append(f"{name:>12s}{100 * len(mine) / steps:11.1f} %" + "".join(f"{p:12.1f}" for p in power)
                    + f"{fmean(t.air[i] for t, i in mine):9.1f} °C")
+    water = [sum(sum(t.water_m3) for t in traces(code, episode)) for code in columns.values()]
+    unfit = [100 * STEPS_PER_HOUR * sum(sum(t.unfit) for t in traces(code, episode)) / steps for code in columns.values()]
+    out += ["", "What may not get worse than in the building by itself:", "",
+            f"{'water, m³':>25s}" + "".join(f"{w:12.1f}" for w in water),
+            f"{'time with unfit air, %':>25s}" + "".join(f"{u:12.1f}" for u in unfit)]
     over = [(t, i) for t in traces(source, episode) for i, h in enumerate(t.hottest) if h > WARMEST + SLACK]
     out += ["", f"Over {WARMEST:g} °C: {len(over)} steps of {steps}."]
     for t, i in over[:: max(len(over) // 5, 1)][:6]:

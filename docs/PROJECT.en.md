@@ -130,7 +130,7 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 |---|---|
 | Evolutionary engine | Its own, in [`engine/`](../engine/). ShinkaEvolve, OpenEvolve or CodeEvolve (open source), to compare with |
 | Simulator | EnergyPlus 25.2, with the two-zone data centre and the weather of Sinergym |
-| Evaluator | Its own: the electricity of the whole site, with hard limits of temperature |
+| Evaluator | Its own: the electricity of the whole site, with hard limits of temperature, water and humidity |
 | Baselines | The default control, the best fixed numbers and chance. PPO and SAC (Stable-Baselines3) |
 | LLMs | Claude, through its API or through Claude Code; Gemini or an open model as an option |
 | Tracking | Git and GitHub: every program of a run stays in an archive, with its marks |
@@ -140,6 +140,7 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 The agent optimises whatever the evaluator measures, so it has to be impossible to cheat:
 
 - Hard temperature limits: a controller that breaks them is discarded.
+- What nobody pays for is a limit too: neither the water nor the humidity of the servers' air may get worse than in the building by itself.
 - Hidden test episodes that the agent never sees while it evolves.
 - Validation in climates and loads it has not seen.
 - The text is checked before it runs, and there is a limit on how complex it can be.

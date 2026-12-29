@@ -149,7 +149,15 @@ export interface Content {
       "llmEngine" | "engineLlm" | "engineSim" | "simEval" | "evalEngine" | "baseEval" | "engineTrack",
       string
     >;
-    principles: { title: string; intro: string; items: string[]; checked: string };
+    principles: {
+      title: string;
+      intro: string;
+      /** Los que el evaluador ya cumple. */
+      items: string[];
+      checked: string;
+      /** El que falta: sin marca, y lo dice. */
+      todo: { item: string; label: string };
+    };
   };
   metrics: {
     title: string;

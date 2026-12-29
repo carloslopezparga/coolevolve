@@ -37,7 +37,7 @@ Comparado con lo que hay:
 - **El aprendizaje por refuerzo** ahorra mucho en simulación, pero necesita más ensayos y acaba siendo una caja negra.
 - **CoolEvolve** aspira a ahorrar lo mismo o más, con código que se lee y con menos simulaciones. En su primera tanda lo ha conseguido frente a dos redes, [con estos límites](engine/README.es.md#frente-a-las-redes).
 
-El evaluador es la pieza crítica, porque el agente se aprovechará de cualquier cosa que mida. Lleva límites duros de temperatura, episodios de prueba ocultos, climas y cargas de los que nadie ha aprendido, y revisa cada programa antes de ejecutarlo. Falta una parte del diseño: que otra persona revise a mano al ganador.
+El evaluador es la pieza crítica, porque el agente se aprovechará de cualquier cosa que mida. Lleva límites duros de temperatura, de agua y de humedad, episodios de prueba ocultos, climas y cargas de los que nadie ha aprendido, y revisa cada programa antes de ejecutarlo. Falta una parte del diseño: que otra persona revise a mano al ganador.
 
 ## Primeros resultados
 
@@ -92,7 +92,7 @@ Lo que sí enseña el juguete es por qué el evaluador es la pieza crítica:
 
 - **Documento del proyecto**, en [`docs/PROJECT.md`](docs/PROJECT.md) ([en inglés](docs/PROJECT.en.md)). Escrito. Problema, bucle, métricas, riesgos y fuentes.
 - **Web del proyecto, en español y en inglés**, en [`web/`](web/). Funciona en local; todavía no está publicada.
-- **Motor evolutivo**, en [`engine/`](engine/). Funciona y se prueba en Linux y en Windows. Con todos los programas de la primera tanda.
+- **Motor evolutivo**, en [`engine/`](engine/). Funciona, y se prueba en Linux, en Windows y en Mac. Con todos los programas de la primera tanda.
 
 ## Abrir la web
 
