@@ -2,14 +2,16 @@
 
     python scripts/first_run.py             # choose, sit the exam and write numbers.json and winner.py: some minutes
     python scripts/first_run.py agents      # only one part: parts (what each rule is worth), short (the winner without its
-                                            # memory), trap (what the servers do), agents (the networks) or sensors
-                                            # (thermometers that are not perfect)
+                                            # memory), tuned (that one, with its numbers by brute force), trap (what the
+                                            # servers do), agents (the networks) or sensors (thermometers that are not
+                                            # perfect)
 
 The order matters. First the finalists are marked in episodes where nobody has learnt, and one wins. Only then does the
 winner sit the exam, next to the best that chance found and to the best fixed numbers, which are there to compare.
 """
 from __future__ import annotations
 
+import itertools
 import json
 import sys
 from dataclasses import asdict
@@ -20,8 +22,9 @@ import numpy as np
 from coolevolve import rl
 from coolevolve.baselines import GRID, best_fixed
 from coolevolve.controller import load
-from coolevolve.evaluate import SUITES, Episode, real_sensors, reference, run, score
+from coolevolve.evaluate import SUITES, Bench, Episode, real_sensors, reference, run, score
 from coolevolve.evolve import Archive, choose, exam
+from coolevolve.propose import Program
 
 HERE = Path(__file__).resolve().parents[1] / "results" / "first-run"
 BY_THE_MODEL, BY_CHANCE = "claude", ("chance-1", "chance-2", "chance-3")
@@ -75,6 +78,7 @@ def main() -> None:
                  **{name: mark.as_dict() for name, mark in sat.items()}},
         "parts": parts(winner.code),
         "short": short(),
+        "tuned": tuned(),
         "trap": trap(),
         "agents": agents(),
     }
@@ -101,6 +105,27 @@ def short() -> dict:
     code = (HERE / "short.py").read_text(encoding="utf-8")
     out = {"learn": score(code, "learn").as_dict(), "exam": exam(code).as_dict()}
     print("short", {name: (mark["saving"], mark["safe"]) for name, mark in out.items()}, flush=True)
+    return out
+
+
+def tuned() -> dict:
+    """The short one with every number chosen by brute force: what was left to gain in them once the shape is known."""
+    code = (HERE / "short.py").read_text(encoding="utf-8")
+    there = ("out + 1.5,", "18.2", "dp > 12.5", "out < 18:")
+    assert all(text in code for text in there)
+    codes = []
+    for numbers in itertools.product((0, 0.5, 1, 1.5, 2, 3), (18.0, 18.2), (10, 12.5, 15, 99), (-99, 12, 18, 99)):
+        other = code
+        for text, new in zip(there, ("out + {},", "{}", "dp > {}", "out < {}:")):
+            other = other.replace(text, new.format(numbers[there.index(text)]))
+        codes.append(other)
+    with Bench(2, patience=400) as bench:
+        learnt = dict(bench.scores(codes, "learn"))
+    finalists = sorted(range(len(codes)), key=lambda i: learnt[i].rank, reverse=True)[:6]
+    best, mark = choose([Program(codes[i], learnt[i], i) for i in finalists])[0]
+    out = {"tried": len(codes), "code": best.code, "learn": best.score.as_dict(), "choose": mark.as_dict(),
+           "exam": exam(best.code).as_dict()}
+    print("tuned", {name: (out[name]["saving"], out[name]["safe"]) for name in SUITES}, flush=True)
     return out
 
 
@@ -161,6 +186,6 @@ if __name__ == "__main__":
         main()
     else:
         done = json.loads((HERE / "numbers.json").read_text(encoding="utf-8"))
-        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "short": short, "trap": trap,
-                 "agents": agents, "sensors": lambda: sensors(done)}
+        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "short": short, "tuned": tuned,
+                 "trap": trap, "agents": agents, "sensors": lambda: sensors(done)}
         write({**done, **{name: again[name]() for name in sys.argv[1:]}})

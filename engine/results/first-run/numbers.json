@@ -2362,5 +2362,163 @@
    "hottest": 27.17,
    "wear": 171.84
   }
+ },
+ "tuned": {
+  "tried": 192,
+  "code": "def controller(obs, memory):\n    \"\"\"The winner without its memory. Outdoor air while it is cool and dry; if not, the warmest that holds at full load.\"\"\"\n    out = obs[\"outdoor_temp\"]\n    dp = obs[\"outdoor_dewpoint\"]\n    air = max(out + 1, 12.0)\n    if dp > 12.5 or air > 18.2:\n        air = 18.2\n    water = 5.0\n    if out < 18:\n        water = 10.0\n    return {\"room\": 27.0, \"water\": water, \"air\": air}\n",
+  "learn": {
+   "saving": 30.89,
+   "safe": true,
+   "size": 57,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 18126.2,
+     "servers_kwh": 176657.7,
+     "hottest": 27.01,
+     "coldest": 21.09,
+     "over": 0.0,
+     "wear": 8.97,
+     "saving": 30.89,
+     "unfit": 0.19883,
+     "water_m3": 104.0,
+     "more_unfit": -0.07556,
+     "more_water": -0.4586
+    }
+   ]
+  },
+  "choose": {
+   "saving": 28.23,
+   "safe": true,
+   "size": 57,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 17676.9,
+     "servers_kwh": 170060.3,
+     "hottest": 27.01,
+     "coldest": 20.48,
+     "over": 0.0,
+     "wear": 8.97,
+     "saving": 30.98,
+     "unfit": 0.19866,
+     "water_m3": 101.4,
+     "more_unfit": -0.03646,
+     "more_water": -0.4265
+    },
+    {
+     "cooling_kwh": 88729.3,
+     "servers_kwh": 768113.5,
+     "hottest": 27.02,
+     "coldest": 21.57,
+     "over": 0.0,
+     "wear": 5.61,
+     "saving": 25.47,
+     "unfit": 0.21723,
+     "water_m3": 658.6,
+     "more_unfit": -0.12373,
+     "more_water": -0.3482
+    }
+   ]
+  },
+  "exam": {
+   "saving": 32.44,
+   "safe": true,
+   "size": 57,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 91512.5,
+     "servers_kwh": 767619.3,
+     "hottest": 27.01,
+     "coldest": 21.0,
+     "over": 0.0,
+     "wear": 6.97,
+     "saving": 24.27,
+     "unfit": 0.21006,
+     "water_m3": 644.5,
+     "more_unfit": -0.10295,
+     "more_water": -0.3378
+    },
+    {
+     "cooling_kwh": 113874.0,
+     "servers_kwh": 771680.8,
+     "hottest": 27.02,
+     "coldest": 22.34,
+     "over": 0.0,
+     "wear": 11.7,
+     "saving": 20.51,
+     "unfit": 0.24944,
+     "water_m3": 2048.8,
+     "more_unfit": -0.19753,
+     "more_water": -0.2495
+    },
+    {
+     "cooling_kwh": 27923.2,
+     "servers_kwh": 765361.8,
+     "hottest": 27.02,
+     "coldest": 22.16,
+     "over": 0.0,
+     "wear": 8.73,
+     "saving": 47.55,
+     "unfit": 0.0089,
+     "water_m3": 47.7,
+     "more_unfit": -0.02178,
+     "more_water": -0.6482
+    },
+    {
+     "cooling_kwh": 55969.4,
+     "servers_kwh": 768700.9,
+     "hottest": 27.02,
+     "coldest": 22.19,
+     "over": 0.0,
+     "wear": 15.03,
+     "saving": 32.55,
+     "unfit": 0.08126,
+     "water_m3": 688.0,
+     "more_unfit": -0.08841,
+     "more_water": -0.3433
+    },
+    {
+     "cooling_kwh": 41589.0,
+     "servers_kwh": 765121.1,
+     "hottest": 27.01,
+     "coldest": 21.03,
+     "over": 0.0,
+     "wear": 5.04,
+     "saving": 38.73,
+     "unfit": 0.0645,
+     "water_m3": 79.7,
+     "more_unfit": -0.02422,
+     "more_water": -0.5552
+    },
+    {
+     "cooling_kwh": 97513.8,
+     "servers_kwh": 641213.7,
+     "hottest": 27.02,
+     "coldest": 20.28,
+     "over": 0.0,
+     "wear": 11.7,
+     "saving": 23.64,
+     "unfit": 0.24876,
+     "water_m3": 1912.2,
+     "more_unfit": -0.12798,
+     "more_water": -0.1706
+    },
+    {
+     "cooling_kwh": 38630.3,
+     "servers_kwh": 637603.4,
+     "hottest": 27.01,
+     "coldest": 18.94,
+     "over": 0.0,
+     "wear": 5.04,
+     "saving": 39.86,
+     "unfit": 0.06321,
+     "water_m3": 60.9,
+     "more_unfit": -0.00917,
+     "more_water": -0.5193
+    }
+   ]
+  }
  }
 }

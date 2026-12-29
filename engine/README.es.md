@@ -115,6 +115,8 @@ Los límites de agua y de humedad llegaron después de esta tanda. Todos sus pro
 
 Recordar el día de ayer se lleva la mitad de las líneas, y vale cuatro puntos donde aprendió. En el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Sin ella queda la mitad del programa: [`short.py`](results/first-run/short.py), el del principio de esta página. Ahorra un 32,0 % en el examen. Como se recortó después de mirar el examen, tiene que confirmarlo otro.
 
+En sus números quedaba poco por ganar. Probar 192 combinaciones por fuerza bruta lo lleva al 32,4 %, todavía por debajo del programa entero.
+
 Lo que enseñó la tanda:
 
 - **El azar se aprende sus semanas de memoria.** De sus doce finalistas, diez se calentaron de más en el segundo grupo: ocho en cuanto la carga llegó a ráfagas, y los otros dos en Nueva York.
@@ -163,6 +165,7 @@ Aquí SAC lo hace mejor: no pierde nada, y el programa pierde cuatro puntos. Se 
 - **Es un solo edificio, y simulado.** Sus salas apenas guardan calor, así que se calientan antes que las de verdad.
 - **El mando del aire no está en el banco de pruebas de Sinergym,** así que estas cifras no se pueden poner al lado de las de los artículos que lo usan.
 - **Los servidores no siempre reciben buen aire.** Con el ganador es demasiado húmedo o demasiado seco para su clase (la A3 de ASHRAE) entre 58 y 2.179 horas de cada año. El edificio lo deja peor en los siete, entre 269 y 3.915, y no tiene ninguna máquina que lo arregle. El evaluador solo pide que no vaya a peor.
+- **Ninguna de sus ideas es nueva.** Seguir al aire de fuera, las salas calientes y un agua que cambia con el tiempo son cosas que ya se hacen en el oficio, y un ingeniero podría escribir `short.py` a mano. Lo que enseña la tanda es que el bucle llega solo, y que le pone una cifra a cada regla.
 - **Es una sola tanda.** Todavía no se sabe cuánto hay de suerte.
 - **Claude escribió desde Claude Code** (Opus 5.6, con `ask` y `tell`), y antes de empezar había visto lo que dan los números fijos. El camino por la API solo está probado con respuestas inventadas.
 

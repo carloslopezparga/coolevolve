@@ -71,6 +71,8 @@ def controller(obs, memory):
 
 Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engine/README.es.md#la-primera-tanda). En el examen, seguir al aire de fuera vale dieciséis puntos. Acordarse de ayer se lleva la mitad de las líneas, valía cuatro puntos donde aprendió y en el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Con una red, nadie se habría enterado.
 
+Ninguna de sus ideas es nueva, y un ingeniero del oficio podría haber escrito a mano su versión corta. Lo que pone el bucle es llegar solo, y una cifra para cada regla.
+
 ## 5. Contra las redes
 
 Lo que se suele probar en investigación para esto es una red neuronal que aprende a base de intentos. Dos de ellas tuvieron [las mismas semanas](../engine/README.es.md#frente-a-las-redes) que Claude. SAC se acercó, con un 33,7 % en 100 episodios; PPO llegó al 27,6 % en 330.
