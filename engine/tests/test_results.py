@@ -18,15 +18,14 @@ WINNER = (RUN / "winner.py").read_text(encoding="utf-8")
 PAGES = {lang: (ENGINE / page).read_text(encoding="utf-8") for lang, page in (("en", "README.md"), ("es", "README.es.md"))}
 
 
-def share(value: float, lang: str, digits: int = 1, sign: str = "") -> str:
+def share(value: float, lang: str, digits: int = 1) -> str:
     """35.0% in English, 35,0 % in Spanish."""
-    text = f"{value:{sign}.{digits}f}".replace("-", "−")
-    return f"{text}%" if lang == "en" else f"{text.replace('.', ',')} %"
+    return f"{value:.{digits}f}%" if lang == "en" else f"{value:.{digits}f} %".replace(".", ",")
 
 
 def megawatts(kwh: float, lang: str) -> str:
     text = f"{kwh / 1000:,.1f}"
-    return f"{text if lang == 'en' else text.translate(str.maketrans(',.', '.,'))} MWh"
+    return text if lang == "en" else text.translate(str.maketrans(",.", ".,"))
 
 
 def rows(page: str) -> list[list[str]]:
@@ -44,7 +43,8 @@ def test_the_table_of_the_run(lang):
         (max(learn["climb"][name][-1][1] for name in lucky), "chance", sum(learn["tried"][name] - 1 for name in lucky)),
         (learn["fixed"]["saving"], "fixed", learn["fixed"]["tried"]),
     ):
-        assert [share(best, lang), share(exam[sat]["saving"], lang), str(tried)] in [row[1:] for row in table]
+        row = next(row for row in table if str(tried) in row[0].split())
+        assert row[1:] == [share(best, lang), share(exam[sat]["saving"], lang)]
 
 
 @pytest.mark.parametrize("lang", PAGES)
@@ -71,12 +71,15 @@ def test_what_each_rule_is_worth(lang):
 
 
 @pytest.mark.parametrize("lang", PAGES)
-def test_the_table_of_the_servers(lang):
+def test_what_the_servers_pay(lang):
     cool, warm = (NUMBERS["trap"]["published"][at] for at in ("at 23", "at 27"))
     spent = [(r["cooling_kwh"], r["servers_kwh"], r["cooling_kwh"] + r["servers_kwh"]) for r in (cool, warm)]
-    table = [row[1:] for row in rows(PAGES[lang])]
-    assert [megawatts(kwh, lang) for kwh in spent[0]] in table
-    assert [share(100 * (b / a - 1), lang, 0, "+") for a, b in zip(*spent)] in table
+    cooling, _, site = (share(100 * abs(b / a - 1), lang, 0) for a, b in zip(*spent))
+    story = (ENGINE.parent / "docs" / ("CASE_STUDY.md" if lang == "en" else "CASE_STUDY.es.md")).read_text(encoding="utf-8")
+    for page in (PAGES[lang], story):
+        picture = next(line for line in page.splitlines() if "trap-wide" in line and "alt=" in line)
+        assert all(megawatts(kwh, lang) in picture for year in spent for kwh in year) and site in picture
+        assert f"{cooling} " in page.replace(picture, "")
 
 
 def test_the_story():

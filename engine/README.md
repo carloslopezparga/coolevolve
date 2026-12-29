@@ -12,8 +12,7 @@ pip install -e .
 # numbers can do
 python -m coolevolve fixed
 
-# a hundred programs by chance:
-# no key needed
+# a hundred by chance: no key
 python -m coolevolve \
   evolve mine --budget 100
 
@@ -31,7 +30,8 @@ A Python function that runs every ten minutes of the simulation:
 ```python
 def controller(obs, memory):
     air = 18.0
-    if obs["outdoor_temp"] < 11:
+    out = obs["outdoor_temp"]
+    if out < 11:
         air = 13.0
     return {
         "room": 27.0,
@@ -52,12 +52,14 @@ An agent optimises whatever it is measured by, so [`evaluate.py`](coolevolve/eva
 
 **The whole site pays.** This is why. In the model that the benchmark brings, the power of the processors follows the example curve of EnergyPlus's manual, and doubles between 15 and 30 °C. A year in Chicago with it:
 
-| | Cooling | Servers | The whole site |
-| --- | --- | --- | --- |
-| Rooms at 23 °C, as built | 128.7 MWh | 906.6 MWh | 1,035.3 MWh |
-| Rooms at 27 °C | −16% | +17% | **+13%** |
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/trap-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/trap-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/trap-wide-dark.svg">
+  <img src="../docs/readme/trap-wide-light.svg" width="100%" alt="Two bars with the electricity of a year in Chicago. With the rooms at 23 °C, as built, 128.7 MWh for cooling and 906.6 for the servers: 1,035.3. With the rooms at 27 °C, 108.5 and 1,062.9: 1,171.4, 13% more.">
+</picture>
 
-Whoever looks only at the first column picks the controller that raises the bill. ASHRAE puts that growth of the servers at [3 to 7%](https://www.ashrae.org/File%20Library/Technical%20Resources/Publication%20Errata%20and%20Updates/Errata_DataProcessing3rdEd.pdf) and not at 100%, so here they are set to 5%. And what a controller makes them spend is charged to it, with any curve.
+Warming the rooms saves 16% of the cooling, and whoever looks only at that picks the controller that raises the bill. ASHRAE puts that growth of the servers at [3 to 7%](https://www.ashrae.org/File%20Library/Technical%20Resources/Publication%20Errata%20and%20Updates/Errata_DataProcessing3rdEd.pdf) and not at 100%, so here they are set to 5%. And what a controller makes them spend is charged to it, with any curve.
 
 **Heat is a limit and not a cost.** Neither room above 27 °C, except for one step in a thousand, and never above 28. No saving makes up for it.
 
@@ -82,11 +84,11 @@ Claude wrote 29 programs. Chance wrote 987, in three separate runs. The four bes
   <img src="../docs/readme/first-run-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by programs tried in twelve weeks of Chicago: Claude reaches 35.0% with its 27th; chance, 29.8% in the best of its three runs of 329; three fixed numbers, 22.2%. On the right, the seven years of the exam: the winner saves between 21.5% in Tucson and 46.2% in Port Angeles, and in all of them more than the other two.">
 </picture>
 
-| | Learning | Exam | Programs |
-| --- | --- | --- | --- |
-| Claude | 35.0% | **32.8%** | 29 |
-| Chance | 29.8% | 21.5% | 987 |
-| Three fixed numbers | 22.2% | 20.5% | 72 |
+| | Learning | Exam |
+| --- | --- | --- |
+| Claude, 29 programs | 35.0% | **32.8%** |
+| Chance, 987 programs | 29.8% | 21.5% |
+| Three fixed numbers, 72 tries | 22.2% | 20.5% |
 
 The percentage is how much of the building's own cooling electricity the whole site stops paying, on average over the years. In the exam, no room went above 27.02 °C with any of the three.
 

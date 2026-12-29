@@ -12,8 +12,7 @@ pip install -e .
 # números fijos
 python -m coolevolve fixed
 
-# cien programas al azar:
-# no hace falta ninguna clave
+# cien al azar: sin clave
 python -m coolevolve \
   evolve mine --budget 100
 
@@ -31,7 +30,8 @@ Una función de Python que se ejecuta cada diez minutos de la simulación:
 ```python
 def controller(obs, memory):
     air = 18.0
-    if obs["outdoor_temp"] < 11:
+    out = obs["outdoor_temp"]
+    if out < 11:
         air = 13.0
     return {
         "room": 27.0,
@@ -52,12 +52,14 @@ Un agente optimiza lo que le midan, así que el cuidado está en [`evaluate.py`]
 
 **Paga todo el edificio.** Este es el porqué. En el modelo que trae el banco de pruebas, la potencia de los procesadores sigue la curva de ejemplo del manual de EnergyPlus, y se dobla entre 15 y 30 °C. Un año en Chicago con ella:
 
-| | Frío | Servidores | Todo el edificio |
-| --- | --- | --- | --- |
-| Salas a 23 °C, como viene | 128,7 MWh | 906,6 MWh | 1.035,3 MWh |
-| Salas a 27 °C | −16 % | +17 % | **+13 %** |
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/trap-tall-es-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/trap-tall-es-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/trap-wide-es-dark.svg">
+  <img src="../docs/readme/trap-wide-es-light.svg" width="100%" alt="Dos barras con la electricidad de un año en Chicago. Con las salas a 23 °C, como viene, 128,7 MWh de frío y 906,6 de los servidores: 1.035,3. Con las salas a 27 °C, 108,5 y 1.062,9: 1.171,4, un 13 % más.">
+</picture>
 
-Quien mire solo la primera columna elige el controlador que sube la factura. ASHRAE deja ese aumento de los servidores en [un 3 a un 7 %](https://www.ashrae.org/File%20Library/Technical%20Resources/Publication%20Errata%20and%20Updates/Errata_DataProcessing3rdEd.pdf) y no en un 100 %, así que aquí van con un 5 %. Y lo que un controlador les haga gastar de más se le cobra, con cualquier curva.
+Calentar las salas ahorra un 16 % del frío, y quien mire solo eso elige el controlador que sube la factura. ASHRAE deja ese aumento de los servidores en [un 3 a un 7 %](https://www.ashrae.org/File%20Library/Technical%20Resources/Publication%20Errata%20and%20Updates/Errata_DataProcessing3rdEd.pdf) y no en un 100 %, así que aquí van con un 5 %. Y lo que un controlador les haga gastar de más se le cobra, con cualquier curva.
 
 **El calor es un límite y no un coste.** Ninguna de las dos salas pasa de 27 °C, salvo en un paso de cada mil, y nunca de 28. No hay ahorro que lo compense.
 
@@ -82,11 +84,11 @@ Claude escribió 29 programas. El azar escribió 987, en tres tandas separadas. 
   <img src="../docs/readme/first-run-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los programas probados en doce semanas de Chicago: Claude llega al 35,0 % con el 27.º; el azar, al 29,8 % en la mejor de sus tres tandas de 329; tres números fijos, al 22,2 %. A la derecha, los siete años del examen: el ganador ahorra entre el 21,5 % de Tucson y el 46,2 % de Port Angeles, y en todos más que los otros dos.">
 </picture>
 
-| | Al aprender | Examen | Programas |
-| --- | --- | --- | --- |
-| Claude | 35,0 % | **32,8 %** | 29 |
-| El azar | 29,8 % | 21,5 % | 987 |
-| Tres números fijos | 22,2 % | 20,5 % | 72 |
+| | Al aprender | Examen |
+| --- | --- | --- |
+| Claude, 29 programas | 35,0 % | **32,8 %** |
+| El azar, 987 programas | 29,8 % | 21,5 % |
+| Tres números fijos, 72 pruebas | 22,2 % | 20,5 % |
 
 El porcentaje es la parte de la electricidad de frío del propio edificio que deja de pagarse, contando todo lo que gasta, de media entre los años. En el examen ninguna sala pasó de 27,02 °C con ninguno de los tres.
 
