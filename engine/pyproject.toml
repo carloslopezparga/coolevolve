@@ -10,7 +10,9 @@ requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Carlos López Parga" }]
 dependencies = [
-  "pyenergyplus-lbnl==25.1.2",      # EnergyPlus 25.1, for Linux, Windows and macOS (Apple silicon)
+  # EnergyPlus, for Linux, Windows and macOS (Apple silicon). Sinergym's building is for 25.1, but that package has 23.2
+  # inside on Windows. With 25.2 every figure comes out the same.
+  "pyenergyplus-lbnl==25.2.0",
   "sinergym==3.12.2",               # the building, the weather and the benchmark. Its data: it is not imported
 ]
 
