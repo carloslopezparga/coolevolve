@@ -99,7 +99,7 @@ On Vercel: **Add New → Project**, import `coolevolve`, set **Root Directory** 
 
 ## License
 
-There is no licence file yet, so all rights are reserved for now. The fonts in `web/assets/fonts/` keep their own (SIL OFL 1.1).
+[MIT](LICENSE) © 2026 Carlos López Parga. The fonts in `web/assets/fonts/` keep their own (SIL OFL 1.1).
 
 ---
 
