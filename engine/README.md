@@ -116,6 +116,44 @@ What the run taught:
 - **Chance learns its weeks by heart.** Of its twelve finalists, ten got too hot in the second group: eight as soon as the load came in bursts, and the other two in New York.
 - **The limit is the hard part.** Claude's first eleven programs saved up to 36% and all of them broke it, for one to three steps in every thousand. The twelfth is always ready for the load to jump. The twentieth learns when it does.
 
+## Against the networks
+
+What researchers usually try for this is a neural network that learns by trial. [`rl.py`](coolevolve/rl.py) gives two of them, PPO and SAC, the same plant, levers, readings and weeks. One of their episodes costs what trying a program costs: a simulation.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/networks-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/networks-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/networks-wide-dark.svg">
+  <img src="../docs/readme/networks-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by tries in twelve weeks of Chicago: Claude reaches 35.0% with 29 programs; SAC, 33.7% with 100 episodes; PPO, 27.6% with 330. On the right, the seven years of the exam: the winner saves more than both in all of them, and never breaks the limit. SAC breaks it in three, the two of Tucson and the one of Helsinki with the load in bursts, and PPO in five.">
+</picture>
+
+| | Learning | Exam |
+| --- | --- | --- |
+| Claude, 29 programs | 35.0% | **32.8%** |
+| SAC, 100 episodes | 33.7% | 24.7%, over the limit in 3 years of 7 |
+| PPO, 330 episodes | 27.6% | 24.4%, over the limit in 5 years of 7 |
+
+- **SAC learns fast.** By its episode 40 it had passed the best of the 987 random programs. It might get further with more.
+- **They never stay still.** In the exam they move their levers from 108 to 270 °C a day. The program, from 5 to 18.
+- **They cannot be read.** SAC is 69,635 numbers, and PPO 5,123.
+- **The fine for heat decides a lot.** With 10 or 20 kWh for each step over the limit, PPO got to save 34% in the weeks that it knew, and broke the limit in 37 of 39 marks. With 100, the one of the table, it keeps it there.
+
+It is one setting of each and an evening of one computer: not the best that a network can do.
+
+## With sensors that are not perfect
+
+The same twelve weeks, with thermometers that are off by 0.2 °C and meters by 2%, five times:
+
+| | Perfect | Not perfect |
+| --- | --- | --- |
+| Claude | 35.0% | 30.2 to 30.8% |
+| SAC | 33.7% | 33.3 to 34.0% |
+| PPO | 27.6% | over the limit, 4 times of 5 |
+| Chance, its best there | 29.8% | over the limit, 5 times of 5 |
+| Three fixed numbers | 22.2% | 22.2% |
+
+Here SAC does better: it loses nothing, and the program loses four points. It can be said why. With a meter that is not perfect no day is like the one before, so the program stops recognising them and expects the worst, as it was written to do. It never breaks the limit, and in the exam it still saves 32.3%.
+
 ## What it does not show
 
 - **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
@@ -132,4 +170,5 @@ What comes next, in this order: a limit on the air that the servers take in, and
 - [`controller.py`](coolevolve/controller.py): what a program can do, and how it is checked.
 - [`evaluate.py`](coolevolve/evaluate.py): the marks and the three groups.
 - [`propose.py`](coolevolve/propose.py) and [`evolve.py`](coolevolve/evolve.py): who writes the next one, and the loop with its archive.
+- [`rl.py`](coolevolve/rl.py): the networks. `pip install -e .[rl]` to train one. The two of this page are [with the run](results/first-run), and work without PyTorch.
 - [`first_run.py`](scripts/first_run.py): from the [archives](results/first-run) of the run to the figures of this page. [`charts.py`](scripts/charts.py) draws them, and [a test](tests/test_results.py) checks that they are the ones written here.

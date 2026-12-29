@@ -118,8 +118,6 @@ def agents() -> dict:
     """The networks of coolevolve/rl.py, with the same marks. The fine is what they pay for each step over the limit."""
     out = {}
     for name in ("ppo", "sac"):
-        if not (HERE / name).exists():
-            continue
         history = json.loads((HERE / name / "history.json").read_text(encoding="utf-8"))
         kept = np.load(HERE / name / "network.npz")
         program = rl.frozen(HERE / name / "network.npz")
@@ -141,7 +139,7 @@ def sensors(numbers: dict) -> dict:
     who = {"winner": load((HERE / "winner.py").read_text(encoding="utf-8")),
            "fixed": load(numbers["learn"]["fixed"]["code"]),
            "chance, the best at learning": load(learnt["code"]), "chance": load(rows[lucky["by"]][lucky["id"]]["code"]),
-           **{name: rl.frozen(HERE / name / "network.npz") for name in ("ppo", "sac") if (HERE / name).exists()}}
+           **{name: rl.frozen(HERE / name / "network.npz") for name in ("ppo", "sac")}}
     out = {}
     for name, controller in who.items():
         marks = [rl.mark(real_sensors(controller, seed), SUITES["learn"]) for seed in range(5)]
@@ -163,7 +161,6 @@ if __name__ == "__main__":
         main()
     else:
         done = json.loads((HERE / "numbers.json").read_text(encoding="utf-8"))
-        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "trap": trap, "agents": agents,
-                 "short": short,
-                 "sensors": lambda: sensors(done)}
+        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "short": short, "trap": trap,
+                 "agents": agents, "sensors": lambda: sensors(done)}
         write({**done, **{name: again[name]() for name in sys.argv[1:]}})

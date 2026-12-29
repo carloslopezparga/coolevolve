@@ -34,8 +34,8 @@ CoolEvolve busca una tercera vía: un LLM propone controladores en Python corrie
 Comparado con lo que hay:
 
 - **El control estándar** es la referencia en energía. Se puede leer y necesita pocas simulaciones.
-- **El aprendizaje por refuerzo** ahorra mucho en simulación, pero necesita miles de episodios y acaba siendo una caja negra.
-- **CoolEvolve** aspira a ahorrar lo mismo o más, con código que se lee y con menos simulaciones. Eso está por medir.
+- **El aprendizaje por refuerzo** ahorra mucho en simulación, pero necesita más ensayos y acaba siendo una caja negra.
+- **CoolEvolve** aspira a ahorrar lo mismo o más, con código que se lee y con menos simulaciones. En su primera tanda lo ha conseguido frente a dos redes, [con estos límites](engine/README.es.md#frente-a-las-redes).
 
 El evaluador es la pieza crítica, porque el agente se aprovechará de cualquier cosa que mida. Lleva límites duros de temperatura, episodios de prueba ocultos, climas y cargas de los que nadie ha aprendido, y revisa cada programa antes de ejecutarlo. Falta una parte del diseño: que otra persona revise a mano al ganador.
 
@@ -50,7 +50,8 @@ Claude escribió 29 controladores. El mejor ahorra un **32,8 %** de la electrici
   <img src="docs/readme/first-run-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los programas probados en doce semanas de Chicago: Claude llega al 35,0 % con el 27.º; el azar, al 29,8 % en la mejor de sus tres tandas de 329; tres números fijos, al 22,2 %. A la derecha, los siete años del examen: el ganador ahorra entre el 21,5 % de Tucson y el 46,2 % de Port Angeles, y en todos más que los otros dos.">
 </picture>
 
-- **Se puede leer.** [El ganador](engine/results/first-run/winner.py) tiene 18 líneas, y cada una de sus reglas se puede quitar para ver [cuánto vale](engine/README.es.md#la-primera-tanda). La que más hace es seguir al aire de fuera mientras está fresco.
+- **Se puede leer.** [El ganador](engine/results/first-run/winner.py) tiene 18 líneas, y cada una de sus reglas se puede quitar para ver [cuánto vale](engine/README.es.md#la-primera-tanda). Así se supo que la mitad de sus líneas valen menos de un punto en el examen.
+- **Dos redes neuronales se quedan atrás.** Con las mismas semanas para aprender, SAC se acerca en 100 episodios. En el examen se salta el límite en tres años de siete, y PPO en cinco. [La comparación](engine/README.es.md#frente-a-las-redes) dice también qué hace mejor SAC.
 - **Contar solo el frío elige al que no es.** En el modelo del propio banco de pruebas, las salas más calientes gastan un 16 % menos en frío y hacen gastar tanto más a los servidores que [todo el edificio paga un 13 % más](engine/README.es.md#qué-cuenta-como-mejor).
 - **El azar se aprende sus semanas de memoria.** Diez de sus doce finalistas se calentaron de más en episodios que no habían visto. Por eso hay un grupo para aprender y otro para elegir.
 
@@ -81,7 +82,7 @@ Lo que sí enseña el juguete es por qué el evaluador es la pieza crítica:
 | Fase | Qué |
 | --- | --- |
 | F0 · Base técnica<br>Oct–nov 2026 | Ejecutar Sinergym: hecho. Reproducir un ejemplo de ShinkaEvolve: pendiente |
-| **F1 · MVP** (ahora)<br>Dic 2026–feb 2027 | Control por defecto y primer controlador evolucionado: hechos. PPO y SAC: en marcha |
+| **F1 · MVP** (ahora)<br>Dic 2026–feb 2027 | Control por defecto, PPO, SAC y el primer controlador evolucionado: hechos. La misma tanda por la API: pendiente |
 | F2 · Rigor<br>Mar–jun 2027 | Varios climas y cargas |
 | F3 · Paper<br>Jun–ago 2027 | Envío a un workshop |
 | F4 · Piloto<br>Sep–dic 2027 | Piloto con un gemelo digital real |

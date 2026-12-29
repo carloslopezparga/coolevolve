@@ -7,8 +7,9 @@ from pathlib import Path
 
 import pytest
 
+from coolevolve import rl
 from coolevolve.controller import size
-from coolevolve.evaluate import score
+from coolevolve.evaluate import SUITES, score
 from coolevolve.evolve import Archive
 
 ENGINE = Path(__file__).resolve().parents[1]
@@ -16,6 +17,8 @@ RUN = ENGINE / "results" / "first-run"
 NUMBERS = json.loads((RUN / "numbers.json").read_text(encoding="utf-8"))
 WINNER = (RUN / "winner.py").read_text(encoding="utf-8")
 PAGES = {lang: (ENGINE / page).read_text(encoding="utf-8") for lang, page in (("en", "README.md"), ("es", "README.es.md"))}
+STORIES = {lang: (ENGINE.parent / "docs" / page).read_text(encoding="utf-8")
+           for lang, page in (("en", "CASE_STUDY.md"), ("es", "CASE_STUDY.es.md"))}
 
 
 def share(value: float, lang: str, digits: int = 1) -> str:
@@ -23,9 +26,17 @@ def share(value: float, lang: str, digits: int = 1) -> str:
     return f"{value:.{digits}f}%" if lang == "en" else f"{value:.{digits}f} %".replace(".", ",")
 
 
+def count(n: int, lang: str) -> str:
+    return f"{n:,}" if lang == "en" else f"{n:,}".replace(",", ".")
+
+
 def megawatts(kwh: float, lang: str) -> str:
     text = f"{kwh / 1000:,.1f}"
     return text if lang == "en" else text.translate(str.maketrans(",.", ".,"))
+
+
+def line_of(page: str, *starts: str) -> str:
+    return next(line for line in page.splitlines() if line.startswith(starts))
 
 
 def rows(page: str) -> list[list[str]]:
@@ -57,7 +68,7 @@ def test_the_seven_years_together(lang):
 
     together = 1 - spent("winner") / sum(b["cooling_kwh"] for b in exam["building"]), 1 - spent("winner") / spent("fixed")
     said = [share(100 * part, lang, 0) for part in together]
-    line = next(line for line in PAGES[lang].splitlines() if line.startswith(("With the seven years", "Con los siete años")))
+    line = line_of(PAGES[lang], "With the seven years", "Con los siete años")
     assert all(part in line for part in said), said
 
 
@@ -81,8 +92,7 @@ def test_what_the_servers_pay(lang):
     cool, warm = (NUMBERS["trap"]["published"][at] for at in ("at 23", "at 27"))
     spent = [(r["cooling_kwh"], r["servers_kwh"], r["cooling_kwh"] + r["servers_kwh"]) for r in (cool, warm)]
     cooling, _, site = (share(100 * abs(b / a - 1), lang, 0) for a, b in zip(*spent))
-    story = (ENGINE.parent / "docs" / ("CASE_STUDY.md" if lang == "en" else "CASE_STUDY.es.md")).read_text(encoding="utf-8")
-    for page in (PAGES[lang], story):
+    for page in (PAGES[lang], STORIES[lang]):
         picture = next(line for line in page.splitlines() if "trap-wide" in line and "alt=" in line)
         assert all(megawatts(kwh, lang) in picture for year in spent for kwh in year) and site in picture
         assert f"{cooling} " in page.replace(picture, "")
@@ -109,12 +119,11 @@ def test_what_nobody_was_watching(lang):
     assert all(mine < before for mine, before in zip(out["winner"], out["building"]))
     for hours in out.values():
         for n in (min(hours), max(hours)):
-            assert (f"{n:,}" if lang == "en" else f"{n:,}".replace(",", ".")) in PAGES[lang]
+            assert count(n, lang) in PAGES[lang]
     less = [100 * (1 - mine["water_m3"] / before["water_m3"]) for mine, before in zip(inlet["winner"], inlet["building"])]
     low, high = f"{min(less):.0f}", share(max(less), lang, 0)
-    story = (ENGINE.parent / "docs" / ("CASE_STUDY.md" if lang == "en" else "CASE_STUDY.es.md")).read_text(encoding="utf-8")
     said = f"{low} to {high}" if lang == "en" else f"entre un {low} y un {high}"
-    assert said in PAGES[lang] and said in story
+    assert said in PAGES[lang] and said in STORIES[lang]
     # of temperature it is always inside what the class admits, from 5 to 40 °C: what is outside is the humidity
     assert all(5 < low and high < 40 for who in out for low, high in (year["temp"] for year in inlet[who]))
 
@@ -148,6 +157,54 @@ def test_the_short_one_is_the_winner_without_its_memory():
     for lang, page in PAGES.items():
         assert bare(re.search(r"```python\n(.*?)```", page, re.DOTALL)[1]) == bare(code)
         assert "[`short.py`](results/first-run/short.py)" in page and share(short["exam"]["saving"], lang) in page
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_the_networks_in_the_same_exam(lang):
+    agents, winner, table = NUMBERS["agents"], NUMBERS["exam"]["winner"]["results"], rows(PAGES[lang])
+    story = STORIES[lang]
+    for name, over in (("sac", 3), ("ppo", 5)):
+        agent, sat = agents[name], agents[name]["exam"]
+        assert agent["learn"]["safe"] and sum(r["over"] > 0.001 or r["hottest"] > 28 for r in sat["results"]) == over
+        assert all(mine["saving"] > r["saving"] for mine, r in zip(winner, sat["results"]))
+        row = next(row for row in table if row[0].startswith(f"{name.upper()}, {agent['episodes']} "))
+        assert row[1] == share(agent["learn"]["saving"], lang) and row[1] in story and f" {agent['episodes']}" in story
+        assert row[2].startswith(share(sat["saving"], lang)) and f" {over} " in row[2]
+        assert count(agent["weights"], lang) in PAGES[lang]
+    moves = [r["wear"] for agent in agents.values() for r in agent["exam"]["results"]], [r["wear"] for r in winner]
+    said = [str(round(edge(wear))) for wear in moves for edge in (min, max)]
+    assert re.findall(r"\d+", line_of(PAGES[lang], "- **They never", "- **No se están")) == said
+    assert re.findall(r"\d+", line_of(story, "In the exam both", "En el examen las dos")) == said
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_what_the_networks_learnt(lang):
+    chance = max(steps[-1][1] for name, steps in NUMBERS["learn"]["climb"].items() if name.startswith("chance"))
+    passed = next(n for n, saving, safe in NUMBERS["agents"]["sac"]["climb"] if safe and saving > chance)
+    assert f" {passed} " in line_of(PAGES[lang], "- **SAC learns fast", "- **SAC aprende deprisa")
+    fined = [h for fine in (10, 20) for h in json.loads((RUN / "ppo" / f"fine-{fine}.json").read_text(encoding="utf-8"))]
+    line = line_of(PAGES[lang], "- **The fine", "- **La multa")
+    broken = sum(not h["safe"] for h in fined)
+    assert share(max(h["saving"] for h in fined), lang, 0) in line and re.search(rf" {broken} (of|de) {len(fined)} ", line)
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_with_sensors_that_are_not_perfect(lang):
+    table, real = rows(PAGES[lang]), NUMBERS["sensors"]
+    start = table.index(["", "Perfect", "Not perfect"] if lang == "en" else ["", "Perfectos", "No perfectos"]) + 2
+    for row, who in zip(table[start:], ("winner", "sac", "ppo", "chance, the best at learning", "fixed")):
+        saved, broken = real[who]["saving"], real[who]["safe"].count(False)
+        ends = sorted({f"{edge(saved):.1f}" for edge in (min, max)})
+        assert re.findall(r"\d+", row[2])[0] == str(broken) if broken else (
+            re.findall(r"\d+[.,]\d", row[2]) == [e if lang == "en" else e.replace(".", ",") for e in ends]), who
+    assert real["winner"]["exam"]["safe"] and share(real["winner"]["exam"]["saving"], lang) in PAGES[lang]
+
+
+@pytest.mark.parametrize("name, wide", [("sac", 1), ("ppo", 1.5)])
+def test_the_networks_get_their_marks_again(name, wide):
+    """A network notices the last decimal of a sensor, so on another computer it does not get exactly the same."""
+    again = rl.mark(rl.frozen(RUN / name / "network.npz"), SUITES["learn"])
+    assert again.saving == pytest.approx(NUMBERS["agents"][name]["learn"]["saving"], abs=wide)
 
 
 @pytest.mark.parametrize("page", ["CASE_STUDY.md", "CASE_STUDY.es.md", "PROJECT.md", "PROJECT.en.md"])

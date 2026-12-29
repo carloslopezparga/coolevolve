@@ -116,6 +116,44 @@ Lo que enseñó la tanda:
 - **El azar se aprende sus semanas de memoria.** De sus doce finalistas, diez se calentaron de más en el segundo grupo: ocho en cuanto la carga llegó a ráfagas, y los otros dos en Nueva York.
 - **Lo difícil es el límite.** Los once primeros programas de Claude ahorraban hasta un 36 % y todos se lo saltaban, entre uno y tres pasos de cada mil. El duodécimo está siempre listo para que la carga salte. El vigésimo aprende cuándo lo hace.
 
+## Frente a las redes
+
+Lo que se suele probar en investigación para esto es una red neuronal que aprende a base de intentos. [`rl.py`](coolevolve/rl.py) les da a dos de ellas, PPO y SAC, la misma planta, los mismos mandos, las mismas lecturas y las mismas semanas. Uno de sus episodios cuesta lo que probar un programa: una simulación.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/networks-tall-es-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/networks-tall-es-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/networks-wide-es-dark.svg">
+  <img src="../docs/readme/networks-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los intentos en doce semanas de Chicago: Claude llega al 35,0 % con 29 programas; SAC, al 33,7 % con 100 episodios; PPO, al 27,6 % con 330. A la derecha, los siete años del examen: el ganador ahorra más que las dos en todos, y no se salta nunca el límite. SAC se lo salta en tres, los dos de Tucson y el de Helsinki con la carga a ráfagas, y PPO en cinco.">
+</picture>
+
+| | Al aprender | Examen |
+| --- | --- | --- |
+| Claude, 29 programas | 35,0 % | **32,8 %** |
+| SAC, 100 episodios | 33,7 % | 24,7 %, y se salta el límite en 3 años de 7 |
+| PPO, 330 episodios | 27,6 % | 24,4 %, y se salta el límite en 5 años de 7 |
+
+- **SAC aprende deprisa.** En su episodio 40 ya había pasado al mejor de los 987 programas al azar. Con más, podría llegar más lejos.
+- **No se están quietas.** En el examen mueven sus mandos entre 108 y 270 °C al día. El programa, entre 5 y 18.
+- **No se pueden leer.** SAC son 69.635 números, y PPO, 5.123.
+- **La multa por el calor decide mucho.** Con 10 o 20 kWh por cada paso por encima del límite, PPO llegó a ahorrar un 34 % en las semanas que conocía, y se saltó el límite en 37 de 39 notas. Con 100, la de la tabla, ahí lo respeta.
+
+Es un solo ajuste de cada una y una tarde de un ordenador: no es lo mejor que puede hacer una red.
+
+## Con sensores que no son perfectos
+
+Las mismas doce semanas, con termómetros que fallan por 0,2 °C y medidores que fallan por un 2 %, cinco veces:
+
+| | Perfectos | No perfectos |
+| --- | --- | --- |
+| Claude | 35,0 % | 30,2 a 30,8 % |
+| SAC | 33,7 % | 33,3 a 34,0 % |
+| PPO | 27,6 % | se salta el límite, 4 veces de 5 |
+| El azar, su mejor ahí | 29,8 % | se salta el límite, 5 veces de 5 |
+| Tres números fijos | 22,2 % | 22,2 % |
+
+Aquí SAC lo hace mejor: no pierde nada, y el programa pierde cuatro puntos. Se puede decir por qué. Con un medidor que no es perfecto ningún día es igual que el anterior, así que el programa deja de reconocerlos y espera lo peor, como estaba escrito que hiciera. No se salta nunca el límite, y en el examen sigue ahorrando un 32,3 %.
+
 ## Lo que no demuestra
 
 - **Es un solo edificio, y simulado.** Sus salas apenas guardan calor, así que se calientan antes que las de verdad.
@@ -132,4 +170,5 @@ Lo que viene, en este orden: un límite para el aire que toman los servidores, y
 - [`controller.py`](coolevolve/controller.py): lo que puede hacer un programa y cómo se revisa.
 - [`evaluate.py`](coolevolve/evaluate.py): la nota y los tres grupos.
 - [`propose.py`](coolevolve/propose.py) y [`evolve.py`](coolevolve/evolve.py): quién escribe el siguiente, y el bucle con su archivo.
+- [`rl.py`](coolevolve/rl.py): las redes. Con `pip install -e .[rl]` se entrena una. Las dos de esta página están [con la tanda](results/first-run), y funcionan sin PyTorch.
 - [`first_run.py`](scripts/first_run.py): de los [archivos](results/first-run) de la tanda a las cifras de esta página. [`charts.py`](scripts/charts.py) las dibuja y [una prueba](tests/test_results.py) comprueba que son las que están escritas aquí.

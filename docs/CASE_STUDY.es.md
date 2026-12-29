@@ -73,7 +73,15 @@ Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engin
 
 Puedes [mirar cómo decide](https://motionforge-gamma.vercel.app/taller/coolevolve#ganador), línea a línea y hora a hora.
 
-## 5. Lo que seguía sin mirarse
+## 5. Contra las redes
+
+Lo que se suele probar en investigación para esto es una red neuronal que aprende a base de intentos. Dos de ellas tuvieron [las mismas semanas](../engine/README.es.md#frente-a-las-redes) que Claude. SAC se acercó, con un 33,7 % en 100 episodios; PPO llegó al 27,6 % en 330.
+
+En el examen las dos se saltan el límite: SAC en tres de los siete años, y PPO en cinco. Y no se están quietas. Mueven sus mandos entre 108 y 270 °C al día, y el programa entre 5 y 18.
+
+SAC hace una cosa mejor. Con sensores que fallan un poco ahorra lo mismo en las semanas que conoce, y el programa pierde cuatro puntos: ningún día es ya igual que el anterior, así que vuelve a esperar lo peor. Está escrito para eso, y no se salta nunca el límite.
+
+## 6. Lo que seguía sin mirarse
 
 Con todo decidido, una comprobación más: el aire que toman los servidores. El límite estaba en las salas, como en el banco de pruebas. EnergyPlus sabe además qué humedad admiten los servidores, y el ganador se sale de ahí entre 58 y 2.179 horas al año. El edificio como viene se sale más en los siete, entre 269 y 3.916. No es excusa: nadie lo estaba midiendo.
 

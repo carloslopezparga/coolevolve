@@ -107,7 +107,7 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 | --- | --- |
 | Ahorro energético | *Control estándar:* referencia<br>*RL:* alto en simulación<br>**CoolEvolve:** igual o mejor que RL (el objetivo). Primera tanda: 32,8 % en simulación |
 | Interpretabilidad | *Control estándar:* total<br>*RL:* caja negra<br>**CoolEvolve:** código legible |
-| Ensayos necesarios | *Control estándar:* pocos<br>*RL:* miles de episodios, cada uno un año simulado<br>**CoolEvolve:** menos (el objetivo). Primera tanda: 29 programas |
+| Ensayos necesarios | *Control estándar:* pocos<br>*RL:* más. En la primera tanda, 100 episodios de SAC y 330 de PPO<br>**CoolEvolve:** menos (el objetivo). Primera tanda: 29 programas |
 | Despliegue en sistemas existentes | *Control estándar:* directo<br>*RL:* difícil<br>**CoolEvolve:** directo, porque es código |
 | Confianza del operador | *Control estándar:* alta<br>*RL:* baja<br>**CoolEvolve:** alta, porque se puede auditar |
 
@@ -155,7 +155,7 @@ La primera tanda ya enseñó por qué. En el modelo del banco de pruebas, los se
 | --- | --- |
 | Ahorro de energía de refrigeración | Frente al control por defecto de Sinergym<br>*Objetivo:* [por definir]<br>*Primera tanda:* 32,8 % de media |
 | Violaciones térmicas | Tiempo con temperatura fuera de rango<br>*Objetivo:* no peor que el baseline<br>*Primera tanda:* ninguna en las salas, 27,02 °C como mucho. La humedad todavía no se vigila |
-| Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos<br>*Primera tanda:* 29 programas |
+| Eficiencia muestral | Ensayos necesarios frente a PPO y SAC<br>*Objetivo:* menos<br>*Primera tanda:* 29 programas. SAC tuvo 100 y PPO 330, y ninguna llegó tan lejos |
 | Generalización | Rendimiento en climas y cargas no vistos<br>*Objetivo:* sin caída grave<br>*Primera tanda:* 35,0 % donde aprendió, y del 21,5 al 46,2 % en el examen |
 | Interpretabilidad | Tamaño y claridad del controlador final<br>*Objetivo:* legible por un ingeniero sin ayuda<br>*Primera tanda:* 18 líneas |
 
@@ -166,7 +166,7 @@ La primera tanda ya enseñó por qué. En el modelo del banco de pruebas, los se
 | Fase | Qué |
 | --- | --- |
 | **F0 · Base técnica**<br>Oct–nov 2026 | Python a fondo y ejecutar Sinergym. Queda pendiente reproducir un ejemplo de ShinkaEvolve |
-| **F1 · MVP** *(ahora)*<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. PPO y SAC están en marcha. Queda pendiente repetir la tanda por la API |
+| **F1 · MVP** *(ahora)*<br>Dic 2026–feb 2027 | Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. Queda pendiente repetir la tanda por la API |
 | **F2 · Rigor**<br>Mar–jun 2027 | Tutor y cotutor, varios climas y cargas, competición actúaupm y post técnico |
 | **F3 · Paper**<br>Jun–ago 2027 | Envío a un workshop de NeurIPS o ICLR y primeras charlas con operadores |
 | **F4 · Piloto**<br>Sep–dic 2027 | Piloto con un gemelo digital real |

@@ -73,7 +73,15 @@ As it is a program, every rule can be taken out to see [what it is worth](../eng
 
 You can [watch it decide](https://motionforge-gamma.vercel.app/workshop/coolevolve#ganador), line by line and hour by hour.
 
-## 5. What was still not being looked at
+## 5. Against the networks
+
+What researchers usually try for this is a neural network that learns by trial. Two of them got [the same weeks](../engine/README.md#against-the-networks) as Claude. SAC came close, with 33.7% in 100 episodes; PPO got to 27.6% in 330.
+
+In the exam both break the limit: SAC in three of the seven years, PPO in five. And they never stay still. They move their levers from 108 to 270 °C a day, and the program from 5 to 18.
+
+SAC does one thing better. With sensors that are slightly off it saves the same in the weeks that it knows, and the program loses four points: no day is like the one before any more, so it goes back to expecting the worst. That is what it was written to do, and it never breaks the limit.
+
+## 6. What was still not being looked at
 
 With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer in all seven, between 269 and 3,916. That is no excuse: nobody was measuring it.
 
