@@ -79,7 +79,7 @@ Claude escribió 29 programas. El azar escribió 987, en tres tandas separadas. 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/first-run-tall-es-dark.svg">
   <source media="(max-width: 600px)" srcset="../docs/readme/first-run-tall-es-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/first-run-wide-es-dark.svg">
-  <img src="../docs/readme/first-run-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los programas probados en doce semanas de Chicago: Claude llega al 35,0 % con el trigésimo y el azar al 29,8 % tras 330, por encima del 22,2 % de tres números fijos. A la derecha, los siete años del examen: el ganador ahorra entre el 21,5 % de Tucson y el 46,2 % de Port Angeles, y en todos más que los otros dos.">
+  <img src="../docs/readme/first-run-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los programas probados en doce semanas de Chicago: Claude llega al 35,0 % con el 27.º; el azar, al 29,8 % en la mejor de sus tres tandas de 329; tres números fijos, al 22,2 %. A la derecha, los siete años del examen: el ganador ahorra entre el 21,5 % de Tucson y el 46,2 % de Port Angeles, y en todos más que los otros dos.">
 </picture>
 
 | | Al aprender | Examen | Programas |

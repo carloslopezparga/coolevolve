@@ -9,10 +9,10 @@ export const es: Content = {
   meta: {
     title: "CoolEvolve — IA que descubre cómo enfriar la IA",
     description:
-      "CoolEvolve es un agente que escribe, prueba y evoluciona controladores en código, puntuados por un simulador. Primera misión: la refrigeración de centros de datos. Proyecto en desarrollo (fase F0).",
+      "CoolEvolve es un agente que escribe, prueba y evoluciona controladores en código, puntuados por un simulador. Primera misión: la refrigeración de centros de datos. Proyecto en desarrollo (fase F1).",
     ogAlt: "CoolEvolve: la IA se está calentando. Un muro de racks pasa de caliente a frío.",
     ogKicker: "IA que descubre cómo enfriar la IA",
-    ogFoot: "en desarrollo · F0 · visualización ilustrativa",
+    ogFoot: "en desarrollo · F1 · visualización ilustrativa",
   },
   sections: {
     idea: { id: "idea", tag: "idea" },
@@ -54,7 +54,7 @@ export const es: Content = {
     generation: "gen",
   },
   hero: {
-    status: "en desarrollo · F0",
+    status: "en desarrollo · F1",
     headline: ["La IA", "se está", "calentando."],
     sub: "CoolEvolve es un agente que escribe, prueba y evoluciona controladores en código, puntuados por un simulador, hasta superar al estándar industrial.",
     points: [
@@ -66,7 +66,7 @@ export const es: Content = {
     wallLabel: "Visualización ilustrativa · no son datos reales",
     wallCota: "muro de racks · 12 × 8",
     wallAgent: "barrido del agente",
-    note: "TFG en la ETSII-UPM con vocación de startup. Noviembre de 2026: todavía no hay resultados publicados.",
+    note: "TFG en la ETSII-UPM con vocación de startup. Diciembre de 2026: primera tanda del motor, en simulación.",
     scrollHint: "Baja: la página se enfría mientras lees",
   },
   problem: {
@@ -125,15 +125,15 @@ export const es: Content = {
       },
       {
         name: "Simula",
-        text: "Sinergym + EnergyPlus simulan la operación del centro de datos con ese controlador.",
+        text: "EnergyPlus simula la operación del centro de datos de Sinergym con ese controlador.",
       },
       {
         name: "Puntúa",
-        text: "Un evaluador mide la energía de refrigeración y penaliza las temperaturas fuera de rango.",
+        text: "Un evaluador mide la electricidad que deja de pagar todo el edificio. La temperatura es un límite: quien se lo salta queda fuera.",
       },
       {
         name: "Selecciona",
-        text: "Los mejores programas sobreviven en una base de datos y alimentan la siguiente generación.",
+        text: "Todos los programas se quedan en un archivo, y los mejores alimentan la siguiente generación.",
       },
     ],
     resultLabel: "resultado",
@@ -147,65 +147,70 @@ export const es: Content = {
 for generacion in range(N):
     padres = seleccionar(poblacion, k=4)              # los mejores + diversidad
     hijo = llm.mutar(padres, contexto=informe_errores)
-    resultado = simulador.ejecutar(hijo, episodio="semana_tipo")
-    puntuacion = energia(resultado) + penalizacion_termica(resultado)
+    resultado = simulador.ejecutar(hijo, episodio="doce_semanas")
+    puntuacion = electricidad_que_ahorra_el_edificio(resultado)
     if cumple_restricciones(resultado):
         poblacion.añadir(hijo, puntuacion)
 
-mejor = validar_en_episodios_ocultos(top(poblacion))`,
+mejor = elegir_en_episodios_de_los_que_nadie_aprendio(top(poblacion))
+examen(mejor)`,
   },
   code: {
     title: "El código evoluciona",
-    label: "Ejemplo ilustrativo, no es un resultado",
+    label: "Tres programas de la primera tanda, sin sus comentarios",
     intro:
-      "Así podría cambiar un controlador entre la generación 0 y la generación N. Es un ejemplo para explicar la idea.",
+      "Así cambió el controlador en la primera tanda, el 29 de diciembre de 2026. El ahorro es el de doce semanas simuladas de Chicago.",
     file: "controller.py",
     stages: [
       {
-        tag: "generación 0",
-        title: "Consigna fija",
-        text: "El punto de partida: control por consigna fija, pase lo que pase fuera.",
+        tag: "el primero · 8,3 %",
+        title: "Tres números fijos",
+        text: "El punto de partida: lo mismo todo el año, pase lo que pase fuera.",
       },
       {
-        tag: "generación …",
-        title: "Aprende free cooling",
-        text: "Aprovecha el aire exterior frío: si fuera hay menos de 16 °C y la sala está por debajo de 26 °C, relaja la consigna.",
+        tag: "el 17.º · 30,7 %",
+        title: "Sigue al aire de fuera",
+        text: "Mientras fuera está fresco y seco, pide el aire que hay. Y nunca más de 18,2 °C, por si la carga salta de golpe.",
       },
       {
-        tag: "generación N",
-        title: "Anticipa picos de carga",
-        text: "Cuando la carga de IT supera el 75 %, baja la consigna con margen antes de que suba la temperatura.",
+        tag: "el 27.º · 35,0 %",
+        title: "Se aprende el día",
+        text: "Si ayer fue como anteayer, sabe cuándo va a subir la carga y sube el aire hasta entonces. Si no, espera lo peor.",
       },
     ],
     lines: [
-      { text: "def controller(obs):", from: 0 },
-      {
-        text: '    t_out, load, t_in = obs["outdoor_temp"], obs["it_load"], obs["zone_temp"]',
-        from: 1,
-      },
-      { text: "", from: 1 },
-      { text: "    # Aprovecha el aire exterior frío (free cooling)", from: 1 },
-      { text: "    if t_out < 16 and t_in < 26:", from: 1 },
-      { text: '        return {"cooling_setpoint": 27.0, "heating_setpoint": 18.0}', from: 1 },
-      { text: "", from: 1 },
-      {
-        text: '    return {"cooling_setpoint": 24.0, "heating_setpoint": 18.0}',
-        from: 0,
-        until: 2,
-      },
-      { text: "    # Anticipa picos de carga bajando la consigna con margen", from: 2 },
-      { text: "    margin = 0.8 if load > 0.75 else 0.0", from: 2 },
-      {
-        text: '    return {"cooling_setpoint": round(25.5 - margin, 1), "heating_setpoint": 18.0}',
-        from: 2,
-      },
+      { text: "DAY = 144", from: 2 },
+      { text: "", from: 2 },
+      { text: "def controller(obs, memory):", from: 0 },
+      { text: "    room = 23.0", from: 0, until: 1 },
+      { text: "    water = 7.0", from: 0, until: 1 },
+      { text: "    air = 18.0", from: 0, until: 1 },
+      { text: '    t, dew = obs["outdoor_temp"], obs["outdoor_dewpoint"]', from: 1, until: 2 },
+      { text: "    air = max(t + 1.0, 12.5)", from: 1, until: 2 },
+      { text: "    if dew > 13.0 or air > 18.2:", from: 1, until: 2 },
+      { text: "        air = 18.2", from: 1, until: 2 },
+      { text: '    seen = memory.setdefault("load", [])', from: 2 },
+      { text: '    seen.append(obs["it_load"])', from: 2 },
+      { text: "    coming = 1.0", from: 2 },
+      { text: "    if len(seen) > 2 * DAY and max(abs(a - b) for a, b in", from: 2 },
+      { text: "            zip(seen[-DAY:], seen[-2 * DAY:-DAY])) < 0.02:", from: 2 },
+      { text: "        coming = max(seen[-DAY - 1:-DAY + 3])", from: 2 },
+      { text: "    warmest = 27.0 - 8.8 * coming", from: 2 },
+      { text: '    air = max(obs["outdoor_temp"] + 1.5, 12.0)', from: 2 },
+      { text: '    if obs["outdoor_dewpoint"] > 12.5:', from: 2 },
+      { text: "        air = warmest", from: 2 },
+      { text: "    water = 10.0 if t < 18.0 else 5.0", from: 1, until: 2 },
+      { text: "    room = 27.0", from: 1, until: 2 },
+      { text: '    water = 10.0 if obs["outdoor_temp"] < 18.0 else 5.0', from: 2 },
+      { text: '    return {"room": room, "water": water, "air": air}', from: 0, until: 2 },
+      { text: '    return {"room": 27.0, "water": water, "air": min(air, warmest)}', from: 2 },
     ],
     legendAdd: "línea añadida",
     legendDel: "línea eliminada",
   },
   edge: {
     title: "El diferencial: código legible, no caja negra",
-    lead: "La columna de CoolEvolve recoge objetivos del proyecto, no mediciones.",
+    lead: "La columna de CoolEvolve recoge objetivos del proyecto. Lo medido hasta ahora está en las métricas.",
     columns: ["Criterio", "Control estándar", "RL (PPO / SAC)", "CoolEvolve"],
     rows: [
       ["Ahorro energético", "Referencia", "Alto en simulación", "Objetivo: igual o mejor que RL"],
@@ -264,33 +269,33 @@ mejor = validar_en_episodios_ocultos(top(poblacion))`,
     nodes: {
       engine: {
         name: "Motor evolutivo",
-        tool: "ShinkaEvolve, OpenEvolve o CodeEvolve (open source)",
+        tool: "Propio. ShinkaEvolve, OpenEvolve o CodeEvolve (open source), para comparar",
         role: "Guarda la población de programas y elige a los padres de cada generación.",
       },
       llm: {
         name: "LLMs",
-        tool: "API de Claude o Gemini; modelo abierto como opción",
+        tool: "Claude, por su API o desde Claude Code; Gemini o un modelo abierto como opción",
         role: "Escriben cada variante del controlador a partir de los mejores programas.",
       },
       sim: {
         name: "Simulador",
-        tool: "Sinergym + EnergyPlus, con interfaz Gymnasium (entorno de centro de datos de dos zonas)",
+        tool: "EnergyPlus 25.2, con el centro de datos de dos zonas y los climas de Sinergym",
         role: "Simula la operación del centro de datos con cada controlador.",
       },
       evaluator: {
         name: "Evaluador",
-        tool: "Propio: energía de refrigeración + penalización térmica + restricciones duras",
+        tool: "Propio: la electricidad de todo el edificio, con límites duros de temperatura",
         role: "Puntúa cada controlador. Es la pieza crítica.",
       },
       baselines: {
         name: "Baselines",
-        tool: "Control por defecto de Sinergym, PPO y SAC (Stable-Baselines3)",
+        tool: "El control por defecto, los mejores números fijos y el azar. PPO y SAC (Stable-Baselines3)",
         role: "La referencia contra la que se mide el resultado.",
       },
       tracking: {
         name: "Seguimiento",
-        tool: "Git, GitHub y Weights & Biases",
-        role: "Registro de versiones y de experimentos.",
+        tool: "Git y GitHub",
+        role: "Todos los programas de una tanda se quedan en un archivo, con su nota.",
       },
     },
     edges: {
@@ -310,16 +315,17 @@ mejor = validar_en_episodios_ocultos(top(poblacion))`,
         "Restricciones duras de temperatura: si se violan, el controlador queda descartado.",
         "Episodios de test ocultos que el agente nunca ve durante la evolución.",
         "Validación en climas y cargas no vistos.",
-        "Ejecución en sandbox y límite de complejidad del código.",
-        "Revisión manual del controlador ganador.",
+        "El texto se revisa antes de ejecutarlo, y su complejidad tiene un límite.",
+        "Revisión a mano del controlador ganador, por otra persona.",
       ],
       checked: "principio de diseño",
     },
   },
   metrics: {
     title: "Métricas de éxito",
-    banner: "Objetivos, no resultados. Todavía no hay mediciones.",
+    banner: "En simulación: un edificio, siete años y cinco climas.",
     reading: "sin lectura",
+    measured: "primera tanda",
     columns: { measures: "Qué mide", target: "Objetivo", status: "Estado" },
     items: [
       {
@@ -328,6 +334,7 @@ mejor = validar_en_episodios_ocultos(top(poblacion))`,
         target: "por definir",
         ref: "control por defecto",
         kind: "open",
+        read: { value: "32,8 %", at: 0.328 },
       },
       {
         name: "Violaciones térmicas",
@@ -335,6 +342,7 @@ mejor = validar_en_episodios_ocultos(top(poblacion))`,
         target: "No peor que el baseline",
         ref: "baseline",
         kind: "below",
+        read: { value: "0 %", at: 0 },
       },
       {
         name: "Eficiencia muestral",
@@ -347,8 +355,9 @@ mejor = validar_en_episodios_ocultos(top(poblacion))`,
         name: "Generalización",
         measures: "Rendimiento en climas y cargas no vistos",
         target: "Sin caída grave",
-        ref: "climas vistos",
+        ref: "35,0 % donde aprendió",
         kind: "near",
+        read: { value: "32,8 %", at: 0.73 },
       },
       {
         name: "Interpretabilidad",
@@ -363,18 +372,20 @@ mejor = validar_en_episodios_ocultos(top(poblacion))`,
     title: "Hoja de ruta",
     here: "estamos aquí",
     planned: "previsto",
+    past: "queda un pendiente",
+    now: "F1",
     phases: [
       {
         id: "F0",
         name: "Base técnica",
         dates: "Oct–nov 2026",
-        what: "Python a fondo, reproducir un ejemplo de ShinkaEvolve y ejecutar Sinergym.",
+        what: "Python a fondo y ejecutar Sinergym. Queda pendiente reproducir un ejemplo de ShinkaEvolve.",
       },
       {
         id: "F1",
         name: "MVP",
         dates: "Dic 2026–feb 2027",
-        what: "Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público.",
+        what: "Baselines (por defecto y PPO/SAC), primer controlador evolucionado y repo público. Quedan pendientes SAC y repetir la tanda por la API.",
       },
       {
         id: "F2",

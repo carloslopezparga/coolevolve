@@ -79,7 +79,7 @@ Claude wrote 29 programs. Chance wrote 987, in three separate runs. The four bes
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/first-run-tall-dark.svg">
   <source media="(max-width: 600px)" srcset="../docs/readme/first-run-tall-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/first-run-wide-dark.svg">
-  <img src="../docs/readme/first-run-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by programs tried in twelve weeks of Chicago: Claude reaches 35.0% with its thirtieth and chance 29.8% after 330, over the 22.2% of three fixed numbers. On the right, the seven years of the exam: the winner saves between 21.5% in Tucson and 46.2% in Port Angeles, and in all of them more than the other two.">
+  <img src="../docs/readme/first-run-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by programs tried in twelve weeks of Chicago: Claude reaches 35.0% with its 27th; chance, 29.8% in the best of its three runs of 329; three fixed numbers, 22.2%. On the right, the seven years of the exam: the winner saves between 21.5% in Tucson and 46.2% in Port Angeles, and in all of them more than the other two.">
 </picture>
 
 | | Learning | Exam | Programs |

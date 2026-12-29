@@ -1,9 +1,10 @@
 import type { Content } from "@/content/types";
 import { SectionHead } from "@/components/ui/SectionHead";
 
-/** Línea de tiempo vertical F0–F5. Relleno hasta F0; lo futuro, con trazo discontinuo. */
+/** Línea de tiempo vertical F0–F5. Relleno hasta la fase actual; lo futuro, con trazo discontinuo. */
 export function Roadmap({ c, num }: { c: Content; num: string }) {
   const r = c.roadmap;
+  const current = r.phases.findIndex((p) => p.id === r.now);
   return (
     <section id={c.sections.roadmap.id} className="section">
       <div className="wrap grid gap-x-10 gap-y-12 grid-cols-1 lg:grid-cols-12">
@@ -11,7 +12,8 @@ export function Roadmap({ c, num }: { c: Content; num: string }) {
 
         <ol className="lg:col-span-8">
           {r.phases.map((p, i) => {
-            const now = i === 0;
+            const now = i === current;
+            const past = i < current;
             return (
               <li key={p.id} className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-10 last:pb-0 sm:grid-cols-[4.5rem_1fr] sm:gap-x-8" data-rv="">
                 {/* Tramo de línea hasta la siguiente fase */}
@@ -19,7 +21,7 @@ export function Roadmap({ c, num }: { c: Content; num: string }) {
                   <span
                     aria-hidden="true"
                     className={`absolute bottom-0 left-[0.6875rem] top-6 w-px ${
-                      now ? "" : "border-l border-dashed border-rule"
+                      now ? "" : past ? "bg-accent" : "border-l border-dashed border-rule"
                     }`}
                     style={now ? { background: "linear-gradient(to bottom, var(--accent) 0 45%, transparent 45%)" } : undefined}
                   />
@@ -32,11 +34,11 @@ export function Roadmap({ c, num }: { c: Content; num: string }) {
                 <span className="relative mt-1 block size-[1.4375rem]" aria-hidden="true">
                   {now ? <span className="pulse-ring absolute inset-0 rounded-full border border-accent" /> : null}
                   <span
-                    className={`absolute inset-[5px] rounded-full ${now ? "bg-accent" : "border border-dashed border-dim bg-ink-950"}`}
+                    className={`absolute inset-[5px] rounded-full ${now || past ? "bg-accent" : "border border-dashed border-dim bg-ink-950"}`}
                   />
                 </span>
 
-                <div className={`rv ${now ? "" : ""}`}>
+                <div className="rv">
                   <p className="mono flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className={now ? "text-accent" : "text-dim"}>{p.dates}</span>
                     {now ? (
@@ -45,7 +47,7 @@ export function Roadmap({ c, num }: { c: Content; num: string }) {
                         {r.here}
                       </span>
                     ) : (
-                      <span className="text-dim">· {r.planned}</span>
+                      <span className="text-dim">· {past ? r.past : r.planned}</span>
                     )}
                   </p>
                   <h3 className="mt-2 flex flex-wrap items-baseline gap-x-4">

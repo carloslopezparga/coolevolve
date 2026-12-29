@@ -1,6 +1,8 @@
 """What the README says is what the run gave: the figures, the charts and the winner."""
+import ast
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -73,6 +75,27 @@ def test_the_story():
     first = [row["score"] for row in archive.rows[1:12]]
     assert not any(s["safe"] for s in first) and int(max(s["saving"] for s in first)) == 36
     assert all(0.001 < s["results"][0]["over"] < 0.003 for s in first) and archive.rows[12]["score"]["safe"]
+
+
+def bare(code: str) -> str:
+    """The program without its comments nor its docstring, however it is laid out."""
+    tree = ast.parse(code)
+    for f in ast.walk(tree):
+        if isinstance(f, ast.FunctionDef) and ast.get_docstring(f) is not None:
+            f.body = f.body[1:]
+    return ast.dump(tree)
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_the_website_shows_the_real_programs(lang):
+    page = (ENGINE.parent / "web" / "content" / f"{lang}.ts").read_text(encoding="utf-8")
+    listing = page[page.index("lines: ["):page.index("legendAdd")]
+    lines = [(m["q"] and json.loads(f'"{m["q"]}"') or m["s"] or "", int(m["a"]), int(m["b"] or 9)) for m in re.finditer(
+        r"""text: (?:"(?P<q>[^"]*)"|'(?P<s>[^']*)'), from: (?P<a>\d)(?:, until: (?P<b>\d))?""", listing)]
+    archive = Archive(RUN / "claude")
+    for stage, number in enumerate((0, 17, 27)):
+        shown = "\n".join(text for text, first, last in lines if first <= stage < last)
+        assert bare(shown) == bare(archive.rows[number]["code"]), number
 
 
 def test_the_winner_gets_its_mark_again():

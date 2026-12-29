@@ -156,12 +156,25 @@ export interface Content {
     banner: string;
     reading: string;
     columns: { measures: string; target: string; status: string };
-    items: { name: string; measures: string; target: string; ref: string; kind: GaugeKind }[];
+    /** Etiqueta de lo que ya se ha medido. */
+    measured: string;
+    items: {
+      name: string;
+      measures: string;
+      target: string;
+      ref: string;
+      kind: GaugeKind;
+      /** Lo medido, y dónde cae en la escala del medidor (0 = izquierda, 1 = derecha). Sin él, está pendiente. */
+      read?: { value: string; at: number };
+    }[];
   };
   roadmap: {
     title: string;
     here: string;
     planned: string;
+    past: string;
+    /** `id` de la fase actual. */
+    now: string;
     phases: { id: string; name: string; dates: string; what: string }[];
   };
   vision: {

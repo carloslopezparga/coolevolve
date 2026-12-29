@@ -18,7 +18,7 @@
 [Open the machine in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve): turn it, stop it and look into [the controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#1), [the simulator](https://motionforge-gamma.vercel.app/workshop/coolevolve#2), [what cooling costs](https://motionforge-gamma.vercel.app/workshop/coolevolve#3), [what is controlled](https://motionforge-gamma.vercel.app/workshop/coolevolve#4) and [the score](https://motionforge-gamma.vercel.app/workshop/coolevolve#5).
 
 > [!NOTE]
-> **In development, phase F0.** The project document and its website are written. The evolution engine is not, so there are no results yet: everything below describes the design. The picture is an illustration of the idea, not a simulation.
+> **In development, phase F1.** The engine works and has had [its first run](#first-results), in simulation. It is one building and one run: [this is what it does not show](engine/README.md#what-it-does-not-show). The picture above is an illustration of the idea.
 
 ## The idea
 
@@ -27,8 +27,8 @@ Cooling takes 7 to 30% of a data centre's energy according to the IEA, and up to
 CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a simulator scores them, and the best ones breed the next generation. What comes out is a short program that an engineer can read, audit and deploy.
 
 1. **Propose.** An LLM mutates the best controllers.
-2. **Simulate.** Sinergym and EnergyPlus run the data centre with each one.
-3. **Score.** Cooling energy, plus a penalty for temperature.
+2. **Simulate.** EnergyPlus runs [Sinergym](https://github.com/ugr-sail/sinergym)'s data centre with each one.
+3. **Score.** The electricity that the whole site stops paying. Heat is a limit: whoever breaks it is out.
 4. **Select.** The best survive, with some diversity, and the loop starts again.
 
 How it compares with what exists:
@@ -37,11 +37,26 @@ How it compares with what exists:
 - **Reinforcement learning** saves a lot in simulation, but it takes thousands of episodes and ends up as a black box.
 - **CoolEvolve** aims at the same savings or better, in code that can be read and with fewer simulations. That is still to be measured.
 
-The evaluator is the critical piece, because the agent will exploit whatever it measures. The design has hard temperature limits, hidden test episodes, unseen climates and loads, sandboxed execution and a manual review of the winner.
+The evaluator is the critical piece, because the agent will exploit whatever it measures. It has hard temperature limits, hidden test episodes, climates and loads that nobody learnt from, and it checks every program before running it. One part of the design is still to be done: somebody else reviewing the winner by hand.
+
+## First results
+
+Claude wrote 29 controllers. The best one saves **32.8%** of the cooling electricity in an exam of seven whole simulated years, in five climates, and no room goes above 27.02 °C. The best of 987 written by chance saves 21.5%, and three fixed numbers, chosen as well as can be, 20.5%.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/first-run-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/readme/first-run-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/first-run-wide-dark.svg">
+  <img src="docs/readme/first-run-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by programs tried in twelve weeks of Chicago: Claude reaches 35.0% with its 27th; chance, 29.8% in the best of its three runs of 329; three fixed numbers, 22.2%. On the right, the seven years of the exam: the winner saves between 21.5% in Tucson and 46.2% in Port Angeles, and in all of them more than the other two.">
+</picture>
+
+- **It can be read.** [The winner](engine/results/first-run/winner.py) is 18 lines long, and each of its rules can be taken out to see [what it is worth](engine/README.md#the-first-run). The one that does most is following the air outside while it is cool.
+- **Counting only the cooling picks the wrong one.** In the benchmark's own model, warmer rooms spend 16% less on cooling, and make the servers spend so much more that [the whole site pays 13% more](engine/README.md#what-counts-as-better).
+- **Chance learns the timetable by heart.** Ten of its twelve finalists got too hot as soon as the load stopped repeating itself.
 
 ## Try the loop
 
-A toy version runs in the browser: **[evolve one yourself](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona)**. Chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus, so its savings say nothing about the real one.
+The real one takes three lines, and no key: [the engine](engine/README.md). And a toy version runs in the browser: **[evolve one yourself](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona)**. There, chance proposes the changes instead of an LLM, and the hall is a heat balance instead of EnergyPlus, so its savings say nothing about the real one.
 
 <p>
 <a href="https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona">
@@ -56,7 +71,7 @@ A toy version runs in the browser: **[evolve one yourself](https://motionforge-g
 </a>
 </p>
 
-What it does show is why the evaluator is the critical piece:
+What the toy does show is why the evaluator is the critical piece:
 
 - **Without the temperature limit,** the winner leaves the servers at 35 °C.
 - **Without hidden days,** nobody would notice that almost half of the winners fail in a heatwave they had never seen.
@@ -65,8 +80,8 @@ What it does show is why the evaluator is the critical piece:
 
 | Phase | What |
 | --- | --- |
-| **F0 · Groundwork** (current)<br>Oct–Nov 2026 | Reproduce a ShinkaEvolve example, run Sinergym |
-| F1 · MVP<br>Dec 2026–Feb 2027 | Baselines (default control, PPO, SAC) and the first evolved controller |
+| F0 · Groundwork<br>Oct–Nov 2026 | Run Sinergym: done. Reproduce a ShinkaEvolve example: still to do |
+| **F1 · MVP** (current)<br>Dec 2026–Feb 2027 | Default control and first evolved controller: done. PPO: first try. SAC: still to do |
 | F2 · Rigour<br>Mar–Jun 2027 | Several climates and loads |
 | F3 · Paper<br>Jun–Aug 2027 | Workshop submission |
 | F4 · Pilot<br>Sep–Dec 2027 | Pilot with a real digital twin |
@@ -76,7 +91,7 @@ What it does show is why the evaluator is the critical piece:
 
 - **Project document**, in [`docs/PROJECT.en.md`](docs/PROJECT.en.md) ([Spanish](docs/PROJECT.md)). Written. It holds the problem, loop, metrics, risks, sources.
 - **Project website, in Spanish and English**, in [`web/`](web/). Runs locally, not published yet.
-- **Evolution engine**, in [`engine/`](engine/). Empty: planned for F1.
+- **Evolution engine**, in [`engine/`](engine/). Works, and is tested on Linux and Windows. With every program of the first run.
 
 ## Run the website
 
