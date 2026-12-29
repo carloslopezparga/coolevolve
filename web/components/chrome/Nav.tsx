@@ -23,6 +23,7 @@ export function Nav({ locale, navLabel, items, all, menu, close, github, langSwi
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -42,7 +43,10 @@ export function Nav({ locale, navLabel, items, all, menu, close, github, langSwi
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      // El enlace que tenía el foco desaparece con el menú: que no se pierda.
+      if (menuRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+      setOpen(false);
     };
     const onClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpen(false);
@@ -85,8 +89,16 @@ export function Nav({ locale, navLabel, items, all, menu, close, github, langSwi
         </nav>
 
         <div className="mono ml-auto flex items-center gap-4">
-          <div ref={menuRef} className="relative xl:hidden">
+          <div
+            ref={menuRef}
+            className="relative xl:hidden"
+            // Al salir del menú con el tabulador, se cierra: si no, taparía lo que viene después.
+            onBlur={(e) => {
+              if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+            }}
+          >
             <button
+              ref={buttonRef}
               type="button"
               aria-expanded={open}
               aria-controls="site-index"

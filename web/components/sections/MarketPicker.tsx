@@ -60,6 +60,9 @@ export function MarketPicker({ t, code }: Props) {
                   } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
                     e.preventDefault();
                     move(i - 1);
+                  } else if (e.key === "Home" || e.key === "End") {
+                    e.preventDefault();
+                    move(e.key === "Home" ? 0 : -1);
                   }
                 }}
                 className={`flex cursor-pointer items-center gap-2 border px-3 py-2 transition-colors ${
