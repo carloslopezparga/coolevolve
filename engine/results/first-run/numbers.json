@@ -1379,5 +1379,95 @@
    "hottest": 27.88,
    "wear": 182.05
   }
+ },
+ "short": {
+  "learn": {
+   "saving": 30.71,
+   "safe": true,
+   "size": 57,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 18138.4,
+     "servers_kwh": 176690.2,
+     "hottest": 27.01,
+     "coldest": 21.09,
+     "over": 0.0,
+     "wear": 9.03,
+     "saving": 30.71
+    }
+   ]
+  },
+  "exam": {
+   "saving": 31.98,
+   "safe": true,
+   "size": 57,
+   "error": "",
+   "results": [
+    {
+     "cooling_kwh": 91616.5,
+     "servers_kwh": 767741.2,
+     "hottest": 27.01,
+     "coldest": 21.0,
+     "over": 0.0,
+     "wear": 7.0,
+     "saving": 24.08
+    },
+    {
+     "cooling_kwh": 114027.8,
+     "servers_kwh": 771847.0,
+     "hottest": 27.02,
+     "coldest": 22.34,
+     "over": 0.0,
+     "wear": 11.55,
+     "saving": 20.29
+    },
+    {
+     "cooling_kwh": 28095.1,
+     "servers_kwh": 765616.7,
+     "hottest": 27.02,
+     "coldest": 22.16,
+     "over": 0.0,
+     "wear": 8.94,
+     "saving": 46.63
+    },
+    {
+     "cooling_kwh": 56248.5,
+     "servers_kwh": 768935.2,
+     "hottest": 27.02,
+     "coldest": 22.19,
+     "over": 0.0,
+     "wear": 14.99,
+     "saving": 31.93
+    },
+    {
+     "cooling_kwh": 41827.5,
+     "servers_kwh": 765279.3,
+     "hottest": 27.01,
+     "coldest": 21.03,
+     "over": 0.0,
+     "wear": 5.09,
+     "saving": 38.08
+    },
+    {
+     "cooling_kwh": 97583.5,
+     "servers_kwh": 641356.1,
+     "hottest": 27.02,
+     "coldest": 20.28,
+     "over": 0.0,
+     "wear": 11.55,
+     "saving": 23.48
+    },
+    {
+     "cooling_kwh": 38759.7,
+     "servers_kwh": 637732.8,
+     "hottest": 27.01,
+     "coldest": 18.94,
+     "over": 0.0,
+     "wear": 5.09,
+     "saving": 39.4
+    }
+   ]
+  }
  }
 }

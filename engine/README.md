@@ -25,17 +25,21 @@ Python 3.12 or later, on Linux, Windows or a Mac with Apple silicon. EnergyPlus 
 
 ## A controller
 
-A Python function that runs every ten minutes of the simulation:
+A Python function that runs every ten minutes of the simulation. This one follows the outdoor air while it is cool and dry, and it is [half of the winner](#the-first-run):
 
 ```python
 def controller(obs, memory):
-    air = 18.0
     out = obs["outdoor_temp"]
-    if out < 11:
-        air = 13.0
+    dp = obs["outdoor_dewpoint"]
+    air = max(out + 1.5, 12.0)
+    if dp > 12.5 or air > 18.2:
+        air = 18.2
+    water = 5.0
+    if out < 18:
+        water = 10.0
     return {
         "room": 27.0,
-        "water": 10.0,
+        "water": water,
         "air": air,
     }
 ```
@@ -105,7 +109,7 @@ With the seven years put together, the winner saves 30% next to the building as 
 | …changing the temperature of the water | 34.1% | 32.2% |
 | Nothing: the whole program | 35.0% | **32.8%** |
 
-Remembering yesterday takes half of the lines, and is worth four points where it learnt. In the exam it is worth less than one: it wins six in Chicago and loses two in Granada. Whoever has to look after the program may well prefer the short one.
+Remembering yesterday takes half of the lines, and is worth four points where it learnt. In the exam it is worth less than one: it wins six in Chicago and loses two in Granada. Without it, half of the program is left: [`short.py`](results/first-run/short.py), the one at the top of this page. It saves 32.0% in the exam. As it was cut after looking at the exam, another one has to confirm it.
 
 What the run taught:
 

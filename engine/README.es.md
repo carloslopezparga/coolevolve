@@ -25,17 +25,21 @@ Python 3.12 o posterior, en Linux, en Windows o en un Mac con Apple silicon. Ene
 
 ## Un controlador
 
-Una función de Python que se ejecuta cada diez minutos de la simulación:
+Una función de Python que se ejecuta cada diez minutos de la simulación. Esta sigue al aire de fuera mientras está fresco y seco, y es [la mitad del ganador](#la-primera-tanda):
 
 ```python
 def controller(obs, memory):
-    air = 18.0
     out = obs["outdoor_temp"]
-    if out < 11:
-        air = 13.0
+    dp = obs["outdoor_dewpoint"]
+    air = max(out + 1.5, 12.0)
+    if dp > 12.5 or air > 18.2:
+        air = 18.2
+    water = 5.0
+    if out < 18:
+        water = 10.0
     return {
         "room": 27.0,
-        "water": 10.0,
+        "water": water,
         "air": air,
     }
 ```
@@ -105,7 +109,7 @@ Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como vi
 | …cambiar la temperatura del agua | 34,1 % | 32,2 % |
 | Nada: el programa entero | 35,0 % | **32,8 %** |
 
-Recordar el día de ayer se lleva la mitad de las líneas, y vale cuatro puntos donde aprendió. En el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Quien tenga que cuidar del programa puede preferir el corto.
+Recordar el día de ayer se lleva la mitad de las líneas, y vale cuatro puntos donde aprendió. En el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Sin ella queda la mitad del programa: [`short.py`](results/first-run/short.py), el del principio de esta página. Ahorra un 32,0 % en el examen. Como se recortó después de mirar el examen, tiene que confirmarlo otro.
 
 Lo que enseñó la tanda:
 

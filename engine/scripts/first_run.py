@@ -1,8 +1,9 @@
 """From the archives of the first run to its numbers. Everything the README says comes out of results/first-run/numbers.json.
 
     python scripts/first_run.py             # choose, sit the exam and write numbers.json and winner.py: some minutes
-    python scripts/first_run.py agents      # only one part: parts (what each rule is worth), trap (what the servers do),
-                                            # agents (the networks) or sensors (thermometers that are not perfect)
+    python scripts/first_run.py agents      # only one part: parts (what each rule is worth), short (the winner without its
+                                            # memory), trap (what the servers do), agents (the networks) or sensors
+                                            # (thermometers that are not perfect)
 
 The order matters. First the finalists are marked in episodes where nobody has learnt, and one wins. Only then does the
 winner sit the exam, next to the best that chance found and to the best fixed numbers, which are there to compare.
@@ -73,6 +74,7 @@ def main() -> None:
                  "building": [asdict(reference(e)) for e in SUITES["exam"]],
                  **{name: mark.as_dict() for name, mark in sat.items()}},
         "parts": parts(winner.code),
+        "short": short(),
         "trap": trap(),
         "agents": agents(),
     }
@@ -91,6 +93,14 @@ def parts(code: str) -> dict:
         out[rule] = {"saving": mark.saving, "safe": mark.safe,
                      "exam": {"saving": sat.saving, "safe": sat.safe, "each": [r.saving for r in sat.results]}}
         print("without", rule, out[rule], flush=True)
+    return out
+
+
+def short() -> dict:
+    """The winner without its memory, written again by hand: half as long. With bad sensors, both are the same program."""
+    code = (HERE / "short.py").read_text(encoding="utf-8")
+    out = {"learn": score(code, "learn").as_dict(), "exam": exam(code).as_dict()}
+    print("short", {name: (mark["saving"], mark["safe"]) for name, mark in out.items()}, flush=True)
     return out
 
 
@@ -137,6 +147,9 @@ def sensors(numbers: dict) -> dict:
         marks = [rl.mark(real_sensors(controller, seed), SUITES["learn"]) for seed in range(5)]
         out[name] = {"saving": [m.saving for m in marks], "safe": [m.safe for m in marks],
                      "hottest": max(m.results[0].hottest for m in marks), "wear": max(m.results[0].wear for m in marks)}
+        if name == "winner":
+            sat = rl.mark(real_sensors(controller, 0), SUITES["exam"])
+            out[name]["exam"] = {"saving": sat.saving, "safe": sat.safe}
         print(name, out[name], flush=True)
     return out
 
@@ -151,5 +164,6 @@ if __name__ == "__main__":
     else:
         done = json.loads((HERE / "numbers.json").read_text(encoding="utf-8"))
         again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "trap": trap, "agents": agents,
+                 "short": short,
                  "sensors": lambda: sensors(done)}
         write({**done, **{name: again[name]() for name in sys.argv[1:]}})

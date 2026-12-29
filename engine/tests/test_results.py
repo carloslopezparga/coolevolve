@@ -140,6 +140,16 @@ def test_the_website_shows_the_real_programs(lang):
         assert bare(shown) == bare(archive.rows[number]["code"]), number
 
 
+def test_the_short_one_is_the_winner_without_its_memory():
+    short, memory = NUMBERS["short"], NUMBERS["parts"]["remembers yesterday's load"]
+    assert [short["learn"]["saving"], short["exam"]["saving"]] == [memory["saving"], memory["exam"]["saving"]]
+    code = (RUN / "short.py").read_text(encoding="utf-8")
+    assert size(code) < size(WINNER) / 2
+    for lang, page in PAGES.items():
+        assert bare(re.search(r"```python\n(.*?)```", page, re.DOTALL)[1]) == bare(code)
+        assert "[`short.py`](results/first-run/short.py)" in page and share(short["exam"]["saving"], lang) in page
+
+
 @pytest.mark.parametrize("page", ["CASE_STUDY.md", "CASE_STUDY.es.md", "PROJECT.md", "PROJECT.en.md"])
 def test_the_documents_show_the_winner(page):
     text = (ENGINE.parent / "docs" / page).read_text(encoding="utf-8")
