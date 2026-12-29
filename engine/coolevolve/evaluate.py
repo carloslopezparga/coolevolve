@@ -11,7 +11,7 @@ import time
 from collections.abc import Iterator
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from concurrent.futures.process import BrokenProcessPool
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import cache
 from itertools import pairwise
 
@@ -63,7 +63,8 @@ class Result:
         return self.over <= OFTEN and self.hottest <= NEVER and self.coldest >= COLDEST - SLACK
 
 
-def _measure(traces: list[Trace]) -> Result:
+def measure(traces: list[Trace]) -> Result:
+    """Everything but the saving, which needs to know what the building spends by itself."""
     steps = sum(len(t.load) for t in traces)
     moved = sum(abs(b - a) for t in traces for name in LEVERS for a, b in pairwise(getattr(t, name)))
     return Result(cooling_kwh=round(sum(sum(t.cooling_kwh) for t in traces), 1),
@@ -77,16 +78,18 @@ def _measure(traces: list[Trace]) -> Result:
 @cache
 def reference(episode: Episode) -> Result:
     """The building with nobody touching it: its own schedules."""
-    return _measure(simulate(None, episode.climate, episode.periods, servers=episode.servers,
-                             load_seed=episode.load_seed))
+    return measure(simulate(None, episode.climate, episode.periods, servers=episode.servers,
+                            load_seed=episode.load_seed))
+
+
+def saving(got: Result, base: Result) -> Result:
+    saved = base.cooling_kwh + base.servers_kwh - got.cooling_kwh - got.servers_kwh
+    return replace(got, saving=round(100 * saved / base.cooling_kwh, 2))
 
 
 def run(source: str, episode: Episode) -> Result:
-    base = reference(episode)
-    got = _measure(simulate(load(source), episode.climate, episode.periods, servers=episode.servers,
-                            load_seed=episode.load_seed))
-    saved = base.cooling_kwh + base.servers_kwh - got.cooling_kwh - got.servers_kwh
-    return Result(**{**asdict(got), "saving": round(100 * saved / base.cooling_kwh, 2)})
+    traces = simulate(load(source), episode.climate, episode.periods, servers=episode.servers, load_seed=episode.load_seed)
+    return saving(measure(traces), reference(episode))
 
 
 @dataclass(frozen=True)

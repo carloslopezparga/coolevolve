@@ -193,14 +193,16 @@ def bursts(steps: int, seed: int) -> list[float]:
 
 # ------------------------------------------------------------------------------------------------------------ simulating
 def simulate(controller: Controller | None, climate: str, periods: Iterable[Period] = YEAR, *, servers: str = "ashrae",
-             load_seed: int | None = None) -> list[Trace]:
+             load_seed: int | None = None, into: list[Trace] | None = None) -> list[Trace]:
     """Run EnergyPlus once and return what happened in each period. Without a controller, the building as it is.
 
-    With `load_seed` the servers' load comes in blocks (`bursts`) instead of the same day over and over."""
+    With `load_seed` the servers' load comes in blocks (`bursts`) instead of the same day over and over. With `into`, the
+    traces can be followed from outside while they are being written."""
     from pyenergyplus.api import EnergyPlusAPI
 
     periods = list(periods)
-    traces = [Trace() for _ in periods]
+    traces = [] if into is None else into
+    traces += [Trace() for _ in periods]
     problem: list[BaseException] = []
     handles: dict[str, int] = {}
     now: dict = {}
