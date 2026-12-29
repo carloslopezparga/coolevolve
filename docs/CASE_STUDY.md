@@ -81,7 +81,7 @@ SAC does one thing better. With sensors that are slightly off it saves the same 
 
 ## 6. What was still not being looked at
 
-With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer in all seven, between 269 and 3,916. That is no excuse: nobody was measuring it.
+With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer in all seven, between 269 and 3,915. That is no excuse: nobody was measuring it.
 
 Nor was anybody looking at the water, which the evaporative coolers can spend instead of electricity. That one turned out well, from 17 to 65% less than the building, but by luck and not by design.
 

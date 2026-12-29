@@ -81,7 +81,7 @@ SAC hace una cosa mejor. Con sensores que fallan un poco ahorra lo mismo en las 
 
 ## 6. Lo que seguía sin mirarse
 
-Con todo decidido, una comprobación más: el aire que toman los servidores. El límite estaba en las salas, como en el banco de pruebas. EnergyPlus sabe además qué humedad admiten los servidores, y el ganador se sale de ahí entre 58 y 2.179 horas al año. El edificio como viene se sale más en los siete, entre 269 y 3.916. No es excusa: nadie lo estaba midiendo.
+Con todo decidido, una comprobación más: el aire que toman los servidores. El límite estaba en las salas, como en el banco de pruebas. EnergyPlus sabe además qué humedad admiten los servidores, y el ganador se sale de ahí entre 58 y 2.179 horas al año. El edificio como viene se sale más en los siete, entre 269 y 3.915. No es excusa: nadie lo estaba midiendo.
 
 Tampoco miraba nadie el agua, que los enfriadores evaporativos pueden gastar en vez de electricidad. Esa salió bien, entre un 17 y un 65 % menos que el edificio, pero por suerte y no por diseño.
 

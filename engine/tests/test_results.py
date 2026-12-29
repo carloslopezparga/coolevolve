@@ -3,13 +3,14 @@ import ast
 import importlib.util
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from coolevolve import rl
 from coolevolve.controller import size
-from coolevolve.evaluate import SUITES, score
+from coolevolve.evaluate import SUITES, Score, score
 from coolevolve.evolve import Archive
 
 ENGINE = Path(__file__).resolve().parents[1]
@@ -124,6 +125,12 @@ def test_what_nobody_was_watching(lang):
     low, high = f"{min(less):.0f}", share(max(less), lang, 0)
     said = f"{low} to {high}" if lang == "en" else f"entre un {low} y un {high}"
     assert said in PAGES[lang] and said in STORIES[lang]
+    # the random programs that kept the limit of temperature and fall with the other two
+    lucky = [Score.from_dict(row["score"]) for n in (1, 2, 3) for row in Archive(RUN / f"chance-{n}").rows[1:]]
+    fall = [s for s in lucky if s.results and not s.safe
+            and all(replace(r, more_unfit=0.0, more_water=0.0).safe for r in s.results)]
+    line = line_of(PAGES[lang], "The limits of water", "Los límites de agua")
+    assert f" {len(fall)} " in line and max(s.saving for s in fall) < 13
 
 
 def bare(code: str) -> str:

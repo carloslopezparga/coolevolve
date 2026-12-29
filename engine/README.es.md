@@ -100,7 +100,7 @@ El porcentaje es la parte de la electricidad de frío del propio edificio que de
 
 Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como viene. Frente a los tres números fijos, que cualquiera podría poner a mano, un 12 %. Y gasta entre un 17 y un 65 % menos de agua que el edificio.
 
-Los límites de agua y de humedad llegaron después de esta tanda. Todos sus programas se han vuelto a puntuar con ellos, y el ganador es el mismo.
+Los límites de agua y de humedad llegaron después de esta tanda. Todos sus programas se han vuelto a puntuar con ellos. De los del azar, 26 dejan de valer, y ninguno estaba entre los mejores. El ganador es el mismo.
 
 [El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una:
 
@@ -162,7 +162,7 @@ Aquí SAC lo hace mejor: no pierde nada, y el programa pierde cuatro puntos. Se 
 
 - **Es un solo edificio, y simulado.** Sus salas apenas guardan calor, así que se calientan antes que las de verdad.
 - **El mando del aire no está en el banco de pruebas de Sinergym,** así que estas cifras no se pueden poner al lado de las de los artículos que lo usan.
-- **Los servidores no siempre reciben buen aire.** Con el ganador es demasiado húmedo o demasiado seco para su clase (la A3 de ASHRAE) entre 58 y 2.179 horas de cada año. El edificio lo deja peor en los siete, entre 269 y 3.916, y no tiene ninguna máquina que lo arregle. El evaluador solo pide que no vaya a peor.
+- **Los servidores no siempre reciben buen aire.** Con el ganador es demasiado húmedo o demasiado seco para su clase (la A3 de ASHRAE) entre 58 y 2.179 horas de cada año. El edificio lo deja peor en los siete, entre 269 y 3.915, y no tiene ninguna máquina que lo arregle. El evaluador solo pide que no vaya a peor.
 - **Es una sola tanda.** Todavía no se sabe cuánto hay de suerte.
 - **Claude escribió desde Claude Code** (Opus 5.6, con `ask` y `tell`), y antes de empezar había visto lo que dan los números fijos. El camino por la API solo está probado con respuestas inventadas.
 

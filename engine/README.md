@@ -100,7 +100,7 @@ The percentage is how much of the building's own cooling electricity the whole s
 
 With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%. And it spends 17 to 65% less water than the building.
 
-The limits of water and humidity came after this run. All its programs have been marked again with them, and the winner is the same.
+The limits of water and humidity came after this run. All its programs have been marked again with them. Of the random ones, 26 no longer pass, and none was among the best. The winner is the same.
 
 [The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth:
 
@@ -162,7 +162,7 @@ Here SAC does better: it loses nothing, and the program loses four points. It ca
 
 - **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
 - **The lever of the air is not in Sinergym's benchmark,** so these figures cannot be set next to those of the papers that use it.
-- **The servers do not always get good air.** With the winner it is too humid or too dry for their class (ASHRAE's A3) during 58 to 2,179 hours of each year. The building leaves it worse in all seven, from 269 to 3,916, and has no machine to put it right. The evaluator only asks that it does not get worse.
+- **The servers do not always get good air.** With the winner it is too humid or too dry for their class (ASHRAE's A3) during 58 to 2,179 hours of each year. The building leaves it worse in all seven, from 269 to 3,915, and has no machine to put it right. The evaluator only asks that it does not get worse.
 - **It is one run.** There is no telling yet how much of it is luck.
 - **Claude wrote from Claude Code** (Opus 5.6, with `ask` and `tell`), and it had seen what the fixed numbers do before it started. The way through the API is only tested with made-up answers.
 
