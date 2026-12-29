@@ -1,0 +1,382 @@
+[
+ {
+  "episodes": 5,
+  "seconds": 422,
+  "saving": 17.01,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 20460.0,
+    "servers_kwh": 177881.4,
+    "hottest": 26.88,
+    "coldest": 21.69,
+    "over": 0.0,
+    "wear": 317.51,
+    "saving": 17.01
+   }
+  ]
+ },
+ {
+  "episodes": 10,
+  "seconds": 881,
+  "saving": 22.19,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 19602.1,
+    "servers_kwh": 177411.6,
+    "hottest": 27.06,
+    "coldest": 21.3,
+    "over": 0.0,
+    "wear": 239.49,
+    "saving": 22.19
+   }
+  ]
+ },
+ {
+  "episodes": 15,
+  "seconds": 1311,
+  "saving": 26.49,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 19068.0,
+    "servers_kwh": 176842.6,
+    "hottest": 27.15,
+    "coldest": 21.89,
+    "over": 8e-05,
+    "wear": 158.75,
+    "saving": 26.49
+   }
+  ]
+ },
+ {
+  "episodes": 20,
+  "seconds": 1735,
+  "saving": 25.26,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 19395.7,
+    "servers_kwh": 176829.7,
+    "hottest": 27.08,
+    "coldest": 21.78,
+    "over": 0.0,
+    "wear": 242.83,
+    "saving": 25.26
+   }
+  ]
+ },
+ {
+  "episodes": 25,
+  "seconds": 2221,
+  "saving": 26.61,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 19054.5,
+    "servers_kwh": 176825.9,
+    "hottest": 27.22,
+    "coldest": 21.29,
+    "over": 0.00025,
+    "wear": 194.55,
+    "saving": 26.61
+   }
+  ]
+ },
+ {
+  "episodes": 30,
+  "seconds": 2623,
+  "saving": 29.24,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18369.5,
+    "servers_kwh": 176837.1,
+    "hottest": 27.0,
+    "coldest": 21.11,
+    "over": 0.0,
+    "wear": 168.49,
+    "saving": 29.24
+   }
+  ]
+ },
+ {
+  "episodes": 35,
+  "seconds": 3013,
+  "saving": 27.85,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18802.0,
+    "servers_kwh": 176759.9,
+    "hottest": 27.05,
+    "coldest": 21.1,
+    "over": 0.0,
+    "wear": 185.45,
+    "saving": 27.85
+   }
+  ]
+ },
+ {
+  "episodes": 40,
+  "seconds": 3420,
+  "saving": 29.87,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18232.4,
+    "servers_kwh": 176811.4,
+    "hottest": 27.02,
+    "coldest": 21.16,
+    "over": 0.0,
+    "wear": 184.79,
+    "saving": 29.87
+   }
+  ]
+ },
+ {
+  "episodes": 45,
+  "seconds": 3790,
+  "saving": 29.96,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18220.0,
+    "servers_kwh": 176801.8,
+    "hottest": 27.07,
+    "coldest": 21.16,
+    "over": 0.0,
+    "wear": 156.62,
+    "saving": 29.96
+   }
+  ]
+ },
+ {
+  "episodes": 50,
+  "seconds": 4165,
+  "saving": 28.74,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18513.5,
+    "servers_kwh": 176821.7,
+    "hottest": 27.0,
+    "coldest": 21.12,
+    "over": 0.0,
+    "wear": 123.75,
+    "saving": 28.74
+   }
+  ]
+ },
+ {
+  "episodes": 55,
+  "seconds": 4515,
+  "saving": 29.02,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 18381.8,
+    "servers_kwh": 176880.4,
+    "hottest": 27.11,
+    "coldest": 21.21,
+    "over": 8e-05,
+    "wear": 168.93,
+    "saving": 29.02
+   }
+  ]
+ },
+ {
+  "episodes": 60,
+  "seconds": 4865,
+  "saving": 31.8,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17670.2,
+    "servers_kwh": 176879.5,
+    "hottest": 27.0,
+    "coldest": 21.08,
+    "over": 0.0,
+    "wear": 171.23,
+    "saving": 31.8
+   }
+  ]
+ },
+ {
+  "episodes": 65,
+  "seconds": 5229,
+  "saving": 33.09,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17381.6,
+    "servers_kwh": 176836.9,
+    "hottest": 27.05,
+    "coldest": 21.27,
+    "over": 0.0,
+    "wear": 146.63,
+    "saving": 33.09
+   }
+  ]
+ },
+ {
+  "episodes": 70,
+  "seconds": 5595,
+  "saving": 31.77,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17750.3,
+    "servers_kwh": 176807.0,
+    "hottest": 27.0,
+    "coldest": 21.04,
+    "over": 0.0,
+    "wear": 176.75,
+    "saving": 31.77
+   }
+  ]
+ },
+ {
+  "episodes": 75,
+  "seconds": 5953,
+  "saving": 30.99,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17955.4,
+    "servers_kwh": 176802.4,
+    "hottest": 27.0,
+    "coldest": 21.26,
+    "over": 0.0,
+    "wear": 168.25,
+    "saving": 30.99
+   }
+  ]
+ },
+ {
+  "episodes": 80,
+  "seconds": 6302,
+  "saving": 32.63,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17490.3,
+    "servers_kwh": 176845.9,
+    "hottest": 26.99,
+    "coldest": 21.51,
+    "over": 0.0,
+    "wear": 158.53,
+    "saving": 32.63
+   }
+  ]
+ },
+ {
+  "episodes": 85,
+  "seconds": 6654,
+  "saving": 32.18,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17633.4,
+    "servers_kwh": 176819.2,
+    "hottest": 27.0,
+    "coldest": 21.22,
+    "over": 0.0,
+    "wear": 152.67,
+    "saving": 32.18
+   }
+  ]
+ },
+ {
+  "episodes": 90,
+  "seconds": 7010,
+  "saving": 33.82,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17151.4,
+    "servers_kwh": 176879.6,
+    "hottest": 27.04,
+    "coldest": 20.85,
+    "over": 0.0,
+    "wear": 141.96,
+    "saving": 33.82
+   }
+  ]
+ },
+ {
+  "episodes": 95,
+  "seconds": 7371,
+  "saving": 31.68,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17623.9,
+    "servers_kwh": 176956.5,
+    "hottest": 26.99,
+    "coldest": 21.3,
+    "over": 0.0,
+    "wear": 149.53,
+    "saving": 31.68
+   }
+  ]
+ },
+ {
+  "episodes": 100,
+  "seconds": 7747,
+  "saving": 32.99,
+  "safe": true,
+  "size": 0,
+  "error": "",
+  "results": [
+   {
+    "cooling_kwh": 17406.8,
+    "servers_kwh": 176837.3,
+    "hottest": 27.1,
+    "coldest": 21.34,
+    "over": 8e-05,
+    "wear": 156.16,
+    "saving": 32.99
+   }
+  ]
+ }
+]

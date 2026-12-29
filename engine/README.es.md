@@ -25,17 +25,21 @@ Python 3.12 o posterior, en Linux, en Windows o en un Mac con Apple silicon. Ene
 
 ## Un controlador
 
-Una función de Python que se ejecuta cada diez minutos de la simulación:
+Una función de Python que se ejecuta cada diez minutos de la simulación. Esta sigue al aire de fuera mientras está fresco y seco, y es [la mitad del ganador](#la-primera-tanda):
 
 ```python
 def controller(obs, memory):
-    air = 18.0
     out = obs["outdoor_temp"]
-    if out < 11:
-        air = 13.0
+    dp = obs["outdoor_dewpoint"]
+    air = max(out + 1.5, 12.0)
+    if dp > 12.5 or air > 18.2:
+        air = 18.2
+    water = 5.0
+    if out < 18:
+        water = 10.0
     return {
         "room": 27.0,
-        "water": 10.0,
+        "water": water,
         "air": air,
     }
 ```
@@ -94,27 +98,67 @@ El porcentaje es la parte de la electricidad de frío del propio edificio que de
 
 Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como viene. Frente a los tres números fijos, que cualquiera podría poner a mano, un 12 %.
 
-[El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una. En las semanas de las que aprendió:
+[El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una:
 
-| Sin la regla que… | Ahorra |
-| --- | --- |
-| …sigue al aire de fuera mientras está fresco | 24,5 % |
-| …deja que las salas suban a 27 °C | 28,0 % |
-| …recuerda la carga de ayer | 30,7 % |
-| …deja fuera el aire húmedo | 30,9 % |
-| …cambia la temperatura del agua | 34,1 % |
-| Ninguna: el programa entero | **35,0 %** |
+| Sin… | Al aprender | Examen |
+| --- | --- | --- |
+| …seguir al aire de fuera mientras está fresco | 24,5 % | 16,8 % |
+| …dejar que las salas suban a 27 °C | 28,0 % | 24,2 % |
+| …recordar la carga de ayer | 30,7 % | 32,0 % |
+| …dejar fuera el aire húmedo | 30,9 % | 31,7 % |
+| …cambiar la temperatura del agua | 34,1 % | 32,2 % |
+| Nada: el programa entero | 35,0 % | **32,8 %** |
+
+Recordar el día de ayer se lleva la mitad de las líneas, y vale cuatro puntos donde aprendió. En el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Sin ella queda la mitad del programa: [`short.py`](results/first-run/short.py), el del principio de esta página. Ahorra un 32,0 % en el examen. Como se recortó después de mirar el examen, tiene que confirmarlo otro.
 
 Lo que enseñó la tanda:
 
 - **El azar se aprende sus semanas de memoria.** De sus doce finalistas, diez se calentaron de más en el segundo grupo: ocho en cuanto la carga llegó a ráfagas, y los otros dos en Nueva York.
 - **Lo difícil es el límite.** Los once primeros programas de Claude ahorraban hasta un 36 % y todos se lo saltaban, entre uno y tres pasos de cada mil. El duodécimo está siempre listo para que la carga salte. El vigésimo aprende cuándo lo hace.
 
+## Frente a las redes
+
+Lo que se suele probar en investigación para esto es una red neuronal que aprende a base de intentos. [`rl.py`](coolevolve/rl.py) les da a dos de ellas, PPO y SAC, la misma planta, los mismos mandos, las mismas lecturas y las mismas semanas. Uno de sus episodios cuesta lo que probar un programa: una simulación.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/networks-tall-es-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/networks-tall-es-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/networks-wide-es-dark.svg">
+  <img src="../docs/readme/networks-wide-es-light.svg" width="100%" alt="Dos gráficos. A la izquierda, el mejor ahorro según los intentos en doce semanas de Chicago: Claude llega al 35,0 % con 29 programas; SAC, al 33,7 % con 100 episodios; PPO, al 27,6 % con 330. A la derecha, los siete años del examen: el ganador ahorra más que las dos en todos, y no se salta nunca el límite. SAC se lo salta en tres, los dos de Tucson y el de Helsinki con la carga a ráfagas, y PPO en cinco.">
+</picture>
+
+| | Al aprender | Examen |
+| --- | --- | --- |
+| Claude, 29 programas | 35,0 % | **32,8 %** |
+| SAC, 100 episodios | 33,7 % | 24,7 %, y se salta el límite en 3 años de 7 |
+| PPO, 330 episodios | 27,6 % | 24,4 %, y se salta el límite en 5 años de 7 |
+
+- **SAC aprende deprisa.** En su episodio 40 ya había pasado al mejor de los 987 programas al azar. Con más, podría llegar más lejos.
+- **No se están quietas.** En el examen mueven sus mandos entre 108 y 270&nbsp;°C al día. El programa, entre 5 y 18.
+- **No se pueden leer.** SAC son 69.635 números, y PPO, 5.123.
+- **La multa por el calor decide mucho.** Con 10 o 20 kWh por cada paso por encima del límite, PPO llegó a ahorrar un 34 % en las semanas que conocía, y se saltó el límite en 37 de 39 notas. Con 100, la de la tabla, ahí lo respeta.
+
+Es un solo ajuste de cada una y una tarde de un ordenador: no es lo mejor que puede hacer una red.
+
+## Con sensores que no son perfectos
+
+Las mismas doce semanas, con termómetros que fallan por 0,2 °C y medidores que fallan por un 2 %, cinco veces:
+
+| | Perfectos | No perfectos |
+| --- | --- | --- |
+| Claude | 35,0 % | 30,2 a 30,8&nbsp;% |
+| SAC | 33,7 % | 33,3 a 34,0&nbsp;% |
+| PPO | 27,6 % | se salta el límite, 4 veces de 5 |
+| El azar, su mejor ahí | 29,8 % | se salta el límite, 5 veces de 5 |
+| Tres números fijos | 22,2 % | 22,2 % |
+
+Aquí SAC lo hace mejor: no pierde nada, y el programa pierde cuatro puntos. Se puede decir por qué. Con un medidor que no es perfecto ningún día es igual que el anterior, así que el programa deja de reconocerlos y espera lo peor, como estaba escrito que hiciera. No se salta nunca el límite, y en el examen sigue ahorrando un 32,3 %.
+
 ## Lo que no demuestra
 
 - **Es un solo edificio, y simulado.** Sus salas apenas guardan calor, así que se calientan antes que las de verdad.
 - **El mando del aire no está en el banco de pruebas de Sinergym,** así que estas cifras no se pueden poner al lado de las de los artículos que lo usan.
-- **Nadie vigila la humedad.** El límite es el de la temperatura de las salas, como en el banco de pruebas. El aire que toman los servidores está más frío, y es demasiado húmedo o demasiado seco para su clase entre 58 y 2.179 horas de cada año. Con el edificio como viene, entre 269 y 3.916. [`inlet.py`](scripts/inlet.py) las cuenta.
+- **Nadie vigila la humedad, ni el agua.** El límite es el de la temperatura de las salas, como en el banco de pruebas. El aire que toman los servidores está más frío, y es demasiado húmedo o demasiado seco para su clase entre 58 y 2.179 horas de cada año. Con el edificio como viene es peor en los siete, entre 269 y 3.916, pero no es excusa. El agua, que la planta podría gastar en vez de electricidad, sí baja: entre un 15 y un 64 % menos que el edificio. [`unwatched.py`](scripts/unwatched.py) mide las dos cosas.
 - **Es una sola tanda.** Todavía no se sabe cuánto hay de suerte.
 - **Claude escribió desde Claude Code** (Opus 5.6, con `ask` y `tell`), y antes de empezar había visto lo que dan los números fijos. El camino por la API solo está probado con respuestas inventadas.
 
@@ -126,4 +170,5 @@ Lo que viene, en este orden: un límite para el aire que toman los servidores, y
 - [`controller.py`](coolevolve/controller.py): lo que puede hacer un programa y cómo se revisa.
 - [`evaluate.py`](coolevolve/evaluate.py): la nota y los tres grupos.
 - [`propose.py`](coolevolve/propose.py) y [`evolve.py`](coolevolve/evolve.py): quién escribe el siguiente, y el bucle con su archivo.
+- [`rl.py`](coolevolve/rl.py): las redes. Con `pip install -e .[rl]` se entrena una. Las dos de esta página están [con la tanda](results/first-run), y funcionan sin PyTorch.
 - [`first_run.py`](scripts/first_run.py): de los [archivos](results/first-run) de la tanda a las cifras de esta página. [`charts.py`](scripts/charts.py) las dibuja y [una prueba](tests/test_results.py) comprueba que son las que están escritas aquí.

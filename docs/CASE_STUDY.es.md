@@ -42,13 +42,50 @@ Los siguientes los escribió Claude: 29, cada uno con un informe de en qué se v
 
 ## 4. Un ganador que se puede desmontar
 
-[El ganador](../engine/results/first-run/winner.py) tiene 18 líneas. Ahorra de media un 32,8 % en siete años enteros y cinco climas, y ninguna sala pasa de 27,02 °C. Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engine/README.es.md#la-primera-tanda). Seguir al aire de fuera vale diez puntos. Acordarse de ayer, cuatro.
+[El ganador](../engine/results/first-run/winner.py) ahorra de media un 32,8 % en siete años enteros y cinco climas, y ninguna sala pasa de 27,02 °C. Esto es todo, con los comentarios acortados y traducidos:
+
+```python
+DAY = 144
+
+def controller(obs, memory):
+    seen = memory.setdefault("load", [])
+    seen.append(obs["it_load"])
+    # espera lo peor
+    coming = 1.0
+    if len(seen) > 2 * DAY and max(
+            abs(a - b) for a, b in zip(
+                seen[-DAY:],
+                seen[-2 * DAY:-DAY])) < 0.02:
+        # el día se repite: mira el de ayer
+        coming = max(seen[-DAY - 1:-DAY + 3])
+    warmest = 27.0 - 8.8 * coming
+    # fresco y seco: basta el aire de fuera
+    air = max(obs["outdoor_temp"] + 1.5, 12.0)
+    if obs["outdoor_dewpoint"] > 12.5:
+        air = warmest
+    water = 10.0 if \
+        obs["outdoor_temp"] < 18.0 else 5.0
+    return {"room": 27.0, "water": water,
+            "air": min(air, warmest)}
+```
+
+Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engine/README.es.md#la-primera-tanda). En el examen, seguir al aire de fuera vale dieciséis puntos. Acordarse de ayer se lleva la mitad de las líneas, valía cuatro puntos donde aprendió y en el examen vale menos de uno: gana seis en Chicago y pierde dos en Granada. Con una red, nadie se habría enterado.
 
 Puedes [mirar cómo decide](https://motionforge-gamma.vercel.app/taller/coolevolve#ganador), línea a línea y hora a hora.
 
-## 5. Lo que seguía sin mirarse
+## 5. Contra las redes
 
-Con todo decidido, una comprobación más: el aire que toman los servidores. El límite estaba en las salas, como en el banco de pruebas. EnergyPlus sabe además qué humedad admiten los servidores, y el ganador se sale de ahí entre 58 y 2.179 horas al año. El edificio como viene se sale más, entre 269 y 3.916. No es excusa: nadie lo estaba midiendo.
+Lo que se suele probar en investigación para esto es una red neuronal que aprende a base de intentos. Dos de ellas tuvieron [las mismas semanas](../engine/README.es.md#frente-a-las-redes) que Claude. SAC se acercó, con un 33,7 % en 100 episodios; PPO llegó al 27,6 % en 330.
+
+En el examen las dos se saltan el límite: SAC en tres de los siete años, y PPO en cinco. Y no se están quietas. Mueven sus mandos entre 108 y 270 °C al día, y el programa entre 5 y 18.
+
+SAC hace una cosa mejor. Con sensores que fallan un poco ahorra lo mismo en las semanas que conoce, y el programa pierde cuatro puntos: ningún día es ya igual que el anterior, así que vuelve a esperar lo peor. Está escrito para eso, y no se salta nunca el límite.
+
+## 6. Lo que seguía sin mirarse
+
+Con todo decidido, una comprobación más: el aire que toman los servidores. El límite estaba en las salas, como en el banco de pruebas. EnergyPlus sabe además qué humedad admiten los servidores, y el ganador se sale de ahí entre 58 y 2.179 horas al año. El edificio como viene se sale más en los siete, entre 269 y 3.916. No es excusa: nadie lo estaba midiendo.
+
+Tampoco miraba nadie el agua, que los enfriadores evaporativos pueden gastar en vez de electricidad. Esa salió bien, entre un 15 y un 64 % menos que el edificio, pero por suerte y no por diseño.
 
 No cambia las cifras de arriba. Cambia la siguiente tanda: ese límite entra el primero.
 

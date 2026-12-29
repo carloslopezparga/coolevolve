@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 916" width="340" height="916" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<text x="4.0" y="18.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">SAC comes close, with 100 tries</text>
+<text x="4.0" y="38.0" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400">Cooling saved in twelve weeks of Chicago</text>
+<path d="M4.0 60.0L22.0 60.0" stroke="#1598a8" stroke-width="3"/>
+<text x="30.0" y="64.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">Claude, 29 programs</text>
+<path d="M4.0 80.0L22.0 80.0" stroke="#3d5bd9" stroke-width="3"/>
+<text x="30.0" y="84.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">SAC, 100 episodes</text>
+<path d="M4.0 100.0L22.0 100.0" stroke="#b07a00" stroke-width="3"/>
+<text x="30.0" y="104.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">PPO, 330 episodes</text>
+<path d="M4.0 120.0L22.0 120.0" stroke="#59636e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="30.0" y="124.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">best three fixed numbers</text>
+<path d="M42.0 340.0L282.0 340.0" stroke="#8c959f" stroke-width="1.0"/>
+<text x="34.0" y="344.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">0</text>
+<path d="M42.0 294.0L282.0 294.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="34.0" y="298.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">10%</text>
+<path d="M42.0 248.0L282.0 248.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="34.0" y="252.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">20%</text>
+<path d="M42.0 202.0L282.0 202.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="34.0" y="206.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">30%</text>
+<path d="M42.0 156.0L282.0 156.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="34.0" y="160.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">40%</text>
+<text x="42.0" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">1</text>
+<text x="87.5" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">3</text>
+<text x="137.3" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">10</text>
+<text x="182.8" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">30</text>
+<text x="232.6" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">100</text>
+<text x="278.1" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">300</text>
+<text x="162.0" y="375.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">programs, or episodes</text>
+<path d="M42.0 237.9L282.0 237.9" stroke="#59636e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M137.3 252.4L166.0 252.4L166.0 245.9L194.7 245.9L194.7 235.9L203.9 235.9L203.9 228.4L223.4 228.4L223.4 225.9L246.5 225.9L246.5 219.9L265.2 219.9L265.2 215.3L282.0 215.3L282.0 212.9" stroke="#b07a00" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108.6 261.8L137.3 261.8L137.3 237.9L154.1 237.9L154.1 218.1L175.2 218.1L175.2 217.6L182.8 217.6L182.8 205.5L194.7 205.5L194.7 202.6L199.5 202.6L199.5 202.2L211.4 202.2L211.4 193.7L214.8 193.7L214.8 187.8L228.2 187.8L228.2 184.4L232.6 184.4L232.6 185.0" stroke="#3d5bd9" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42.0 301.9L148.2 301.9L148.2 202.4L151.2 202.4L151.2 199.2L161.6 199.2L161.6 198.9L168.0 198.9L168.0 187.6L169.9 187.6L169.9 181.9L173.5 181.9L173.5 180.1L179.9 180.1L179.9 179.0L182.8 179.0L182.8 179.0" stroke="#1598a8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="182.8" cy="179.0" r="5.0" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="182.8" y="168.0" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">35.0%</text>
+<circle cx="232.6" cy="185.0" r="5.0" fill="#3d5bd9" stroke="#ffffff" stroke-width="2"/>
+<text x="241.6" y="189.0" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">33.7%</text>
+<circle cx="282.0" cy="212.9" r="5.0" fill="#b07a00" stroke="#ffffff" stroke-width="2"/>
+<text x="291.0" y="216.9" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">27.6%</text>
+<text x="4.0" y="418.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">In the exam, both break the limit</text>
+<text x="4.0" y="438.0" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400">The same, in whole years. Crosses: over the limit</text>
+<circle cx="13.0" cy="460.0" r="5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="464.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">the winner</text>
+<circle cx="13.0" cy="480.0" r="5" fill="#3d5bd9" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="484.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">SAC</text>
+<circle cx="13.0" cy="500.0" r="5" fill="#b07a00" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="504.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">PPO</text>
+<path d="M12.0 538.0L12.0 864.0" stroke="#8c959f" stroke-width="1.0"/>
+<text x="12.0" y="882.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">0</text>
+<path d="M75.2 538.0L75.2 864.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="75.2" y="882.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">10%</text>
+<path d="M138.4 538.0L138.4 864.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="138.4" y="882.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">20%</text>
+<path d="M201.6 538.0L201.6 864.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="201.6" y="882.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">30%</text>
+<path d="M264.8 538.0L264.8 864.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="264.8" y="882.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">40%</text>
+<path d="M328.0 538.0L328.0 864.0" stroke="#e4e8ec" stroke-width="1.0"/>
+<text x="336.0" y="882.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">50%</text>
+<text x="19.0" y="562.3" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Chicago</text>
+<text x="321.0" y="562.3" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">30.4%</text>
+<path d="M150.5 578.8L158.5 586.8M150.5 586.8L158.5 578.8" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M150.5 578.8L158.5 586.8M150.5 586.8L158.5 578.8" stroke="#b07a00" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="164.8" cy="572.8" r="5" fill="#3d5bd9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204.4" cy="577.8" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="19.0" y="608.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Tucson</text>
+<text x="321.0" y="608.0" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">21.5%</text>
+<path d="M94.1 624.5L102.1 632.5M94.1 632.5L102.1 624.5" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M94.1 624.5L102.1 632.5M94.1 632.5L102.1 624.5" stroke="#b07a00" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M105.3 614.5L113.3 622.5M105.3 622.5L113.3 614.5" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M105.3 614.5L113.3 622.5M105.3 622.5L113.3 614.5" stroke="#3d5bd9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="147.8" cy="623.5" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="19.0" y="653.8" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Port Angeles</text>
+<text x="321.0" y="653.8" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">46.2%</text>
+<circle cx="255.9" cy="674.3" r="5" fill="#b07a00" stroke="#ffffff" stroke-width="2"/>
+<circle cx="232.1" cy="664.3" r="5" fill="#3d5bd9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="304.2" cy="669.3" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="19.0" y="699.5" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Granada</text>
+<text x="321.0" y="699.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">29.6%</text>
+<path d="M132.1 716.0L140.1 724.0M132.1 724.0L140.1 716.0" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M132.1 716.0L140.1 724.0M132.1 724.0L140.1 716.0" stroke="#b07a00" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="167.2" cy="710.0" r="5" fill="#3d5bd9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="198.9" cy="715.0" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="19.0" y="745.2" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Helsinki</text>
+<text x="321.0" y="745.2" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">38.9%</text>
+<circle cx="219.7" cy="765.7" r="5" fill="#b07a00" stroke="#ffffff" stroke-width="2"/>
+<circle cx="211.3" cy="755.7" r="5" fill="#3d5bd9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="258.0" cy="760.7" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="19.0" y="790.9" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Tucson, load in bursts</text>
+<text x="321.0" y="790.9" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">23.5%</text>
+<path d="M82.8 807.4L90.8 815.4M82.8 815.4L90.8 807.4" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M82.8 807.4L90.8 815.4M82.8 815.4L90.8 807.4" stroke="#b07a00" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M88.9 797.4L96.9 805.4M88.9 805.4L96.9 797.4" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M88.9 797.4L96.9 805.4M88.9 805.4L96.9 797.4" stroke="#3d5bd9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="160.4" cy="806.4" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+<text x="19.0" y="836.6" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Helsinki, load in bursts</text>
+<text x="321.0" y="836.6" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">39.4%</text>
+<path d="M207.1 853.1L215.1 861.1M207.1 861.1L215.1 853.1" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M207.1 853.1L215.1 861.1M207.1 861.1L215.1 853.1" stroke="#b07a00" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M195.5 843.1L203.5 851.1M195.5 851.1L203.5 843.1" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M195.5 843.1L203.5 851.1M195.5 851.1L203.5 843.1" stroke="#3d5bd9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="261.0" cy="852.1" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
+</svg>

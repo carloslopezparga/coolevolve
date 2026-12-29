@@ -15,7 +15,8 @@
     98
    ],
    "hours_outside": 2742,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 928.6
   },
   {
    "episode": "tucson, a year",
@@ -32,7 +33,8 @@
     97
    ],
    "hours_outside": 3916,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 2618.8
   },
   {
    "episode": "port-angeles, a year",
@@ -49,7 +51,8 @@
     97
    ],
    "hours_outside": 269,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 130.2
   },
   {
    "episode": "granada, a year",
@@ -66,7 +69,8 @@
     96
    ],
    "hours_outside": 1486,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 1012.6
   },
   {
    "episode": "helsinki, a year",
@@ -83,7 +87,8 @@
     98
    ],
    "hours_outside": 777,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 171.1
   },
   {
    "episode": "tucson, a year, load in bursts",
@@ -100,7 +105,8 @@
     97
    ],
    "hours_outside": 3300,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 2230.3
   },
   {
    "episode": "helsinki, a year, load in bursts",
@@ -117,7 +123,8 @@
     98
    ],
    "hours_outside": 634,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 122.2
   }
  ],
  "fixed": [
@@ -136,7 +143,8 @@
     96
    ],
    "hours_outside": 1734,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 644.9
   },
   {
    "episode": "tucson, a year",
@@ -153,7 +161,8 @@
     95
    ],
    "hours_outside": 2180,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 2062.5
   },
   {
    "episode": "port-angeles, a year",
@@ -170,7 +179,8 @@
     95
    ],
    "hours_outside": 76,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 57.0
   },
   {
    "episode": "granada, a year",
@@ -187,7 +197,8 @@
     92
    ],
    "hours_outside": 715,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 712.3
   },
   {
    "episode": "helsinki, a year",
@@ -204,7 +215,8 @@
     96
    ],
    "hours_outside": 522,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 88.7
   },
   {
    "episode": "tucson, a year, load in bursts",
@@ -221,7 +233,8 @@
     95
    ],
    "hours_outside": 2174,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 1925.6
   },
   {
    "episode": "helsinki, a year, load in bursts",
@@ -238,7 +251,8 @@
     96
    ],
    "hours_outside": 512,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 66.3
   }
  ],
  "winner": [
@@ -257,7 +271,8 @@
     95
    ],
    "hours_outside": 1228,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 553.1
   },
   {
    "episode": "tucson, a year",
@@ -274,7 +289,8 @@
     93
    ],
    "hours_outside": 1259,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 1889.9
   },
   {
    "episode": "port-angeles, a year",
@@ -291,7 +307,8 @@
     95
    ],
    "hours_outside": 58,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 46.7
   },
   {
    "episode": "granada, a year",
@@ -308,7 +325,8 @@
     92
    ],
    "hours_outside": 485,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 657.4
   },
   {
    "episode": "helsinki, a year",
@@ -325,7 +343,8 @@
     95
    ],
    "hours_outside": 473,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 71.7
   },
   {
    "episode": "tucson, a year, load in bursts",
@@ -342,7 +361,8 @@
     95
    ],
    "hours_outside": 2179,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 1906.5
   },
   {
    "episode": "helsinki, a year, load in bursts",
@@ -359,7 +379,8 @@
     96
    ],
    "hours_outside": 554,
-   "hours": 8760
+   "hours": 8760,
+   "water_m3": 61.4
   }
  ]
 }

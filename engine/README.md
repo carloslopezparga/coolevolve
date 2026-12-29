@@ -25,17 +25,21 @@ Python 3.12 or later, on Linux, Windows or a Mac with Apple silicon. EnergyPlus 
 
 ## A controller
 
-A Python function that runs every ten minutes of the simulation:
+A Python function that runs every ten minutes of the simulation. This one follows the outdoor air while it is cool and dry, and it is [half of the winner](#the-first-run):
 
 ```python
 def controller(obs, memory):
-    air = 18.0
     out = obs["outdoor_temp"]
-    if out < 11:
-        air = 13.0
+    dp = obs["outdoor_dewpoint"]
+    air = max(out + 1.5, 12.0)
+    if dp > 12.5 or air > 18.2:
+        air = 18.2
+    water = 5.0
+    if out < 18:
+        water = 10.0
     return {
         "room": 27.0,
-        "water": 10.0,
+        "water": water,
         "air": air,
     }
 ```
@@ -94,27 +98,67 @@ The percentage is how much of the building's own cooling electricity the whole s
 
 With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%.
 
-[The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth. In the weeks that it learnt from:
+[The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth:
 
-| Without the rule that… | It saves |
-| --- | --- |
-| …follows the air outside while it is cool | 24.5% |
-| …lets the rooms warm up to 27 °C | 28.0% |
-| …remembers yesterday's load | 30.7% |
-| …shuts out the humid air | 30.9% |
-| …changes the temperature of the water | 34.1% |
-| None: the whole program | **35.0%** |
+| Without… | Learning | Exam |
+| --- | --- | --- |
+| …following the air outside while it is cool | 24.5% | 16.8% |
+| …letting the rooms warm up to 27 °C | 28.0% | 24.2% |
+| …remembering yesterday's load | 30.7% | 32.0% |
+| …shutting out the humid air | 30.9% | 31.7% |
+| …changing the temperature of the water | 34.1% | 32.2% |
+| Nothing: the whole program | 35.0% | **32.8%** |
+
+Remembering yesterday takes half of the lines, and is worth four points where it learnt. In the exam it is worth less than one: it wins six in Chicago and loses two in Granada. Without it, half of the program is left: [`short.py`](results/first-run/short.py), the one at the top of this page. It saves 32.0% in the exam. As it was cut after looking at the exam, another one has to confirm it.
 
 What the run taught:
 
 - **Chance learns its weeks by heart.** Of its twelve finalists, ten got too hot in the second group: eight as soon as the load came in bursts, and the other two in New York.
 - **The limit is the hard part.** Claude's first eleven programs saved up to 36% and all of them broke it, for one to three steps in every thousand. The twelfth is always ready for the load to jump. The twentieth learns when it does.
 
+## Against the networks
+
+What researchers usually try for this is a neural network that learns by trial. [`rl.py`](coolevolve/rl.py) gives two of them, PPO and SAC, the same plant, levers, readings and weeks. One of their episodes costs what trying a program costs: a simulation.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/networks-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="../docs/readme/networks-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/readme/networks-wide-dark.svg">
+  <img src="../docs/readme/networks-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by tries in twelve weeks of Chicago: Claude reaches 35.0% with 29 programs; SAC, 33.7% with 100 episodes; PPO, 27.6% with 330. On the right, the seven years of the exam: the winner saves more than both in all of them, and never breaks the limit. SAC breaks it in three, the two of Tucson and the one of Helsinki with the load in bursts, and PPO in five.">
+</picture>
+
+| | Learning | Exam |
+| --- | --- | --- |
+| Claude, 29 programs | 35.0% | **32.8%** |
+| SAC, 100 episodes | 33.7% | 24.7%, over the limit in 3 years of 7 |
+| PPO, 330 episodes | 27.6% | 24.4%, over the limit in 5 years of 7 |
+
+- **SAC learns fast.** By its episode 40 it had passed the best of the 987 random programs. It might get further with more.
+- **They never stay still.** In the exam they move their levers from 108 to 270 °C a day. The program, from 5 to 18.
+- **They cannot be read.** SAC is 69,635 numbers, and PPO 5,123.
+- **The fine for heat decides a lot.** With 10 or 20 kWh for each step over the limit, PPO got to save 34% in the weeks that it knew, and broke the limit in 37 of 39 marks. With 100, the one of the table, it keeps it there.
+
+It is one setting of each and an evening of one computer: not the best that a network can do.
+
+## With sensors that are not perfect
+
+The same twelve weeks, with thermometers that are off by 0.2 °C and meters by 2%, five times:
+
+| | Perfect | Not perfect |
+| --- | --- | --- |
+| Claude | 35.0% | 30.2 to 30.8% |
+| SAC | 33.7% | 33.3 to 34.0% |
+| PPO | 27.6% | over the limit, 4 times of 5 |
+| Chance, its best there | 29.8% | over the limit, 5 times of 5 |
+| Three fixed numbers | 22.2% | 22.2% |
+
+Here SAC does better: it loses nothing, and the program loses four points. It can be said why. With a meter that is not perfect no day is like the one before, so the program stops recognising them and expects the worst, as it was written to do. It never breaks the limit, and in the exam it still saves 32.3%.
+
 ## What it does not show
 
 - **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
 - **The lever of the air is not in Sinergym's benchmark,** so these figures cannot be set next to those of the papers that use it.
-- **Nobody watches the humidity.** The limit is on the temperature of the rooms, as in the benchmark. The air that the servers take in is colder, and too humid or too dry for their class during 58 to 2,179 hours of each year. With the building as it comes, during 269 to 3,916. [`inlet.py`](scripts/inlet.py) counts them.
+- **Nobody watches the humidity, nor the water.** The limit is on the temperature of the rooms, as in the benchmark. The air that the servers take in is colder, and too humid or too dry for their class during 58 to 2,179 hours of each year. With the building as it comes it is worse in all seven, from 269 to 3,916, but that is no excuse. The water, which the coolers could spend instead of electricity, does go down: 15 to 64% less than the building. [`unwatched.py`](scripts/unwatched.py) measures both.
 - **It is one run.** There is no telling yet how much of it is luck.
 - **Claude wrote from Claude Code** (Opus 5.6, with `ask` and `tell`), and it had seen what the fixed numbers do before it started. The way through the API is only tested with made-up answers.
 
@@ -126,4 +170,5 @@ What comes next, in this order: a limit on the air that the servers take in, and
 - [`controller.py`](coolevolve/controller.py): what a program can do, and how it is checked.
 - [`evaluate.py`](coolevolve/evaluate.py): the marks and the three groups.
 - [`propose.py`](coolevolve/propose.py) and [`evolve.py`](coolevolve/evolve.py): who writes the next one, and the loop with its archive.
+- [`rl.py`](coolevolve/rl.py): the networks. `pip install -e .[rl]` to train one. The two of this page are [with the run](results/first-run), and work without PyTorch.
 - [`first_run.py`](scripts/first_run.py): from the [archives](results/first-run) of the run to the figures of this page. [`charts.py`](scripts/charts.py) draws them, and [a test](tests/test_results.py) checks that they are the ones written here.

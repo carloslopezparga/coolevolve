@@ -107,7 +107,7 @@ You can [evolve a toy controller](https://motionforge-gamma.vercel.app/workshop/
 | --- | --- |
 | Energy savings | *Standard control:* the reference<br>*RL:* high in simulation<br>**CoolEvolve:** as good as RL, or better (the goal). First run: 32.8% in simulation |
 | Interpretability | *Standard control:* full<br>*RL:* black box<br>**CoolEvolve:** readable code |
-| Trials needed | *Standard control:* few<br>*RL:* thousands of episodes, each one a simulated year<br>**CoolEvolve:** fewer (the goal). First run: 29 programs |
+| Trials needed | *Standard control:* few<br>*RL:* more. In the first run, 100 episodes of SAC and 330 of PPO<br>**CoolEvolve:** fewer (the goal). First run: 29 programs |
 | Deployment in existing systems | *Standard control:* direct<br>*RL:* hard<br>**CoolEvolve:** direct, because it is code |
 | Trust of the operator | *Standard control:* high<br>*RL:* low<br>**CoolEvolve:** high, because it can be audited |
 
@@ -155,7 +155,7 @@ The first run already showed why. In the model of the benchmark, the servers spe
 | --- | --- |
 | Cooling energy saved | Against Sinergym's default control<br>*Goal:* [to be defined]<br>*First run:* 32.8% on average |
 | Thermal violations | Time with the temperature out of range<br>*Goal:* no worse than the baseline<br>*First run:* none in the rooms, 27.02 °C at most. The humidity is not watched yet |
-| Sample efficiency | Simulations needed, against PPO and SAC<br>*Goal:* fewer<br>*First run:* 29 programs |
+| Sample efficiency | Simulations needed, against PPO and SAC<br>*Goal:* fewer<br>*First run:* 29 programs. SAC had 100 and PPO 330, and neither got as far |
 | Generalisation | Performance in climates and loads it has not seen<br>*Goal:* no serious drop<br>*First run:* 35.0% where it learnt, and from 21.5 to 46.2% in the exam |
 | Interpretability | Size and clarity of the final controller<br>*Goal:* an engineer can read it without help<br>*First run:* 18 lines |
 
@@ -166,7 +166,7 @@ The first run already showed why. In the model of the benchmark, the servers spe
 | Phase | What |
 | --- | --- |
 | **F0 · Groundwork**<br>Oct–Nov 2026 | Python in depth and run Sinergym. Reproducing a ShinkaEvolve example is still to be done |
-| **F1 · MVP** *(now)*<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository. PPO and SAC are under way. Repeating the run through the API is still to be done |
+| **F1 · MVP** *(now)*<br>Dec 2026–Feb 2027 | Baselines (default and PPO/SAC), first evolved controller and public repository. Repeating the run through the API is still to be done |
 | **F2 · Rigour**<br>Mar–Jun 2027 | Supervisor and co-supervisor, several climates and loads, the actúaupm competition and a technical post |
 | **F3 · Paper**<br>Jun–Aug 2027 | Submission to a NeurIPS or ICLR workshop and first talks with operators |
 | **F4 · Pilot**<br>Sep–Dec 2027 | Pilot with a real digital twin |

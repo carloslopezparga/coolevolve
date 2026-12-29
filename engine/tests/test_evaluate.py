@@ -1,7 +1,7 @@
 """What counts as better, tried on the ways of cheating that we know of."""
 import pytest
 
-from coolevolve.evaluate import NEVER, SUITES, Bench, Episode, Result, Score, reference, run, score
+from coolevolve.evaluate import NEVER, SUITES, Bench, Episode, Result, Score, real_sensors, reference, run, score
 from coolevolve.plant import YEAR, Period
 
 WEEK = (Period(7, 1, 7, 7),)
@@ -25,6 +25,14 @@ def test_heat_is_a_limit_and_not_a_cost(fixed):
     fine = score(fixed(27.0, 10.0, 18.0), (Episode("chicago", WEEK),))
     assert hot.results[0].hottest > NEVER and not hot.safe
     assert fine.safe and fine.rank > hot.rank
+
+
+def test_the_sensors_change_what_it_knows_and_not_the_plant():
+    seen, real = [], {"outdoor_temp": 10.0, "outdoor_dewpoint": 5.0, "it_load": 1.0, "east_temp": 25.0, "west_temp": 25.0,
+                      "cooling_w": 1000.0, "hour": 3.0}
+    real_sensors(lambda obs, memory: seen.append(obs) or {}, 1)(real, {})
+    assert 9 < seen[0]["outdoor_temp"] < 11 and seen[0]["outdoor_temp"] != 10 and seen[0]["it_load"] <= 1
+    assert seen[0]["hour"] == 3.0 and real["outdoor_temp"] == 10.0
 
 
 def test_order():

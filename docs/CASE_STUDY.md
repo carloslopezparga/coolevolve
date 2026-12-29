@@ -42,13 +42,50 @@ Claude wrote the next ones: 29, each with a report of where the electricity goes
 
 ## 4. A winner that can be taken apart
 
-[The winner](../engine/results/first-run/winner.py) is 18 lines long. It saves 32.8% on average in seven whole years and five climates, and no room goes above 27.02 °C. As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). Following the air outside is worth ten points. Remembering yesterday, four.
+[The winner](../engine/results/first-run/winner.py) saves 32.8% on average in seven whole years and five climates, and no room goes above 27.02 °C. This is all of it, with the comments shortened:
+
+```python
+DAY = 144
+
+def controller(obs, memory):
+    seen = memory.setdefault("load", [])
+    seen.append(obs["it_load"])
+    # expect the worst
+    coming = 1.0
+    if len(seen) > 2 * DAY and max(
+            abs(a - b) for a, b in zip(
+                seen[-DAY:],
+                seen[-2 * DAY:-DAY])) < 0.02:
+        # the day repeats: look at yesterday
+        coming = max(seen[-DAY - 1:-DAY + 3])
+    warmest = 27.0 - 8.8 * coming
+    # cool and dry: outdoor air is enough
+    air = max(obs["outdoor_temp"] + 1.5, 12.0)
+    if obs["outdoor_dewpoint"] > 12.5:
+        air = warmest
+    water = 10.0 if \
+        obs["outdoor_temp"] < 18.0 else 5.0
+    return {"room": 27.0, "water": water,
+            "air": min(air, warmest)}
+```
+
+As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). In the exam, following the air outside is worth sixteen points. Remembering yesterday takes half of the lines, was worth four points where it learnt, and is worth less than one in the exam: it wins six in Chicago and loses two in Granada. With a network, nobody would have found out.
 
 You can [watch it decide](https://motionforge-gamma.vercel.app/workshop/coolevolve#ganador), line by line and hour by hour.
 
-## 5. What was still not being looked at
+## 5. Against the networks
 
-With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer, between 269 and 3,916. That is no excuse: nobody was measuring it.
+What researchers usually try for this is a neural network that learns by trial. Two of them got [the same weeks](../engine/README.md#against-the-networks) as Claude. SAC came close, with 33.7% in 100 episodes; PPO got to 27.6% in 330.
+
+In the exam both break the limit: SAC in three of the seven years, PPO in five. And they never stay still. They move their levers from 108 to 270 °C a day, and the program from 5 to 18.
+
+SAC does one thing better. With sensors that are slightly off it saves the same in the weeks that it knows, and the program loses four points: no day is like the one before any more, so it goes back to expecting the worst. That is what it was written to do, and it never breaks the limit.
+
+## 6. What was still not being looked at
+
+With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer in all seven, between 269 and 3,916. That is no excuse: nobody was measuring it.
+
+Nor was anybody looking at the water, which the evaporative coolers can spend instead of electricity. That one turned out well, from 15 to 64% less than the building, but by luck and not by design.
 
 It does not change the figures above. It changes the next run: that limit goes in first.
 

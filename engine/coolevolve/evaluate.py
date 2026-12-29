@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import multiprocessing as mp
+import random
 import time
 from collections.abc import Iterator
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
@@ -19,7 +20,7 @@ from .controller import NotAllowed, load, size
 from .plant import LEVERS, STEPS_PER_HOUR, YEAR, Controller, Period, Trace, simulate
 
 # °C, for the rooms: the range of Sinergym's benchmark. ASHRAE recommends the same one for the air that the servers take in,
-# which here is colder, and with limits of humidity that nobody watches yet: scripts/inlet.py says how far it goes.
+# which here is colder, and with limits of humidity that nobody watches yet: scripts/unwatched.py says how far it goes.
 WARMEST, COLDEST = 27.0, 18.0
 SLACK = 0.1                         # a thermostat goes a few hundredths over what it is asked for
 OFTEN = 0.001                       # share of the time that it may be above that, nine hours in a year
@@ -80,6 +81,20 @@ def measure(traces: list[Trace]) -> Result:
                   coldest=round(min(min(t.coldest) for t in traces), 2),
                   over=round(sum(h > WARMEST + SLACK for t in traces for h in t.hottest) / steps, 5),
                   wear=round(moved / (steps / STEPS_PER_HOUR / 24), 2))
+
+
+def real_sensors(controller: Controller, seed: int, degrees: float = 0.2, load: float = 0.02) -> Controller:
+    """The same controller reading thermometers and meters that are not perfect: an error of this size (one sigma) in every
+    reading, different each time. The plant is the same; what changes is what the controller knows about it."""
+    rng = random.Random(seed)
+
+    def reads(obs: dict, memory: dict) -> dict:
+        seen = {**obs, "cooling_w": obs["cooling_w"] * (1 + rng.gauss(0, load)),
+                "it_load": min(max(obs["it_load"] + rng.gauss(0, load), 0.0), 1.0)}
+        for name in ("outdoor_temp", "outdoor_dewpoint", "east_temp", "west_temp"):
+            seen[name] += rng.gauss(0, degrees)
+        return controller(seen, memory)
+    return reads
 
 
 @cache

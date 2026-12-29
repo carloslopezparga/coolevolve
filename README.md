@@ -34,8 +34,8 @@ CoolEvolve looks for a third way: an LLM proposes controllers as plain Python, a
 How it compares with what exists:
 
 - **Standard control** is the reference for energy. It can be read, and it needs few simulations.
-- **Reinforcement learning** saves a lot in simulation, but it takes thousands of episodes and ends up as a black box.
-- **CoolEvolve** aims at the same savings or better, in code that can be read and with fewer simulations. That is still to be measured.
+- **Reinforcement learning** saves a lot in simulation, but it takes more simulations and ends up as a black box.
+- **CoolEvolve** aims at the same savings or better, in code that can be read and with fewer simulations. In its first run it got there against two networks, [with these limits](engine/README.md#against-the-networks).
 
 The evaluator is the critical piece, because the agent will exploit whatever it measures. It has hard temperature limits, hidden test episodes, climates and loads that nobody learnt from, and it checks every program before running it. One part of the design is still to be done: somebody else reviewing the winner by hand.
 
@@ -50,7 +50,8 @@ Claude wrote 29 controllers. The best one saves **32.8%** of the cooling electri
   <img src="docs/readme/first-run-wide-light.svg" width="100%" alt="Two charts. On the left, the best saving by programs tried in twelve weeks of Chicago: Claude reaches 35.0% with its 27th; chance, 29.8% in the best of its three runs of 329; three fixed numbers, 22.2%. On the right, the seven years of the exam: the winner saves between 21.5% in Tucson and 46.2% in Port Angeles, and in all of them more than the other two.">
 </picture>
 
-- **It can be read.** [The winner](engine/results/first-run/winner.py) is 18 lines long, and each of its rules can be taken out to see [what it is worth](engine/README.md#the-first-run). The one that does most is following the air outside while it is cool.
+- **It can be read.** [The winner](engine/results/first-run/winner.py) is 18 lines long, and each of its rules can be taken out to see [what it is worth](engine/README.md#the-first-run). That is how it was found out that half of its lines are worth less than a point in the exam.
+- **Two neural networks fall behind.** With the same weeks to learn from, SAC comes close in 100 episodes. In the exam it breaks the limit in three years of seven, and PPO in five. [The comparison](engine/README.md#against-the-networks) also says what SAC does better.
 - **Counting only the cooling picks the wrong one.** In the benchmark's own model, warmer rooms spend 16% less on cooling, and make the servers spend so much more that [the whole site pays 13% more](engine/README.md#what-counts-as-better).
 - **Chance learns its weeks by heart.** Ten of its twelve finalists got too hot in episodes that they had not seen. That is why there is a group to learn from and another one to choose with.
 
@@ -81,7 +82,7 @@ What the toy does show is why the evaluator is the critical piece:
 | Phase | What |
 | --- | --- |
 | F0 · Groundwork<br>Oct–Nov 2026 | Run Sinergym: done. Reproduce a ShinkaEvolve example: still to do |
-| **F1 · MVP** (current)<br>Dec 2026–Feb 2027 | Default control and first evolved controller: done. PPO and SAC: under way |
+| **F1 · MVP** (current)<br>Dec 2026–Feb 2027 | Default control, PPO, SAC and the first evolved controller: done. The same run through the API: still to do |
 | F2 · Rigour<br>Mar–Jun 2027 | Several climates and loads |
 | F3 · Paper<br>Jun–Aug 2027 | Workshop submission |
 | F4 · Pilot<br>Sep–Dec 2027 | Pilot with a real digital twin |
