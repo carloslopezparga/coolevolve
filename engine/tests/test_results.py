@@ -232,9 +232,23 @@ def test_the_winner_gets_its_mark_again():
     assert again.safe and again.saving == pytest.approx(NUMBERS["learn"]["climb"]["claude"][-1][1], abs=0.1)
 
 
+def script(name: str):
+    spec = importlib.util.spec_from_file_location(name, ENGINE / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_diary_is_up_to_date():
+    diary = script("diary")
+    written = dict(diary.files())
+    for file, text in written.items():
+        assert file.read_text(encoding="utf-8") == text, f"run python scripts/diary.py: {file.name} is old"
+    assert set((RUN / "claude").glob("*.py")) == {file for file in written if file.suffix == ".py"}
+    assert written[RUN / "claude" / f"{diary.WINNER:02d}.py"] == WINNER
+
+
 def test_the_charts_are_up_to_date():
-    spec = importlib.util.spec_from_file_location("charts", ENGINE / "scripts" / "charts.py")
-    charts = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(charts)
+    charts = script("charts")
     for file, svg in charts.charts(NUMBERS):
         assert (charts.OUT / file).read_text(encoding="utf-8") == svg, f"run python scripts/charts.py: {file} is old"

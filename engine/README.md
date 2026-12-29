@@ -81,7 +81,7 @@ Every program that is tried stays in an archive, with who wrote it and its marks
 
 ## The first run
 
-Claude wrote 29 programs. Chance wrote 987, in three separate runs. The four best of each one went through the second group, and only then did the winner sit the exam, next to the best that chance found and to the best fixed numbers.
+Claude wrote [29 programs](results/first-run/README.md), which can be opened one by one. Chance wrote 987, in three separate runs. The four best of each one went through the second group, and only then did the winner sit the exam, next to the best that chance found and to the best fixed numbers.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/first-run-tall-dark.svg">
@@ -178,4 +178,4 @@ What comes next: the same run again through the API, several times.
 - [`evaluate.py`](coolevolve/evaluate.py): the marks and the three groups.
 - [`propose.py`](coolevolve/propose.py) and [`evolve.py`](coolevolve/evolve.py): who writes the next one, and the loop with its archive.
 - [`rl.py`](coolevolve/rl.py): the networks. `pip install -e .[rl]` to train one. The two of this page are [with the run](results/first-run), and work without PyTorch.
-- [`first_run.py`](scripts/first_run.py): from the [archives](results/first-run) of the run to the figures of this page. [`charts.py`](scripts/charts.py) draws them, and [a test](tests/test_results.py) checks that they are the ones written here.
+- [`first_run.py`](scripts/first_run.py): from the [archives](results/first-run) of the run to the figures of this page. [`diary.py`](scripts/diary.py) goes over it program by program. [`charts.py`](scripts/charts.py) draws them, and [a test](tests/test_results.py) checks that they are the ones written here.
