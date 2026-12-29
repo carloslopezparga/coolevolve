@@ -25,7 +25,7 @@ export function Logo() {
       <LogoMark />
       <span
         className="font-display text-body font-extrabold leading-none text-fg"
-        style={{ fontVariationSettings: '"wdth" 112', letterSpacing: "-0.01em" }}
+        style={{ letterSpacing: "-0.01em" }}
       >
         CoolEvolve
       </span>

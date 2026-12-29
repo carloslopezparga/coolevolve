@@ -114,7 +114,6 @@ export function SitesBuilding({ t, head }: Props) {
                         className={`font-display text-lead font-extrabold transition-colors duration-300 ${
                           active ? "text-fg" : "text-dim"
                         }`}
-                        style={{ fontVariationSettings: '"wdth" 112' }}
                       >
                         {s.name}
                       </h3>
