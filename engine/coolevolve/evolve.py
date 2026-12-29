@@ -12,7 +12,7 @@ from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 
 from .evaluate import SUITES, Bench, Score, score
-from .propose import SEED, Program
+from .propose import SEED, Program, Spent
 from .report import look
 
 PRICE_OF_A_NODE = 0.002             # % of saving: between two that do the same, the one that is easier to read
@@ -74,7 +74,8 @@ class Archive:
 
 def evolve(archive: Archive, propose: Callable, budget: int, *, workers: int = 2, seed: int = 0,
            suite: str = "learn", say: Callable[[str], None] = print) -> Program:
-    """Try programs until the archive has `budget`. Returns the best one that keeps within the limits."""
+    """Try programs until the archive has `budget`, or until their author cannot write any more. Returns the best one that
+    keeps within the limits."""
     rng, start = random.Random(seed + len(archive)), time.monotonic()
     with Bench(workers) as bench:
         if not archive.rows:
@@ -84,7 +85,12 @@ def evolve(archive: Archive, propose: Callable, budget: int, *, workers: int = 2
             batch = []
             for _ in range(min(workers, budget - len(archive))):
                 parents = archive.parents(rng)
-                code = propose(parents, archive.failures(), lambda p=parents[0]: look(p.code, {"building": None}))
+                try:
+                    code = propose(parents, archive.failures(), lambda p=parents[0]: look(p.code, {"building": None}))
+                except Spent as e:              # what it has already written is marked, and the run ends there
+                    say(f"it stops here: {e}")
+                    budget = len(archive) + len(batch)
+                    break
                 if code not in archive and all(code != c for c, _ in batch):
                     batch.append((code, [p.id for p in parents]))
             before = archive.best()

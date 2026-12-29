@@ -74,7 +74,7 @@ Warming the rooms saves 16% of the cooling, and whoever looks only at that picks
 ## Who writes them
 
 - **Chance** changes a program at random: a number, a rule, a piece of another. No network and no key. It is the rival that a language model has to beat to earn its cost.
-- **Claude,** through Anthropic's API, with the task, the best programs and [a report](coolevolve/report.py) of where the electricity goes: `pip install -e .[llm]`, `ANTHROPIC_API_KEY` in the environment, and `evolve mine --with claude`.
+- **Claude,** through Anthropic's API, with the task, the best programs and [a report](coolevolve/report.py) of where the electricity goes: `pip install -e .[llm]`, `ANTHROPIC_API_KEY` in the environment, and `evolve mine --with claude`. With `--most 600000` it stops before it writes more than those tokens, which are nearly all of what it costs. [A workflow](../.github/workflows/api-run.yml) does three runs on GitHub's machines.
 - **Anyone else.** `ask` prints what the next author needs to know and `tell` marks what comes back, from a person or from an agent that is not an API.
 
 Every program that is tried stays in an archive, with who wrote it and its marks. A run can stop and go on from there.
