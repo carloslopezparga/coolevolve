@@ -182,6 +182,9 @@ def code_in(answer: str) -> str:
     return max(blocks, key=lambda b: ("def controller" in b, len(b))).strip() + "\n"
 
 
+ANSWER = 20_000                     # tokens: what it thinks counts too. From 21,333 on the answer would have to be streamed
+
+
 class Claude:
     """A model through Anthropic's API. It needs `pip install -e engine[llm]` and ANTHROPIC_API_KEY."""
 
@@ -195,17 +198,20 @@ class Claude:
         self.tokens = {"input": 0, "output": 0}
 
     def __call__(self, parents: Sequence[Program], failures: Sequence[Program] = (), report: Report = str) -> str:
-        messages = [{"role": "user", "content": brief(parents, failures, report())}]
+        task, last = brief(parents, failures, report()), ""
         for _ in range(3):                      # one that is not allowed goes back to its author, with the reason
-            reply = self.client.messages.create(model=self.name, max_tokens=4000, messages=messages)
+            reply = self.client.messages.create(model=self.name, max_tokens=ANSWER,
+                                                messages=[{"role": "user", "content": task + last}])
             self.tokens["input"] += reply.usage.input_tokens
             self.tokens["output"] += reply.usage.output_tokens
             text = "".join(block.text for block in reply.content if block.type == "text")
             try:
+                if reply.stop_reason != "end_turn":
+                    raise NotAllowed(f"the answer did not get to its end ({reply.stop_reason})")
                 code = code_in(text)
                 load(code)
                 return code
             except NotAllowed as e:
-                messages += [{"role": "assistant", "content": text or "(empty)"},
-                             {"role": "user", "content": f"That one cannot run: {e}. Send the whole function again."}]
+                last = (f"\n\nYour last answer cannot run: {e}. It was:\n\n{text or '(empty)'}\n\n"
+                        "Send the whole function again.")
         return SEED

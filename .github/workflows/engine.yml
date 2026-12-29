@@ -32,7 +32,7 @@ jobs:
           cache: pip
           cache-dependency-path: engine/pyproject.toml
       # as the README says it
-      - run: pip install -e .[dev]
+      - run: pip install -e .[dev,llm]
       - run: ruff check .
       - run: python -W ignore -m pytest
       - name: Ten programs by chance, from the command line

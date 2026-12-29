@@ -1,5 +1,8 @@
 """Who proposes and what is kept. Without EnergyPlus: the marks are made up."""
 import ast
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
 from types import SimpleNamespace
 
 import pytest
@@ -46,17 +49,54 @@ class Fake:
         self.answers, self.asked, self.messages = list(answers), [], self
 
     def create(self, **request):
-        self.asked.append([dict(m) for m in request["messages"]])
-        return SimpleNamespace(content=[SimpleNamespace(type="text", text=self.answers.pop(0))],
-                               usage=SimpleNamespace(input_tokens=100, output_tokens=10))
+        (message,) = request["messages"]
+        self.asked.append(message["content"])
+        text = self.answers.pop(0)
+        blocks = [SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=text)]
+        return SimpleNamespace(content=blocks, usage=SimpleNamespace(input_tokens=100, output_tokens=10),
+                               stop_reason="end_turn" if text else "max_tokens")
 
 
 def test_a_model_gets_a_second_chance_with_the_reason():
-    client = Fake("```python\nimport os\n```", f"```python\n{SEED}```")
+    client = Fake("```python\nimport os\n```", "", f"```python\n{SEED}```")
     claude = Claude("a-model", client)
     assert claude([Program("x", mark())], (), lambda: "THE REPORT") == SEED
-    assert "THE REPORT" in client.asked[0][0]["content"]
-    assert "Import is not allowed" in client.asked[1][-1]["content"] and claude.tokens == {"input": 200, "output": 20}
+    assert "THE REPORT" in client.asked[0] and "cannot run" not in client.asked[0]
+    assert "Import is not allowed" in client.asked[1] and "import os" in client.asked[1] and "THE REPORT" in client.asked[1]
+    assert "did not get to its end (max_tokens)" in client.asked[2]
+    assert claude.tokens == {"input": 300, "output": 30}
+
+
+def test_with_the_real_library_and_an_answer_already_written(monkeypatch):
+    """Everything but Anthropic: its library builds the request, sends it to this computer and reads the answer."""
+    anthropic, asked = pytest.importorskip("anthropic"), []
+    reply = json.dumps({
+        "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-sonnet-5-6", "stop_reason": "end_turn",
+        "stop_sequence": None, "usage": {"input_tokens": 1500, "output_tokens": 900},
+        "content": [{"type": "thinking", "thinking": "", "signature": "x"},
+                    {"type": "text", "text": f"Colder water.\n\n```python\n{SEED}```"}]}).encode()
+
+    class Desk(BaseHTTPRequestHandler):
+        def do_POST(self):
+            asked.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(reply)))
+            self.end_headers()
+            self.wfile.write(reply)
+
+        def log_message(self, *_):
+            pass
+
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    with HTTPServer(("127.0.0.1", 0), Desk) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        claude = Claude(client=anthropic.Anthropic(api_key="none", base_url=f"http://127.0.0.1:{server.server_port}"))
+        assert claude([Program(SEED, mark())]) == SEED and claude.tokens == {"input": 1500, "output": 900}
+        server.shutdown()
+    ((path, request),) = asked
+    assert path == "/v1/messages" and set(request) == {"model", "max_tokens", "messages"}
+    assert request["model"] == "claude-sonnet-5-6" and [m["role"] for m in request["messages"]] == ["user"]
 
 
 def test_no_key_no_model(monkeypatch):

@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-llm = ["anthropic>=0.80"]
+llm = ["anthropic>=2.25"]
 rl = ["stable-baselines3>=2.7", "torch>=2.8"]
 dev = ["pytest>=8", "ruff>=0.14"]
 
