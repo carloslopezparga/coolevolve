@@ -15,10 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
+from coolevolve import rl
 from coolevolve.baselines import GRID, best_fixed
 from coolevolve.evaluate import SUITES, Episode, reference, run, score
 from coolevolve.evolve import Archive, choose, exam
-from coolevolve.rl import frozen, mark
 
 HERE = Path(__file__).resolve().parents[1] / "results" / "first-run"
 BY_THE_MODEL, BY_CHANCE = "claude", ("chance-1", "chance-2", "chance-3")
@@ -105,11 +105,11 @@ def agents() -> dict:
     for name in ("ppo", "sac"):
         history = json.loads((HERE / name / "history.json").read_text(encoding="utf-8"))
         kept = np.load(HERE / name / "network.npz")
-        program = frozen(HERE / name / "network.npz")
+        program = rl.frozen(HERE / name / "network.npz")
         out[name] = {
             "episodes": history[-1]["episodes"], "weights": int(sum(kept[k].size for k in kept.files if k != "kind")),
             "climb": [[h["episodes"], h["saving"], h["safe"]] for h in history],
-            **{suite: mark(program, SUITES[suite]).as_dict() for suite in SUITES},
+            **{suite: rl.mark(program, SUITES[suite]).as_dict() for suite in SUITES},
         }
         print(name, {k: (v["saving"], v["safe"], [(r["saving"], r["hottest"], r["over"], r["wear"]) for r in v["results"]])
                      for k, v in out[name].items() if k in SUITES}, flush=True)
