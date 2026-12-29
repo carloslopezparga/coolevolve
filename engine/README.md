@@ -88,7 +88,9 @@ Claude wrote 29 programs. Chance wrote 987, in three separate runs. The four bes
 | Chance | 29.8% | 21.5% | 987 |
 | Three fixed numbers | 22.2% | 20.5% | 72 |
 
-The percentage is how much of the building's own cooling electricity the whole site stops paying. In the exam, no room went above 27.02 °C with any of the three.
+The percentage is how much of the building's own cooling electricity the whole site stops paying, on average over the years. In the exam, no room went above 27.02 °C with any of the three.
+
+With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%.
 
 [The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth. In the weeks that it learnt from:
 

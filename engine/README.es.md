@@ -88,7 +88,9 @@ Claude escribió 29 programas. El azar escribió 987, en tres tandas separadas. 
 | El azar | 29,8 % | 21,5 % | 987 |
 | Tres números fijos | 22,2 % | 20,5 % | 72 |
 
-El porcentaje es la parte de la electricidad de frío del propio edificio que deja de pagarse, contando todo lo que gasta. En el examen ninguna sala pasó de 27,02 °C con ninguno de los tres.
+El porcentaje es la parte de la electricidad de frío del propio edificio que deja de pagarse, contando todo lo que gasta, de media entre los años. En el examen ninguna sala pasó de 27,02 °C con ninguno de los tres.
+
+Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como viene. Frente a los tres números fijos, que cualquiera podría poner a mano, un 12 %.
 
 [El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una. En las semanas de las que aprendió:
 

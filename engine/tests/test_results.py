@@ -48,6 +48,20 @@ def test_the_table_of_the_run(lang):
 
 
 @pytest.mark.parametrize("lang", PAGES)
+def test_the_seven_years_together(lang):
+    exam = NUMBERS["exam"]
+
+    def spent(who: str) -> float:
+        """kWh of cooling, plus what the servers spend more."""
+        return sum(b["cooling_kwh"] * (1 - r["saving"] / 100) for b, r in zip(exam["building"], exam[who]["results"]))
+
+    together = 1 - spent("winner") / sum(b["cooling_kwh"] for b in exam["building"]), 1 - spent("winner") / spent("fixed")
+    said = [share(100 * part, lang, 0) for part in together]
+    line = next(line for line in PAGES[lang].splitlines() if line.startswith(("With the seven years", "Con los siete años")))
+    assert all(part in line for part in said), said
+
+
+@pytest.mark.parametrize("lang", PAGES)
 def test_what_each_rule_is_worth(lang):
     worth = [share(part["saving"], lang) for part in NUMBERS["parts"].values()]
     table = [row[1] for row in rows(PAGES[lang])]
