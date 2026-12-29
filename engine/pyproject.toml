@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coolevolve"
+version = "0.1.0"
+description = "An agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Carlos López Parga" }]
+dependencies = [
+  "pyenergyplus-lbnl==25.1.2",      # EnergyPlus 25.1, for Linux, Windows and macOS (Apple silicon)
+  "sinergym==3.12.2",               # the building, the weather and the benchmark. Its data: it is not imported
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.80"]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[tool.setuptools]
+packages = ["coolevolve"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 125
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S102"]
+ignore = ["B905"]

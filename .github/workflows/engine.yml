@@ -1,0 +1,39 @@
+name: engine
+
+# The engine with EnergyPlus for real: it installs with pip, and the simulations of the tests take less than a minute.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: ubuntu-latest, python: "3.14" }
+          - { os: windows-latest, python: "3.12" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: engine/pyproject.toml
+      # as the README says it
+      - run: pip install -e .[dev]
+      - run: ruff check .
+      - run: python -W ignore -m pytest
+      - name: Ten programs by chance, from the command line
+        run: python -W ignore -m coolevolve evolve try --budget 10
