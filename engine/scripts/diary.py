@@ -121,7 +121,7 @@ def files() -> Iterator[tuple[Path, str]]:
     for lang, page in (("en", ENGLISH), ("es", SPANISH)):
         def saves(row: dict, lang: str = lang) -> str:
             share = f"{row['score']['saving']:.1f}"
-            return f"{share}%" if lang == "en" else f"{share} %".replace(".", ",")
+            return f"{share}%" if lang == "en" else f"{share}&nbsp;%".replace(".", ",")
 
         def table(first: int, last: int, lang: str = lang, saves=saves) -> str:
             head = "| | What it changes | Saves |" if lang == "en" else "| | Qué cambia | Ahorra |"
