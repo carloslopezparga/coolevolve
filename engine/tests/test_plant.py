@@ -55,6 +55,19 @@ def test_the_meters_and_the_power_agree(july):
     assert 22.9 < min(t.coldest) and max(t.hottest) < 24.1         # the building holds its 23 °C
 
 
+def test_nothing_is_left_out_of_the_bill(july):
+    whole, site = 0.0, {"site_w": ("Facility Total Electricity Demand Rate", "Whole Building")}
+
+    def watched(obs, memory):
+        nonlocal whole
+        whole += obs["site_w"] / STEPS_PER_HOUR / 1000
+        return {}
+
+    t = simulate(watched, "chicago", july, own_air=True, also=site)[0]
+    # the meters add everything up; the power is a sample at the end of each step
+    assert sum(t.cooling_kwh) + sum(t.servers_kwh) == pytest.approx(whole, rel=5e-3)
+
+
 def test_levers_do_not_jump_nor_leave_their_range(july):
     def restless(obs, memory):
         memory["n"] = memory.get("n", 0) + 1

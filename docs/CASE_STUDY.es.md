@@ -77,6 +77,8 @@ Puedes [mirar cómo decide](https://motionforge-gamma.vercel.app/taller/coolevol
 
 Con todo decidido, una comprobación más: el aire que toman los servidores. El límite estaba en las salas, como en el banco de pruebas. EnergyPlus sabe además qué humedad admiten los servidores, y el ganador se sale de ahí entre 58 y 2.179 horas al año. El edificio como viene se sale más en los siete, entre 269 y 3.916. No es excusa: nadie lo estaba midiendo.
 
+Tampoco miraba nadie el agua, que los enfriadores evaporativos pueden gastar en vez de electricidad. Esa salió bien, entre un 15 y un 64 % menos que el edificio, pero por suerte y no por diseño.
+
 No cambia las cifras de arriba. Cambia la siguiente tanda: ese límite entra el primero.
 
 ## Lo que hace falta para fiarse de un número

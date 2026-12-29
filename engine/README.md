@@ -114,7 +114,7 @@ What the run taught:
 
 - **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
 - **The lever of the air is not in Sinergym's benchmark,** so these figures cannot be set next to those of the papers that use it.
-- **Nobody watches the humidity.** The limit is on the temperature of the rooms, as in the benchmark. The air that the servers take in is colder, and too humid or too dry for their class during 58 to 2,179 hours of each year. With the building as it comes it is worse in all seven, from 269 to 3,916, but that is no excuse. [`inlet.py`](scripts/inlet.py) counts them.
+- **Nobody watches the humidity, nor the water.** The limit is on the temperature of the rooms, as in the benchmark. The air that the servers take in is colder, and too humid or too dry for their class during 58 to 2,179 hours of each year. With the building as it comes it is worse in all seven, from 269 to 3,916, but that is no excuse. The water, which the coolers could spend instead of electricity, does go down: 15 to 64% less than the building. [`unwatched.py`](scripts/unwatched.py) measures both.
 - **It is one run.** There is no telling yet how much of it is luck.
 - **Claude wrote from Claude Code** (Opus 5.6, with `ask` and `tell`), and it had seen what the fixed numbers do before it started. The way through the API is only tested with made-up answers.
 

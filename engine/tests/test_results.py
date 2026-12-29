@@ -97,13 +97,18 @@ def test_the_story():
 
 
 @pytest.mark.parametrize("lang", PAGES)
-def test_the_air_that_the_servers_take_in(lang):
-    inlet = json.loads((RUN / "inlet.json").read_text(encoding="utf-8"))
+def test_what_nobody_was_watching(lang):
+    inlet = json.loads((RUN / "unwatched.json").read_text(encoding="utf-8"))
     out = {who: [year["hours_outside"] for year in inlet[who]] for who in ("winner", "building")}
     assert all(mine < before for mine, before in zip(out["winner"], out["building"]))
     for hours in out.values():
         for n in (min(hours), max(hours)):
             assert (f"{n:,}" if lang == "en" else f"{n:,}".replace(",", ".")) in PAGES[lang]
+    less = [100 * (1 - mine["water_m3"] / before["water_m3"]) for mine, before in zip(inlet["winner"], inlet["building"])]
+    low, high = f"{min(less):.0f}", share(max(less), lang, 0)
+    story = (ENGINE.parent / "docs" / ("CASE_STUDY.md" if lang == "en" else "CASE_STUDY.es.md")).read_text(encoding="utf-8")
+    said = f"{low} to {high}" if lang == "en" else f"entre un {low} y un {high}"
+    assert said in PAGES[lang] and said in story
     # of temperature it is always inside what the class admits, from 5 to 40 °C: what is outside is the humidity
     assert all(5 < low and high < 40 for who in out for low, high in (year["temp"] for year in inlet[who]))
 
