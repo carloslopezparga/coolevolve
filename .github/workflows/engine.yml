@@ -1,10 +1,12 @@
 name: engine
 
-# The engine with EnergyPlus for real: it installs with pip, and the simulations of the tests take less than a minute.
+# The engine with EnergyPlus for real: it installs with pip, and the simulations of the tests take about a minute.
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "23 6 1 * *"
   workflow_dispatch:
 
 permissions:
@@ -16,15 +18,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, python: "3.12" }
-          - { os: macos-15, python: "3.12" }
-          - { os: macos-14, python: "3.12" }
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: ubuntu-latest, python: "3.14" }
+          - { os: windows-latest, python: "3.12" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     defaults:
       run:
         working-directory: engine
-    steps:
+    steps: &steps
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
@@ -37,3 +39,16 @@ jobs:
       - run: python -W ignore -m pytest
       - name: Ten programs by chance, from the command line
         run: python -W ignore -m coolevolve evolve try --budget 10
+
+  # GitHub has few Macs and cancels what waits too long for one, so they do not hold back a change: once a month, and by hand.
+  mac:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    strategy:
+      matrix:
+        python: ["3.12"]
+    runs-on: macos-15
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: engine
+    steps: *steps

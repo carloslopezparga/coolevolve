@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import multiprocessing as mp
 import random
+import sys
 import time
 from collections.abc import Iterator
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
@@ -158,12 +159,11 @@ def score(source: str, suite: str | tuple[Episode, ...]) -> Score:
 
 
 def _limits() -> None:
-    """A worker cannot take the memory of the machine: numbers that grow without end stop there. Not on Windows."""
-    try:
+    """A worker cannot take the memory of the machine: numbers that grow without end stop there. Only Linux takes this limit;
+    on Windows and on a Mac, `patience` is what stops them."""
+    if sys.platform == "linux":
         import resource
-    except ImportError:
-        return
-    resource.setrlimit(resource.RLIMIT_AS, (4 * 2**30, 4 * 2**30))
+        resource.setrlimit(resource.RLIMIT_AS, (4 * 2**30, 4 * 2**30))
 
 
 class Bench:
