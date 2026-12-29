@@ -37,7 +37,7 @@ How it compares with what exists:
 - **Reinforcement learning** saves a lot in simulation, but it takes more simulations and ends up as a black box.
 - **CoolEvolve** aims at the same savings or better, in code that can be read and with fewer simulations. In its first run it got there against two networks, [with these limits](engine/README.md#against-the-networks).
 
-The evaluator is the critical piece, because the agent will exploit whatever it measures. It has hard temperature limits, hidden test episodes, climates and loads that nobody learnt from, and it checks every program before running it. One part of the design is still to be done: somebody else reviewing the winner by hand.
+The evaluator is the critical piece, because the agent will exploit whatever it measures. It has hard limits of temperature, water and humidity, hidden test episodes, climates and loads that nobody learnt from, and it checks every program before running it. One part of the design is still to be done: somebody else reviewing the winner by hand.
 
 ## First results
 
@@ -92,7 +92,7 @@ What the toy does show is why the evaluator is the critical piece:
 
 - **Project document**, in [`docs/PROJECT.en.md`](docs/PROJECT.en.md) ([Spanish](docs/PROJECT.md)). Written. It holds the problem, loop, metrics, risks, sources.
 - **Project website, in Spanish and English**, in [`web/`](web/). Runs locally, not published yet.
-- **Evolution engine**, in [`engine/`](engine/). Works, and is tested on Linux and Windows. With every program of the first run.
+- **Evolution engine**, in [`engine/`](engine/). Works, and is tested on Linux, Windows and Mac. With every program of the first run.
 
 ## Run the website
 

@@ -48,10 +48,15 @@ SENSORS = {
     "west_temp": ("Zone Air Temperature", "West Zone"),
     "cooling_w": ("Facility Total HVAC Electricity Demand Rate", "Whole Building"),
 }
-METERS = {                      # what the evaluator reads: the electricity meters of the building, not samples of its power
+METERS = {                      # what the evaluator reads: the meters of the building, not samples of its power
     "cooling_kwh": ("Electricity:HVAC", "Electricity:Plant"),           # fans and evaporative coolers; chiller, pumps, tower
     "servers_kwh": ("Electricity:Building",),                           # the servers, their losses and the lights
+    "water_m3": ("Water:Facility",),                                    # evaporative coolers and tower
 }
+UNIT = {"cooling_kwh": 3.6e6, "servers_kwh": 3.6e6, "water_m3": 1.0}    # joules in a kWh
+# And how long the air that the servers take in has been outside what they admit. EnergyPlus knows it: their class in the
+# model is ASHRAE's A3, which leaves out the air with more than 85 % of humidity and the very dry one.
+INLETS = {room: ("ITE Air Inlet Operating Range Exceeded Time", f"{room}DataCenter_Equip") for room in ("East", "West")}
 
 Levers = dict[str, float]
 Controller = Callable[[dict, dict], Levers]     # (what it reads, its memory) -> what it asks for; a lever left out stays
@@ -79,6 +84,8 @@ class Trace:
     cooling_w: list[float] = field(default_factory=list)
     cooling_kwh: list[float] = field(default_factory=list)
     servers_kwh: list[float] = field(default_factory=list)
+    water_m3: list[float] = field(default_factory=list)
+    unfit: list[float] = field(default_factory=list)        # hours of the step with the servers' air outside their class
     room: list[float] = field(default_factory=list)
     water: list[float] = field(default_factory=list)
     air: list[float] = field(default_factory=list)
@@ -205,6 +212,7 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
 
     periods = list(periods)
     free_air, sensors = controller is not None and not own_air, {**SENSORS, **(also or {})}
+    variables = {**sensors, **{f"inlet {room}": where for room, where in INLETS.items()}}
     traces = [] if into is None else into
     traces += [Trace() for _ in periods]
     problem: list[BaseException] = []
@@ -215,7 +223,7 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
     api.runtime.set_console_output_status(state, False)
 
     def prepare(s) -> None:
-        for name, (variable, key) in sensors.items():
+        for name, (variable, key) in variables.items():
             handles[name] = ex.get_variable_handle(s, variable, key)
         for meter in chain(*METERS.values()):
             handles[meter] = ex.get_meter_handle(s, meter)
@@ -250,7 +258,8 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
             trace.coldest.append(min(read["east_temp"], read["west_temp"]))
             trace.cooling_w.append(read["cooling_w"])
             for name, meters in METERS.items():
-                getattr(trace, name).append(sum(ex.get_meter_value(s, handles[m]) for m in meters) / 3.6e6)
+                getattr(trace, name).append(sum(ex.get_meter_value(s, handles[m]) for m in meters) / UNIT[name])
+            trace.unfit.append(sum(ex.get_variable_value(s, handles[f"inlet {room}"]) for room in INLETS) / len(INLETS))
             for lever, value in levers.items():
                 getattr(trace, lever).append(value)
             asked = controller({"month": ex.month(s), "hour": ex.hour(s) + ex.minutes(s) / 60, **read, **levers},
@@ -275,7 +284,7 @@ def simulate(controller: Controller | None, climate: str, periods: Iterable[Peri
     folder = Path(tempfile.mkdtemp(prefix="coolevolve-"))
     try:
         model = folder / "model.epJSON"
-        model.write_text(json.dumps(_building(climate, periods, servers, free_air, sensors)), encoding="utf-8")
+        model.write_text(json.dumps(_building(climate, periods, servers, free_air, variables)), encoding="utf-8")
         code = api.runtime.run_energyplus(state, [
             "-w", str(_data() / "weather" / f"{CLIMATES[climate]}.epw"), "-d", str(folder / "out"), str(model)])
         if problem:

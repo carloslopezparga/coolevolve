@@ -130,7 +130,7 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 |---|---|
 | Motor evolutivo | Propio, en [`engine/`](../engine/). ShinkaEvolve, OpenEvolve o CodeEvolve (open source), para comparar |
 | Simulador | EnergyPlus 25.2, con el centro de datos de dos zonas y los climas de Sinergym |
-| Evaluador | Propio: la electricidad de todo el edificio, con límites duros de temperatura |
+| Evaluador | Propio: la electricidad de todo el edificio, con límites duros de temperatura, de agua y de humedad |
 | Baselines | El control por defecto, los mejores números fijos y el azar. PPO y SAC (Stable-Baselines3) |
 | LLMs | Claude, por su API o desde Claude Code; Gemini o un modelo abierto como opción |
 | Seguimiento | Git y GitHub: todos los programas de una tanda se quedan en un archivo, con su nota |
@@ -140,6 +140,7 @@ En el navegador se puede [evolucionar un controlador de juguete](https://motionf
 El agente optimiza lo que mide el evaluador, así que tiene que ser imposible de trampear:
 
 - Restricciones duras de temperatura: si se violan, el controlador queda descartado.
+- Lo que nadie paga también es un límite: ni el agua ni la humedad del aire de los servidores pueden ir a peor que en el edificio por sí solo.
 - Episodios de test ocultos que el agente nunca ve durante la evolución.
 - Validación en climas y cargas no vistos.
 - El texto se revisa antes de ejecutarlo, y su complejidad tiene un límite.

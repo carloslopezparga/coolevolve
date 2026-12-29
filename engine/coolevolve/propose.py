@@ -145,6 +145,8 @@ room heats up.
 What counts: the electricity that the site stops paying, as a share of what the building spends on cooling by itself, with
 {_ALONE}. What the servers spend more is charged to you.
 The limit: neither room above {WARMEST:g} °C, except for one step in a thousand, and never above {NEVER:g} °C.
+And two things may not get worse than in the building by itself: the water that the evaporative coolers and the tower spend,
+and the time that the servers take in air that they do not admit, with more than 85 % of humidity or very dry.
 It is judged on twelve weeks of a year, and later on climates and loads that you will not see: no rules for a date.
 
 The code: plain Python. No imports (math is there), no while, no recursion, no classes, {MAX_SIZE} nodes of syntax at most.
@@ -172,7 +174,8 @@ def _mark(score: Score) -> str:
     r = score.results[0]
     return (f"saves {score.saving:.2f} %, {'within the limits' if score.safe else 'NOT SAFE'}: {r.hottest:.2f} °C at most, "
             f"{100 * r.over:.2f} % of the time above the limit; cooling {r.cooling_kwh:,.0f} kWh, servers "
-            f"{r.servers_kwh:,.0f} kWh; {score.size} nodes")
+            f"{r.servers_kwh:,.0f} kWh; next to the building, {100 * r.more_water:+.0f} % of water and "
+            f"{100 * r.more_unfit:+.0f} points of the time with air that the servers do not admit; {score.size} nodes")
 
 
 def code_in(answer: str) -> str:

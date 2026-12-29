@@ -114,18 +114,16 @@ def test_the_story():
 
 @pytest.mark.parametrize("lang", PAGES)
 def test_what_nobody_was_watching(lang):
-    inlet = json.loads((RUN / "unwatched.json").read_text(encoding="utf-8"))
-    out = {who: [year["hours_outside"] for year in inlet[who]] for who in ("winner", "building")}
-    assert all(mine < before for mine, before in zip(out["winner"], out["building"]))
-    for hours in out.values():
+    winner, building = NUMBERS["exam"]["winner"]["results"], NUMBERS["exam"]["building"]
+    assert all(r["more_unfit"] < 0 and r["more_water"] < 0 for r in winner)
+    for years in (winner, building):
+        hours = [round(8760 * r["unfit"]) for r in years]
         for n in (min(hours), max(hours)):
-            assert count(n, lang) in PAGES[lang]
-    less = [100 * (1 - mine["water_m3"] / before["water_m3"]) for mine, before in zip(inlet["winner"], inlet["building"])]
+            assert count(n, lang) in PAGES[lang] and count(n, lang) in STORIES[lang]
+    less = [-100 * r["more_water"] for r in winner]
     low, high = f"{min(less):.0f}", share(max(less), lang, 0)
     said = f"{low} to {high}" if lang == "en" else f"entre un {low} y un {high}"
     assert said in PAGES[lang] and said in STORIES[lang]
-    # of temperature it is always inside what the class admits, from 5 to 40 °C: what is outside is the humidity
-    assert all(5 < low and high < 40 for who in out for low, high in (year["temp"] for year in inlet[who]))
 
 
 def bare(code: str) -> str:

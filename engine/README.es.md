@@ -67,6 +67,8 @@ Calentar las salas ahorra un 16 % del frío, y quien mire solo eso elige el cont
 
 **El calor es un límite y no un coste.** Ninguna de las dos salas pasa de 27 °C, salvo en un paso de cada mil, y nunca de 28. No hay ahorro que lo compense.
 
+**Lo que nadie paga también es un límite.** Los enfriadores evaporativos cambian electricidad por agua, y el aire que mandan puede ser demasiado húmedo para los servidores. Ningún controlador puede gastar más agua que el edificio por sí solo, ni darles a los servidores durante más tiempo un aire que no admiten.
+
 **Hay tres grupos de episodios.** Doce semanas de Chicago para aprender. Otros para elegir al ganador: las mismas semanas con una carga que llega a ráfagas, y un año en Nueva York. Y un examen que solo se mira cuando todo está decidido: siete años enteros en cinco climas.
 
 ## Quién los escribe
@@ -96,7 +98,9 @@ Claude escribió 29 programas. El azar escribió 987, en tres tandas separadas. 
 
 El porcentaje es la parte de la electricidad de frío del propio edificio que deja de pagarse, contando todo lo que gasta, de media entre los años. En el examen ninguna sala pasó de 27,02 °C con ninguno de los tres.
 
-Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como viene. Frente a los tres números fijos, que cualquiera podría poner a mano, un 12 %.
+Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como viene. Frente a los tres números fijos, que cualquiera podría poner a mano, un 12 %. Y gasta entre un 17 y un 65 % menos de agua que el edificio.
+
+Los límites de agua y de humedad llegaron después de esta tanda. Todos sus programas se han vuelto a puntuar con ellos, y el ganador es el mismo.
 
 [El ganador](results/first-run/winner.py) es un programa de 18 líneas. Cada una de sus reglas se puede quitar, así que se sabe cuánto vale cada una:
 
@@ -158,11 +162,11 @@ Aquí SAC lo hace mejor: no pierde nada, y el programa pierde cuatro puntos. Se 
 
 - **Es un solo edificio, y simulado.** Sus salas apenas guardan calor, así que se calientan antes que las de verdad.
 - **El mando del aire no está en el banco de pruebas de Sinergym,** así que estas cifras no se pueden poner al lado de las de los artículos que lo usan.
-- **Nadie vigila la humedad, ni el agua.** El límite es el de la temperatura de las salas, como en el banco de pruebas. El aire que toman los servidores está más frío, y es demasiado húmedo o demasiado seco para su clase entre 58 y 2.179 horas de cada año. Con el edificio como viene es peor en los siete, entre 269 y 3.916, pero no es excusa. El agua, que la planta podría gastar en vez de electricidad, sí baja: entre un 15 y un 64 % menos que el edificio. [`unwatched.py`](scripts/unwatched.py) mide las dos cosas.
+- **Los servidores no siempre reciben buen aire.** Con el ganador es demasiado húmedo o demasiado seco para su clase (la A3 de ASHRAE) entre 58 y 2.179 horas de cada año. El edificio lo deja peor en los siete, entre 269 y 3.916, y no tiene ninguna máquina que lo arregle. El evaluador solo pide que no vaya a peor.
 - **Es una sola tanda.** Todavía no se sabe cuánto hay de suerte.
 - **Claude escribió desde Claude Code** (Opus 5.6, con `ask` y `tell`), y antes de empezar había visto lo que dan los números fijos. El camino por la API solo está probado con respuestas inventadas.
 
-Lo que viene, en este orden: un límite para el aire que toman los servidores, y la misma tanda otra vez por la API, varias veces.
+Lo que viene: la misma tanda otra vez por la API, varias veces.
 
 ## En cada archivo
 

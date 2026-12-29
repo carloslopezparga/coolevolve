@@ -1,4 +1,6 @@
 """What counts as better, tried on the ways of cheating that we know of."""
+from dataclasses import replace
+
 import pytest
 
 from coolevolve.evaluate import NEVER, SUITES, Bench, Episode, Result, Score, real_sensors, reference, run, score
@@ -27,6 +29,16 @@ def test_heat_is_a_limit_and_not_a_cost(fixed):
     assert fine.safe and fine.rank > hot.rank
 
 
+def test_what_nobody_pays_for_is_a_limit_too(fixed):
+    """Colder air than it takes: it still saves electricity, and the evaporative coolers spend more water than ever."""
+    week = Episode("chicago", WEEK)
+    wet, fine = score(fixed(27.0, 10.0, 15.0), (week,)), score(fixed(27.0, 10.0, 18.0), (week,))
+    assert reference(week).water_m3 > 0 and reference(week).unfit > 0
+    assert wet.results[0].saving > 0 and wet.results[0].hottest < 27.1
+    assert wet.results[0].more_water > 0.01 and not wet.safe and wet.rank < 0
+    assert fine.safe and fine.results[0].more_water < 0 and fine.results[0].more_unfit < 0
+
+
 def test_the_sensors_change_what_it_knows_and_not_the_plant():
     seen, real = [], {"outdoor_temp": 10.0, "outdoor_dewpoint": 5.0, "it_load": 1.0, "east_temp": 25.0, "west_temp": 25.0,
                       "cooling_w": 1000.0, "hour": 3.0}
@@ -42,6 +54,9 @@ def test_order():
     assert mark(20).rank > mark(19).rank > mark(23, over=0.01).rank > mark(23, over=0.2).rank
     assert mark(20).rank > mark(40, hottest=NEVER + 1, over=0.2).rank > Score(error="no").rank
     assert not mark(40, coldest=17.0).safe
+    for worse in ({"more_water": 0.2}, {"more_unfit": 0.05}):
+        r = Score((replace(mark(40).results[0], **worse),), 50)
+        assert not r.safe and mark(40).rank > r.rank > mark(40, hottest=NEVER + 1, over=0.2).rank
     assert mark(20).rank == 20 and mark(20).safe
 
 

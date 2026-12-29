@@ -67,6 +67,8 @@ Warming the rooms saves 16% of the cooling, and whoever looks only at that picks
 
 **Heat is a limit and not a cost.** Neither room above 27 °C, except for one step in a thousand, and never above 28. No saving makes up for it.
 
+**What nobody pays for is a limit too.** Evaporative coolers swap electricity for water, and the air that they send can be too humid for the servers. No controller may spend more water than the building does by itself, nor give the servers air that they do not admit for longer.
+
 **There are three groups of episodes.** Twelve weeks of Chicago to learn from. Others to choose the winner with: the same weeks with a load that comes in bursts, and a year in New York. And an exam that is only looked at when all is decided: seven whole years in five climates.
 
 ## Who writes them
@@ -96,7 +98,9 @@ Claude wrote 29 programs. Chance wrote 987, in three separate runs. The four bes
 
 The percentage is how much of the building's own cooling electricity the whole site stops paying, on average over the years. In the exam, no room went above 27.02 °C with any of the three.
 
-With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%.
+With the seven years put together, the winner saves 30% next to the building as it comes. Next to the three fixed numbers, which anybody could set by hand, 12%. And it spends 17 to 65% less water than the building.
+
+The limits of water and humidity came after this run. All its programs have been marked again with them, and the winner is the same.
 
 [The winner](results/first-run/winner.py) is a program of 18 lines. Each of its rules can be taken out, so it is known what each one is worth:
 
@@ -158,11 +162,11 @@ Here SAC does better: it loses nothing, and the program loses four points. It ca
 
 - **It is one building, and a simulated one.** Its rooms hardly store any heat, so they warm up sooner than real ones.
 - **The lever of the air is not in Sinergym's benchmark,** so these figures cannot be set next to those of the papers that use it.
-- **Nobody watches the humidity, nor the water.** The limit is on the temperature of the rooms, as in the benchmark. The air that the servers take in is colder, and too humid or too dry for their class during 58 to 2,179 hours of each year. With the building as it comes it is worse in all seven, from 269 to 3,916, but that is no excuse. The water, which the coolers could spend instead of electricity, does go down: 15 to 64% less than the building. [`unwatched.py`](scripts/unwatched.py) measures both.
+- **The servers do not always get good air.** With the winner it is too humid or too dry for their class (ASHRAE's A3) during 58 to 2,179 hours of each year. The building leaves it worse in all seven, from 269 to 3,916, and has no machine to put it right. The evaluator only asks that it does not get worse.
 - **It is one run.** There is no telling yet how much of it is luck.
 - **Claude wrote from Claude Code** (Opus 5.6, with `ask` and `tell`), and it had seen what the fixed numbers do before it started. The way through the API is only tested with made-up answers.
 
-What comes next, in this order: a limit on the air that the servers take in, and the same run again through the API, several times.
+What comes next: the same run again through the API, several times.
 
 ## In each file
 
