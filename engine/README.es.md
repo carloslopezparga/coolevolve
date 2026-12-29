@@ -134,7 +134,7 @@ Lo que se suele probar en investigación para esto es una red neuronal que apren
 | PPO, 330 episodios | 27,6 % | 24,4 %, y se salta el límite en 5 años de 7 |
 
 - **SAC aprende deprisa.** En su episodio 40 ya había pasado al mejor de los 987 programas al azar. Con más, podría llegar más lejos.
-- **No se están quietas.** En el examen mueven sus mandos entre 108 y 270 °C al día. El programa, entre 5 y 18.
+- **No se están quietas.** En el examen mueven sus mandos entre 108 y 270&nbsp;°C al día. El programa, entre 5 y 18.
 - **No se pueden leer.** SAC son 69.635 números, y PPO, 5.123.
 - **La multa por el calor decide mucho.** Con 10 o 20 kWh por cada paso por encima del límite, PPO llegó a ahorrar un 34 % en las semanas que conocía, y se saltó el límite en 37 de 39 notas. Con 100, la de la tabla, ahí lo respeta.
 
@@ -146,8 +146,8 @@ Las mismas doce semanas, con termómetros que fallan por 0,2 °C y medidores que
 
 | | Perfectos | No perfectos |
 | --- | --- | --- |
-| Claude | 35,0 % | 30,2 a 30,8 % |
-| SAC | 33,7 % | 33,3 a 34,0 % |
+| Claude | 35,0 % | 30,2 a 30,8&nbsp;% |
+| SAC | 33,7 % | 33,3 a 34,0&nbsp;% |
 | PPO | 27,6 % | se salta el límite, 4 veces de 5 |
 | El azar, su mejor ahí | 29,8 % | se salta el límite, 5 veces de 5 |
 | Tres números fijos | 22,2 % | 22,2 % |
