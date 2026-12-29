@@ -52,7 +52,7 @@ Claude escribió 29 controladores. El mejor ahorra un **32,8 %** de la electrici
 
 - **Se puede leer.** [El ganador](engine/results/first-run/winner.py) tiene 18 líneas, y cada una de sus reglas se puede quitar para ver [cuánto vale](engine/README.es.md#la-primera-tanda). La que más hace es seguir al aire de fuera mientras está fresco.
 - **Contar solo el frío elige al que no es.** En el modelo del propio banco de pruebas, las salas más calientes gastan un 16 % menos en frío y hacen gastar tanto más a los servidores que [todo el edificio paga un 13 % más](engine/README.es.md#qué-cuenta-como-mejor).
-- **El azar se aprende el horario de memoria.** Diez de sus doce finalistas se calentaron de más en cuanto la carga dejó de repetirse.
+- **El azar se aprende sus semanas de memoria.** Diez de sus doce finalistas se calentaron de más en episodios que no habían visto. Por eso hay un grupo para aprender y otro para elegir.
 
 ## Prueba el bucle
 

@@ -10,13 +10,13 @@
 <path d="M42.0 340.0L282.0 340.0" stroke="#8c959f" stroke-width="1.0"/>
 <text x="34.0" y="344.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">0</text>
 <path d="M42.0 289.0L282.0 289.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="34.0" y="293.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">10 %</text>
+<text x="34.0" y="293.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">10%</text>
 <path d="M42.0 238.0L282.0 238.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="34.0" y="242.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">20 %</text>
+<text x="34.0" y="242.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">20%</text>
 <path d="M42.0 187.0L282.0 187.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="34.0" y="191.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">30 %</text>
+<text x="34.0" y="191.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">30%</text>
 <path d="M42.0 136.0L282.0 136.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="34.0" y="140.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">40 %</text>
+<text x="34.0" y="140.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">40%</text>
 <text x="42.0" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">1</text>
 <text x="87.5" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">3</text>
 <text x="137.3" y="358.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">10</text>
@@ -30,9 +30,9 @@
 <path d="M42.0 297.7L87.5 297.7L87.5 291.2L122.5 291.2L122.5 227.4L132.9 227.4L132.9 226.3L159.3 226.3L159.3 224.1L181.4 224.1L181.4 223.8L203.1 223.8L203.1 223.8L206.3 223.8L206.3 223.6L232.6 223.6L232.6 223.6L241.8 223.6L241.8 223.4L242.5 223.4L242.5 221.8L246.8 221.8L246.8 219.3L252.0 219.3L252.0 219.1L255.7 219.1L255.7 218.8L259.2 218.8L259.2 218.8L260.2 218.8L260.2 218.6L261.1 218.6L261.1 216.3L261.5 216.3L261.5 216.3L278.6 216.3L278.6 215.3L280.7 215.3L280.7 215.2L280.9 215.2L280.9 215.1L281.5 215.1L281.5 212.1L282.0 212.1L282.0 212.1" stroke="#e8551a" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M42.0 297.7L148.2 297.7L148.2 187.4L151.2 187.4L151.2 183.9L161.6 183.9L161.6 183.6L168.0 183.6L168.0 171.1L169.9 171.1L169.9 164.7L173.5 164.7L173.5 162.7L179.9 162.7L179.9 161.5L182.8 161.5L182.8 161.5" stroke="#1598a8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="182.8" cy="161.5" r="5.0" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
-<text x="191.8" y="165.5" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">35.0 %</text>
+<text x="191.8" y="165.5" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">35.0%</text>
 <circle cx="282.0" cy="188.2" r="5.0" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
-<text x="291.0" y="192.2" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">29.8 %</text>
+<text x="291.0" y="192.2" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">29.8%</text>
 <text x="4.0" y="418.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">And it holds in other climates</text>
 <text x="4.0" y="438.0" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400">The same, in a whole year of each one</text>
 <circle cx="13.0" cy="460.0" r="5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
@@ -44,47 +44,47 @@
 <path d="M12.0 538.0L12.0 808.0" stroke="#8c959f" stroke-width="1.0"/>
 <text x="12.0" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">0</text>
 <path d="M75.2 538.0L75.2 808.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="75.2" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">10 %</text>
+<text x="75.2" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">10%</text>
 <path d="M138.4 538.0L138.4 808.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="138.4" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">20 %</text>
+<text x="138.4" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">20%</text>
 <path d="M201.6 538.0L201.6 808.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="201.6" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">30 %</text>
+<text x="201.6" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">30%</text>
 <path d="M264.8 538.0L264.8 808.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="264.8" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">40 %</text>
+<text x="264.8" y="826.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">40%</text>
 <path d="M328.0 538.0L328.0 808.0" stroke="#e4e8ec" stroke-width="1.0"/>
-<text x="336.0" y="826.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">50 %</text>
+<text x="336.0" y="826.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">50%</text>
 <text x="19.0" y="556.6" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Chicago</text>
-<text x="321.0" y="556.6" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">30.4 %</text>
+<text x="321.0" y="556.6" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">30.4%</text>
 <circle cx="129.2" cy="569.6" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="137.8" cy="569.6" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="204.4" cy="569.6" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
 <text x="19.0" y="594.4" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Tucson</text>
-<text x="321.0" y="594.4" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">21.5 %</text>
+<text x="321.0" y="594.4" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">21.5%</text>
 <circle cx="125.9" cy="607.4" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="121.9" cy="607.4" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="147.8" cy="607.4" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
 <text x="19.0" y="632.1" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Port Angeles</text>
-<text x="321.0" y="632.1" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">46.2 %</text>
+<text x="321.0" y="632.1" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">46.2%</text>
 <circle cx="141.4" cy="645.1" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="156.0" cy="645.1" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="304.2" cy="645.1" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
 <text x="19.0" y="669.8" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Granada</text>
-<text x="321.0" y="669.8" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">29.6 %</text>
+<text x="321.0" y="669.8" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">29.6%</text>
 <circle cx="151.4" cy="682.8" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="151.6" cy="682.8" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="198.9" cy="682.8" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
 <text x="19.0" y="707.5" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Helsinki</text>
-<text x="321.0" y="707.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">38.9 %</text>
+<text x="321.0" y="707.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">38.9%</text>
 <circle cx="132.6" cy="720.5" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="156.5" cy="720.5" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="258.0" cy="720.5" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
 <text x="19.0" y="745.2" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Tucson, load in bursts</text>
-<text x="321.0" y="745.2" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">23.5 %</text>
+<text x="321.0" y="745.2" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">23.5%</text>
 <circle cx="148.1" cy="758.2" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="135.2" cy="758.2" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="160.4" cy="758.2" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>
 <text x="19.0" y="782.9" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Helsinki, load in bursts</text>
-<text x="321.0" y="782.9" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">39.4 %</text>
+<text x="321.0" y="782.9" font-size="13" fill="#1f2328" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">39.4%</text>
 <circle cx="161.0" cy="795.9" r="5.0" fill="#ffffff" stroke="#7d8590" stroke-width="2"/>
 <circle cx="175.2" cy="795.9" r="5.5" fill="#e8551a" stroke="#ffffff" stroke-width="2"/>
 <circle cx="261.0" cy="795.9" r="5.5" fill="#1598a8" stroke="#ffffff" stroke-width="2"/>

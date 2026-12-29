@@ -52,7 +52,7 @@ Claude wrote 29 controllers. The best one saves **32.8%** of the cooling electri
 
 - **It can be read.** [The winner](engine/results/first-run/winner.py) is 18 lines long, and each of its rules can be taken out to see [what it is worth](engine/README.md#the-first-run). The one that does most is following the air outside while it is cool.
 - **Counting only the cooling picks the wrong one.** In the benchmark's own model, warmer rooms spend 16% less on cooling, and make the servers spend so much more that [the whole site pays 13% more](engine/README.md#what-counts-as-better).
-- **Chance learns the timetable by heart.** Ten of its twelve finalists got too hot as soon as the load stopped repeating itself.
+- **Chance learns its weeks by heart.** Ten of its twelve finalists got too hot in episodes that they had not seen. That is why there is a group to learn from and another one to choose with.
 
 ## Try the loop
 

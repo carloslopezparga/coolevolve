@@ -1,7 +1,7 @@
 """The charts of the first run for the README, in its two languages: SVG, one layout for a computer and one for a phone, in
 GitHub's two themes.
 
-    python scripts/charts.py        # draws docs/readme/first-run-*.svg from results/first-run/numbers.json
+    python scripts/charts.py        # draws docs/readme/{first-run,trap}-*.svg from results/first-run/numbers.json
 
 Standard library only.
 """
@@ -19,9 +19,9 @@ OUT = ROOT / "docs" / "readme"
 
 THEMES = {
     "dark": {"page": "#0d1117", "text": "#f0f6fc", "soft": "#9198a1", "grid": "#262c36", "axis": "#656c76",
-             "a": "#22a5b5", "b": "#e8622a", "c": "#7d8df5", "grey": "#9198a1"},
+             "a": "#22a5b5", "b": "#e8622a", "c": "#7d8df5", "grey": "#9198a1", "ink": "#0d1117"},
     "light": {"page": "#ffffff", "text": "#1f2328", "soft": "#59636e", "grid": "#e4e8ec", "axis": "#8c959f",
-              "a": "#1598a8", "b": "#e8551a", "c": "#3d5bd9", "grey": "#7d8590"},
+              "a": "#1598a8", "b": "#e8551a", "c": "#3d5bd9", "grey": "#7d8590", "ink": "#0d1117"},
 }
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 ES = {
@@ -39,6 +39,9 @@ ES = {
     "the best by chance": "el mejor del azar",
     "Chicago": "Chicago", "Tucson": "Tucson", "Port Angeles": "Port Angeles", "Granada": "Granada", "Helsinki": "Helsinki",
     "Tucson, load in bursts": "Tucson, carga a ráfagas", "Helsinki, load in bursts": "Helsinki, carga a ráfagas",
+    "20 MWh less for cooling, 156 more for the servers": "20 MWh menos para enfriar, 156 más para los servidores",
+    "A year in Chicago, with the benchmark's own servers": "Un año en Chicago, con los servidores del modelo",
+    "cooling": "frío", "servers": "servidores", "Rooms at 23 °C": "Salas a 23 °C", "Rooms at 27 °C": "Salas a 27 °C",
 }
 
 
@@ -52,10 +55,19 @@ class Svg:
         self.w, self.h, self.t, self.p, self.lang = w, h, theme, [], lang
 
     def text(self, x, y, s, size=13, fill="soft", anchor="start", weight=400, halo=False):
-        s = spanish(s) if self.lang == "es" else s
+        s = spanish(s) if self.lang == "es" else s.replace(" %", "%")
         back = f' paint-order="stroke" stroke="{self.t["page"]}" stroke-width="6" stroke-linejoin="round"' if halo else ""
         self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{self.t[fill]}" text-anchor="{anchor}" '
                       f'font-weight="{weight}"{back}>{escape(s)}</text>')
+
+    def raw_text(self, x, y, s, size=13, fill="soft", anchor="start", weight=400):
+        """Figures that already come as each language writes them."""
+        s = s if self.lang == "es" else s.replace(" %", "%")
+        self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{self.t[fill]}" text-anchor="{anchor}" '
+                      f'font-weight="{weight}">{escape(s)}</text>')
+
+    def box(self, x, y, w, h, fill):
+        self.p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="2" fill="{self.t[fill]}"/>')
 
     def line(self, x1, y1, x2, y2, stroke="grid", w=1.0, dash=""):
         d = f' stroke-dasharray="{dash}"' if dash else ""
@@ -169,13 +181,46 @@ def first_run(theme: dict, numbers: dict, phone: bool, lang: str) -> str:
     return s.out()
 
 
+def trap(theme: dict, numbers: dict, phone: bool, lang: str) -> str:
+    """The electricity of a year with the rooms at 23 °C and at 27 °C, in MWh: two bars, each in two pieces."""
+    kwh = numbers["trap"]["published"]
+    cool, warm = ([kwh[at]["cooling_kwh"] / 1000, kwh[at]["servers_kwh"] / 1000] for at in ("at 23", "at 27"))
+    w = 340 if phone else 830
+    s = Svg(w, 250 if phone else 206, theme, lang)
+    s.text(4, 18, f"{cool[0] - warm[0]:.0f} MWh less for cooling, {warm[1] - cool[1]:.0f} more for the servers",
+           (13.5 if lang == "en" else 12) if phone else 15, "text", weight=600)
+    s.text(4, 38, "A year in Chicago, with the benchmark's own servers", 12 if phone else 12.5)
+    for x, name, colour in ((4, "cooling", "a"), (90 if lang == "en" else 74, "servers", "b")):
+        s.line(x, 60, x + 18, 60, colour, 8)
+        s.text(x + 26, 64.5, name, 13, "text")
+    left, right = (4, w - 4) if phone else (118, w - 122)
+    number = (lambda v: f"{v:,.1f}") if lang == "en" else lambda v: f"{v:,.1f}".translate(str.maketrans(",.", ".,"))
+    for i, (name, bar) in enumerate((("Rooms at 23 °C", cool), ("Rooms at 27 °C", warm))):
+        y = 112 + i * 76 if phone else 88 + i * 56
+        total, more = f"{number(sum(bar))} MWh", f"+{100 * (sum(bar) / sum(cool) - 1):.0f} %"
+        s.text(4, y - 8 if phone else y + 23, name, 13, "text")
+        if phone:
+            s.raw_text(right, y - 8, f"{total}, {more}" if i else total, 13, "text", "end", 600)
+        else:
+            s.raw_text(right + 12, y + (15 if i else 23), total, 13, "text", weight=600)
+            if i:
+                s.raw_text(right + 12, y + 33, more, 13, "text", weight=600)
+        a, b = (v / sum(warm) * (right - left) for v in bar)
+        s.box(left, y, a - 1, 36, "a")
+        s.box(left + a + 1, y, b - 1, 36, "b")
+        s.raw_text(left + (a - 1) / 2, y + 23, number(bar[0]), 10.5 if phone else 13, "ink", "middle", 600)
+        s.raw_text(left + a + 12, y + 23, number(bar[1]), 13, "ink", weight=600)
+    return s.out()
+
+
 def charts(numbers: dict):
     """Every file there has to be in docs/readme, with what it has inside."""
     for theme, colours in THEMES.items():
         for size in ("wide", "tall"):
             for lang in ("en", "es"):
-                yield f"first-run-{size}{'-es' if lang == 'es' else ''}-{theme}.svg", first_run(
-                    colours, numbers, size == "tall", lang)
+                for name, draw in (("first-run", first_run), ("trap", trap)):
+                    yield f"{name}-{size}{'-es' if lang == 'es' else ''}-{theme}.svg", draw(
+                        colours, numbers, size == "tall", lang)
 
 
 if __name__ == "__main__":

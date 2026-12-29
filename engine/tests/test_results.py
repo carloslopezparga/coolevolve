@@ -86,6 +86,8 @@ def test_the_story():
     assert len(WINNER.splitlines()) == 18 and size(WINNER) == exam["winner"]["size"]
     lucky = [c for c in NUMBERS["choose"] if c["by"].startswith("chance")]
     assert (len(lucky), sum(not c["safe"] for c in lucky)) == (12, 10)
+    bursts, new_york = zip(*([r["over"] <= 0.001 and r["hottest"] <= 28 for r in c["results"]] for c in lucky))
+    assert bursts.count(False) == 8 and sum(b and not n for b, n in zip(bursts, new_york)) == 2
     first = [row["score"] for row in archive.rows[1:12]]
     assert not any(s["safe"] for s in first) and int(max(s["saving"] for s in first)) == 36
     assert all(0.001 < s["results"][0]["over"] < 0.003 for s in first) and archive.rows[12]["score"]["safe"]

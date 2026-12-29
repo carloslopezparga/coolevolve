@@ -105,7 +105,7 @@ With the seven years put together, the winner saves 30% next to the building as 
 
 What the run taught:
 
-- **Chance learns the timetable by heart.** Of its twelve finalists, ten got too hot as soon as the load stopped repeating itself. The second group is there for that.
+- **Chance learns its weeks by heart.** Of its twelve finalists, ten got too hot in the second group: eight as soon as the load came in bursts, and the other two in New York.
 - **The limit is the hard part.** Claude's first eleven programs saved up to 36% and all of them broke it, for one to three steps in every thousand. The twelfth is always ready for the load to jump. The twentieth learns when it does.
 
 ## What it does not show

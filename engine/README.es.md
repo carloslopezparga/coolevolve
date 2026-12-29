@@ -105,7 +105,7 @@ Con los siete años juntos, el ganador ahorra un 30 % frente al edificio como vi
 
 Lo que enseñó la tanda:
 
-- **El azar se aprende el horario de memoria.** De sus doce finalistas, diez se calentaron de más en cuanto la carga dejó de repetirse. Para eso está el segundo grupo.
+- **El azar se aprende sus semanas de memoria.** De sus doce finalistas, diez se calentaron de más en el segundo grupo: ocho en cuanto la carga llegó a ráfagas, y los otros dos en Nueva York.
 - **Lo difícil es el límite.** Los once primeros programas de Claude ahorraban hasta un 36 % y todos se lo saltaban, entre uno y tres pasos de cada mil. El duodécimo está siempre listo para que la carga salte. El vigésimo aprende cuándo lo hace.
 
 ## Lo que no demuestra
