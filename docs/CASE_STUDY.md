@@ -42,13 +42,40 @@ Claude wrote the next ones: 29, each with a report of where the electricity goes
 
 ## 4. A winner that can be taken apart
 
-[The winner](../engine/results/first-run/winner.py) is 18 lines long. It saves 32.8% on average in seven whole years and five climates, and no room goes above 27.02 °C. As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). Following the air outside is worth ten points. Remembering yesterday, four.
+[The winner](../engine/results/first-run/winner.py) saves 32.8% on average in seven whole years and five climates, and no room goes above 27.02 °C. This is all of it, with the comments shortened:
+
+```python
+DAY = 144
+
+def controller(obs, memory):
+    seen = memory.setdefault("load", [])
+    seen.append(obs["it_load"])
+    # expect the worst
+    coming = 1.0
+    if len(seen) > 2 * DAY and max(
+            abs(a - b) for a, b in zip(
+                seen[-DAY:],
+                seen[-2 * DAY:-DAY])) < 0.02:
+        # the day repeats: look at yesterday
+        coming = max(seen[-DAY - 1:-DAY + 3])
+    warmest = 27.0 - 8.8 * coming
+    # cool and dry: outdoor air is enough
+    air = max(obs["outdoor_temp"] + 1.5, 12.0)
+    if obs["outdoor_dewpoint"] > 12.5:
+        air = warmest
+    water = 10.0 if \
+        obs["outdoor_temp"] < 18.0 else 5.0
+    return {"room": 27.0, "water": water,
+            "air": min(air, warmest)}
+```
+
+As it is a program, every rule can be taken out to see [what it is worth](../engine/README.md#the-first-run). Following the air outside is worth ten points. Remembering yesterday, four.
 
 You can [watch it decide](https://motionforge-gamma.vercel.app/workshop/coolevolve#ganador), line by line and hour by hour.
 
 ## 5. What was still not being looked at
 
-With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer, between 269 and 3,916. That is no excuse: nobody was measuring it.
+With everything decided, one more check: the air that the servers take in. The limit was on the rooms, as in the benchmark. EnergyPlus also knows the range of humidity that the servers admit, and the winner leaves it for between 58 and 2,179 hours a year. The building as it comes does it for longer in all seven, between 269 and 3,916. That is no excuse: nobody was measuring it.
 
 It does not change the figures above. It changes the next run: that limit goes in first.
 

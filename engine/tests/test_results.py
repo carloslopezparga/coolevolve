@@ -129,6 +129,13 @@ def test_the_website_shows_the_real_programs(lang):
         assert bare(shown) == bare(archive.rows[number]["code"]), number
 
 
+@pytest.mark.parametrize("page", ["CASE_STUDY.md", "CASE_STUDY.es.md", "PROJECT.md", "PROJECT.en.md"])
+def test_the_documents_show_the_winner(page):
+    text = (ENGINE.parent / "docs" / page).read_text(encoding="utf-8")
+    blocks = re.findall(r"```python\n(.*?)```", text, re.DOTALL)
+    assert any("def controller" in block and bare(block) == bare(WINNER) for block in blocks)
+
+
 def test_the_winner_gets_its_mark_again():
     again = score(WINNER, "learn")
     assert again.safe and again.saving == pytest.approx(NUMBERS["learn"]["climb"]["claude"][-1][1], abs=0.1)
