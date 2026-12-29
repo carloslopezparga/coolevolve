@@ -1,7 +1,7 @@
 """From the archives of the first run to its numbers. Everything the README says comes out of results/first-run/numbers.json.
 
     python scripts/first_run.py             # choose, sit the exam and write numbers.json and winner.py: some minutes
-    python scripts/first_run.py parts trap  # only what each rule is worth and what the servers do: it can be repeated
+    python scripts/first_run.py parts trap agents       # only what each rule is worth, what the servers do and the networks
 
 The order matters. First the finalists are marked in episodes where nobody has learnt, and one wins. Only then does the
 winner sit the exam, next to the best that chance found and to the best fixed numbers, which are there to compare.
@@ -13,9 +13,12 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+import numpy as np
+
 from coolevolve.baselines import GRID, best_fixed
 from coolevolve.evaluate import SUITES, Episode, reference, run, score
 from coolevolve.evolve import Archive, choose, exam
+from coolevolve.rl import frozen, mark
 
 HERE = Path(__file__).resolve().parents[1] / "results" / "first-run"
 BY_THE_MODEL, BY_CHANCE = "claude", ("chance-1", "chance-2", "chance-3")
@@ -69,6 +72,7 @@ def main() -> None:
                  **{name: mark.as_dict() for name, mark in sat.items()}},
         "parts": parts(winner.code),
         "trap": trap(),
+        "agents": agents(),
     }
     write(numbers)
     (HERE / "winner.py").write_text(winner.code, encoding="utf-8")
@@ -95,6 +99,23 @@ def trap() -> dict:
     return out
 
 
+def agents() -> dict:
+    """The networks of coolevolve/rl.py, with the same marks. The fine is what they pay for each step over the limit."""
+    out = {}
+    for name in ("ppo", "sac"):
+        history = json.loads((HERE / name / "history.json").read_text(encoding="utf-8"))
+        kept = np.load(HERE / name / "network.npz")
+        program = frozen(HERE / name / "network.npz")
+        out[name] = {
+            "episodes": history[-1]["episodes"], "weights": int(sum(kept[k].size for k in kept.files if k != "kind")),
+            "climb": [[h["episodes"], h["saving"], h["safe"]] for h in history],
+            **{suite: mark(program, SUITES[suite]).as_dict() for suite in SUITES},
+        }
+        print(name, {k: (v["saving"], v["safe"], [(r["saving"], r["hottest"], r["over"], r["wear"]) for r in v["results"]])
+                     for k, v in out[name].items() if k in SUITES}, flush=True)
+    return out
+
+
 def write(numbers: dict) -> None:
     (HERE / "numbers.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -104,5 +125,5 @@ if __name__ == "__main__":
         main()
     else:
         done = json.loads((HERE / "numbers.json").read_text(encoding="utf-8"))
-        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "trap": trap}
+        again = {"parts": lambda: parts((HERE / "winner.py").read_text(encoding="utf-8")), "trap": trap, "agents": agents}
         write({**done, **{name: again[name]() for name in sys.argv[1:]}})

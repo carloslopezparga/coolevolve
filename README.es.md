@@ -13,7 +13,7 @@
 
 **Un agente de IA que escribe, prueba y evoluciona código de control que se puede leer. Primera misión: enfriar centros de datos.**
 
-[Documento del proyecto](docs/PROJECT.md) &nbsp;·&nbsp; [In English](README.md)
+[El motor](engine/README.es.md) &nbsp;·&nbsp; [La historia de su primera tanda](docs/CASE_STUDY.es.md) &nbsp;·&nbsp; [Documento del proyecto](docs/PROJECT.md) &nbsp;·&nbsp; [In English](README.md)
 
 [Abre la máquina en 3D](https://motionforge-gamma.vercel.app/taller/coolevolve): gírala, párala y mira por dentro [el controlador](https://motionforge-gamma.vercel.app/taller/coolevolve#1), [el simulador](https://motionforge-gamma.vercel.app/taller/coolevolve#2), [lo que cuesta enfriar](https://motionforge-gamma.vercel.app/taller/coolevolve#3), [lo que se controla](https://motionforge-gamma.vercel.app/taller/coolevolve#4) y [la nota](https://motionforge-gamma.vercel.app/taller/coolevolve#5).
 

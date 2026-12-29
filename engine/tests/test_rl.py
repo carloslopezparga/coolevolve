@@ -4,7 +4,7 @@ import pytest
 
 from coolevolve.evaluate import NEVER, Episode
 from coolevolve.plant import LEVERS, Period, simulate
-from coolevolve.rl import SCALE, Hall, asked, mark
+from coolevolve.rl import SCALE, Hall, asked, frozen, layers, mark, network
 
 DAY = Episode("chicago", (Period(7, 1, 7, 1), Period(10, 1, 10, 1)))
 
@@ -55,3 +55,13 @@ def test_answers_stay_in_range():
     assert asked(np.array([-9, 0, 9])) == pytest.approx({"room": 20.0, "water": 7.5, "air": 24.0})
     assert set(LEVERS) <= set(SCALE)
     assert mark(lambda obs, memory: {}, (DAY,)).results[0].hottest < 28
+
+
+@pytest.mark.parametrize("kind", ["PPO", "SAC"])
+def test_the_network_decides_the_same_without_pytorch(kind, tmp_path):
+    agent = getattr(pytest.importorskip("stable_baselines3"), kind)("MlpPolicy", Hall(DAY), seed=1, device="cpu")
+    np.savez_compressed(tmp_path / "network.npz", **layers(agent))
+    small, whole, rng = frozen(tmp_path / "network.npz"), network(agent), np.random.default_rng(0)
+    for _ in range(50):
+        obs = {"hour": rng.uniform(0, 24), **{k: mid + half * rng.uniform(-2, 2) for k, (mid, half) in SCALE.items()}}
+        assert small(obs, {}) == pytest.approx(whole(obs, {}), abs=1e-3)

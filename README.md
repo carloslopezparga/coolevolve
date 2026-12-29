@@ -13,7 +13,7 @@
 
 **An AI agent that writes, tests and evolves control code you can read. First mission: cooling data centres.**
 
-[Project document](docs/PROJECT.en.md) &nbsp;·&nbsp; [Versión en español](README.es.md)
+[The engine](engine/README.md) &nbsp;·&nbsp; [The story of its first run](docs/CASE_STUDY.md) &nbsp;·&nbsp; [Project document](docs/PROJECT.en.md) &nbsp;·&nbsp; [Versión en español](README.es.md)
 
 [Open the machine in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve): turn it, stop it and look into [the controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#1), [the simulator](https://motionforge-gamma.vercel.app/workshop/coolevolve#2), [what cooling costs](https://motionforge-gamma.vercel.app/workshop/coolevolve#3), [what is controlled](https://motionforge-gamma.vercel.app/workshop/coolevolve#4) and [the score](https://motionforge-gamma.vercel.app/workshop/coolevolve#5).
 

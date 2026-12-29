@@ -106,6 +106,31 @@ def network(model) -> Controller:
     return controller
 
 
+def layers(model) -> dict[str, np.ndarray]:
+    """The part of the agent that decides, by itself: three layers of numbers. With them PyTorch is not needed any more."""
+    if hasattr(model.policy, "actor"):          # SAC
+        inside, last, kind = model.policy.actor.latent_pi, model.policy.actor.mu, "sac"
+    else:
+        inside, last, kind = model.policy.mlp_extractor.policy_net, model.policy.action_net, "ppo"
+    linear = [layer for layer in inside if hasattr(layer, "weight")] + [last]
+    return {"kind": np.array(kind), **{f"{name}{i}": getattr(layer, part).detach().numpy().astype(np.float32)
+                                       for i, layer in enumerate(linear) for name, part in (("w", "weight"), ("b", "bias"))}}
+
+
+def frozen(file: Path) -> Controller:
+    """The controller that `layers` left in a file."""
+    kept = np.load(file)
+    ppo, stack = str(kept["kind"]) == "ppo", [(kept[f"w{i}"], kept[f"b{i}"]) for i in range(3)]
+
+    def controller(obs: dict, memory: dict) -> dict:
+        x = seen(obs)
+        for w, b in stack[:-1]:
+            x = np.tanh(w @ x + b) if ppo else np.maximum(w @ x + b, 0)
+        x = stack[-1][0] @ x + stack[-1][1]
+        return asked(x if ppo else np.tanh(x))
+    return controller
+
+
 def mark(controller: Controller, episodes: tuple[Episode, ...]) -> Score:
     """The evaluator's marks."""
     return Score(tuple(saving(measure(e.simulate(controller)), reference(e)) for e in episodes))
@@ -151,7 +176,7 @@ def main() -> None:
                       f"{r.hottest:.2f} °C, {100 * r.over:.2f} % over{'' if score.safe else '  NOT SAFE'}", flush=True)
                 if score.rank > self.best:
                     self.best = score.rank
-                    self.model.save(a.out / "best")
+                    np.savez_compressed(a.out / "network.npz", **layers(self.model))
             return True
 
     model.learn(total_timesteps=a.episodes * steps, callback=Marks())
