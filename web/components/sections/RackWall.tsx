@@ -241,6 +241,14 @@ export function RackWall({ genLabel, cota, agent, caption }: Props) {
       }
     };
 
+    // Si el navegador se queda sin memoria gráfica, vuelve a verse el muro estático que hay debajo.
+    const lost = () => {
+      gl = null;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      canvas.style.opacity = "0";
+    };
+
     const init = () => {
       if (started) return;
       started = true;
@@ -306,6 +314,7 @@ export function RackWall({ genLabel, cota, agent, caption }: Props) {
       still();
       canvas.style.opacity = "1";
 
+      canvas.addEventListener("webglcontextlost", lost);
       ro = new ResizeObserver(() => {
         resize();
         if (reduce.matches || !raf) still();
@@ -334,6 +343,7 @@ export function RackWall({ genLabel, cota, agent, caption }: Props) {
       ro?.disconnect();
       io?.disconnect();
       reduce.removeEventListener("change", play);
+      canvas.removeEventListener("webglcontextlost", lost);
     };
   }, []);
 
