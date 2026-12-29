@@ -68,7 +68,7 @@ export function Nav({ locale, navLabel, items, all, menu, close, github, langSwi
         show ? "translate-y-0" : "-translate-y-full"
       } ${solid || open ? "border-rule bg-ink-950" : "border-transparent bg-transparent"}`}
     >
-      <div className="flex h-(--nav-h) items-center gap-5 px-(--gutter) lg:pr-52">
+      <div className="flex h-(--nav-h) items-center gap-5 px-(--gutter) max-[22.5rem]:gap-3 lg:pr-52">
         <Link href={home} className="flex-none" aria-label="CoolEvolve">
           <Logo />
         </Link>
@@ -88,7 +88,7 @@ export function Nav({ locale, navLabel, items, all, menu, close, github, langSwi
           </ul>
         </nav>
 
-        <div className="mono ml-auto flex items-center gap-4">
+        <div className="mono ml-auto flex items-center gap-4 max-[22.5rem]:gap-2">
           <div
             ref={menuRef}
             className="relative xl:hidden"
@@ -108,7 +108,7 @@ export function Nav({ locale, navLabel, items, all, menu, close, github, langSwi
               <span aria-hidden="true" className="text-accent">
                 {open ? "×" : "§"}
               </span>
-              {open ? close : menu}
+              <span className="max-[22.5rem]:sr-only">{open ? close : menu}</span>
             </button>
             {open && (
               <nav
