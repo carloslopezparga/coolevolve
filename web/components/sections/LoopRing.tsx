@@ -101,7 +101,6 @@ export function LoopRing({ t, genLabel, head }: Props) {
                         className={`font-display text-lead font-extrabold transition-colors duration-300 ${
                           on ? "text-fg" : "text-dim"
                         }`}
-                        style={{ fontVariationSettings: '"wdth" 112' }}
                       >
                         {s.name}
                       </h3>
@@ -190,7 +189,6 @@ export function LoopRing({ t, genLabel, head }: Props) {
                       fontFamily="var(--font-display)"
                       fontSize="21"
                       fontWeight="800"
-                      style={{ fontVariationSettings: '"wdth" 112' }}
                       fill={on ? "var(--text)" : "var(--text-dim)"}
                     >
                       {s.name}

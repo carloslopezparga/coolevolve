@@ -23,7 +23,7 @@ export function Edge({ c, num }: { c: Content; num: string }) {
                 {e.columns[2]}
               </th>
               <th scope="col" className="edge-head edge-cell border-b border-cool-400 px-4 py-3">
-                <span className="font-display text-body font-extrabold" style={{ fontVariationSettings: '"wdth" 112' }}>
+                <span className="font-display text-body font-extrabold">
                   {e.columns[3]}
                 </span>
               </th>
@@ -35,7 +35,6 @@ export function Edge({ c, num }: { c: Content; num: string }) {
                 <th
                   scope="row"
                   className="border-rule py-4 pr-4 align-top font-display text-lead font-extrabold text-fg max-md:pb-3 md:border-b md:text-body"
-                  style={{ fontVariationSettings: '"wdth" 108' }}
                 >
                   {r[0]}
                 </th>

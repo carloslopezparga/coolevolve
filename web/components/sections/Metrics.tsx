@@ -101,7 +101,7 @@ export function Metrics({ c, num }: { c: Content; num: string }) {
                 </div>
                 <div className="min-w-0">
                   <p className="mono text-dim">M{i + 1}</p>
-                  <h3 className="mt-1 font-display text-body font-extrabold leading-tight text-fg" style={{ fontVariationSettings: '"wdth" 108' }}>
+                  <h3 className="mt-1 font-display text-body font-extrabold leading-tight text-fg">
                     {it.name}
                   </h3>
                   <dl className="mt-3 space-y-2">

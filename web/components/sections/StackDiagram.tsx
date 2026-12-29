@@ -126,7 +126,6 @@ export function StackDiagram({ t }: { t: Content["stack"] }) {
                   fontFamily="var(--font-display)"
                   fontSize="18.5"
                   fontWeight="800"
-                  style={{ fontVariationSettings: '"wdth" 112' }}
                   fill="var(--text)"
                 >
                   {t.nodes[key].name}

@@ -6,11 +6,11 @@ Sistema común a todos los repos. Este archivo fija los tokens y las reglas; las
 
 | Token | Valor | Uso |
 |---|---|---|
-| Fondo | `#0b0b0b` | Fondo de página y de piezas (hero, imagen OG) |
+| Fondo | `#0b0b0b` | Fondo de página y de la imagen al compartir (Open Graph) |
 | Tinta | `#f2ede6` | Texto principal y titulares |
 | Acento | `#d9a441` (ámbar) | Estado activo, foco, cifras clave, marcas pequeñas |
 | Trazo | `1px rgba(242,237,230,.14)` | Bordes, divisores y retículas |
-| Radio | `18px` | Contenedores: paneles, tarjetas, chips, el propio hero |
+| Radio | `18px` | Contenedores: paneles, tarjetas, chips |
 | Titulares | Syne | Títulos y logotipo |
 | Texto | Instrument Sans | Cuerpo, subtítulos y etiquetas |
 
@@ -40,8 +40,8 @@ Salen de los anteriores y existen solo para cubrir huecos; no son colores nuevos
 2. **Trazo, no sombra.** Las piezas se separan con el trazo de 1px. Sin sombras, resplandores ni desenfoques.
 3. **Radio de 18px en contenedores.** En elementos más bajos que 36px (chips) el radio los deja en píldora; es lo esperado. Las marcas de esquina (`.crop`) siguen el mismo radio.
 4. **Jerarquía con dos familias.** Syne solo en titulares y logotipo; Instrument Sans en todo lo demás. Sin antetítulos en mayúsculas espaciadas.
-5. **Pesos de Syne.** En la web, 700. El 800 de Syne es un corte mucho más ancho: solo para una palabra suelta a tamaño de cartel con el ancho comprobado (el titular de `docs/hero.svg`).
-6. **Texto honesto.** Ningún asset afirma algo que el código no respalde. Lo ilustrativo se etiqueta como tal.
+5. **Pesos de Syne.** 700. El 800 de Syne es un corte mucho más ancho y desborda la maqueta: no se carga.
+6. **Texto honesto.** Ninguna imagen ni ningún texto afirma algo que el código no respalde. Lo ilustrativo se etiqueta como tal.
 7. **Movimiento.** Toda animación respeta `prefers-reduced-motion`.
 8. **Fuentes web** con `font-display: swap` y fuente de reserva: Syne → Avenir Next, Century Gothic, Helvetica Neue, Arial; Instrument Sans → Helvetica Neue, Helvetica, Arial.
 
@@ -54,7 +54,6 @@ Salen de los anteriores y existen solo para cubrir huecos; no son colores nuevos
 | `web/lib/thermal.ts` | Acento del scroll y rampa de datos (ver excepciones) |
 | `web/lib/highlight.ts` | Tema de resaltado de código (fondo, tinta, ámbar) |
 | `web/lib/og.tsx` | Colores de la imagen Open Graph |
-| `.design/build-hero.mjs` | Tokens del hero del README |
 
 ## Excepciones de coolevolve
 
@@ -64,4 +63,3 @@ Salen de los anteriores y existen solo para cubrir huecos; no son colores nuevos
 - **Pendiente:**
   - La imagen Open Graph ya usa los colores del sistema, pero sigue con Archivo, porque `next/og` necesita el TTF en `web/assets/fonts/` y añadir el de Syne es un binario nuevo.
   - Las cajas hechas con utilidades de Tailwind (`border border-rule` sin `.panel`) mantienen esquinas rectas.
-  - Los `fontVariationSettings: "wdth"` en línea de algunos componentes no tienen efecto con Syne (no tiene eje de anchura). Se pueden quitar.

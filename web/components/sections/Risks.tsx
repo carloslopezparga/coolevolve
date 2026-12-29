@@ -13,7 +13,7 @@ export function Risks({ c, num }: { c: Content; num: string }) {
             <details key={it.risk} className="risk group border-t border-rule last:border-b" open={i === 0}>
               <summary className="flex items-center gap-4 py-4 hover:text-accent">
                 <span className="mono w-6 flex-none text-dim">R{i + 1}</span>
-                <span className="flex-1 font-display text-lead font-extrabold text-fg" style={{ fontVariationSettings: '"wdth" 108', fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.375rem)" }}>
+                <span className="flex-1 font-display text-lead font-extrabold text-fg" style={{ fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.375rem)" }}>
                   {it.risk}
                 </span>
                 <span aria-hidden="true" className="risk-sign mono flex size-7 flex-none items-center justify-center border border-rule text-accent">

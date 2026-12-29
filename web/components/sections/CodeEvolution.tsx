@@ -137,7 +137,6 @@ export function CodeEvolution({ t, tokens, head }: Props) {
                     <p className={`mono transition-colors duration-300 ${on ? "text-accent" : "text-dim"}`}>{s.tag}</p>
                     <h3
                       className={`font-display text-lead font-extrabold transition-colors duration-300 ${on ? "text-fg" : "text-dim"}`}
-                      style={{ fontVariationSettings: '"wdth" 112' }}
                     >
                       {s.title}
                     </h3>
