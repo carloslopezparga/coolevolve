@@ -73,6 +73,8 @@ Como es un programa, cada regla se puede quitar para ver [cuánto vale](../engin
 
 Ninguna de sus ideas es nueva, y un ingeniero del oficio podría haber escrito a mano su versión corta. Lo que pone el bucle es llegar solo, y una cifra para cada regla.
 
+Puedes [mirar cómo decide](https://motionforge-gamma.vercel.app/taller/coolevolve#ganador), línea a línea y hora a hora.
+
 ## 5. Contra las redes
 
 Lo que se suele probar en investigación para esto es una red neuronal que aprende a base de intentos. Dos de ellas tuvieron [las mismas semanas](../engine/README.es.md#frente-a-las-redes) que Claude. SAC se acercó, con un 33,7 % en 100 episodios; PPO llegó al 27,6 % en 330.
