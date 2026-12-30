@@ -81,7 +81,7 @@ Todo lo que se prueba se queda en un archivo, con quién lo escribió y su nota.
 
 ## La primera tanda
 
-Claude escribió 29 programas. El azar escribió 987, en tres tandas separadas. Los cuatro mejores de cada una pasaron por el segundo grupo, y solo entonces hizo el examen el ganador, junto a lo mejor que encontró el azar y a los mejores números fijos.
+Claude escribió [29 programas](results/first-run/README.es.md), que se pueden abrir uno a uno. El azar escribió 987, en tres tandas separadas. Los cuatro mejores de cada una pasaron por el segundo grupo, y solo entonces hizo el examen el ganador, junto a lo mejor que encontró el azar y a los mejores números fijos.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/readme/first-run-tall-es-dark.svg">
@@ -178,4 +178,4 @@ Lo que viene: la misma tanda otra vez por la API, varias veces.
 - [`evaluate.py`](coolevolve/evaluate.py): la nota y los tres grupos.
 - [`propose.py`](coolevolve/propose.py) y [`evolve.py`](coolevolve/evolve.py): quién escribe el siguiente, y el bucle con su archivo.
 - [`rl.py`](coolevolve/rl.py): las redes. Con `pip install -e .[rl]` se entrena una. Las dos de esta página están [con la tanda](results/first-run), y funcionan sin PyTorch.
-- [`first_run.py`](scripts/first_run.py): de los [archivos](results/first-run) de la tanda a las cifras de esta página. [`charts.py`](scripts/charts.py) las dibuja y [una prueba](tests/test_results.py) comprueba que son las que están escritas aquí.
+- [`first_run.py`](scripts/first_run.py): de los [archivos](results/first-run) de la tanda a las cifras de esta página. [`diary.py`](scripts/diary.py) la recorre programa a programa. [`charts.py`](scripts/charts.py) las dibuja y [una prueba](tests/test_results.py) comprueba que son las que están escritas aquí.

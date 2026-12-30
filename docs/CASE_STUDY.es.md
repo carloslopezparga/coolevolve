@@ -34,7 +34,7 @@ El mejor que lo pasó ahorra un 21,5 % en el examen. Tres números fijos, un 20,
 
 ## 3. Lo difícil es el límite
 
-Los siguientes los escribió Claude: 29, cada uno con un informe de en qué se va la electricidad.
+Los siguientes los escribió Claude: [29](../engine/results/first-run/README.es.md), cada uno con un informe de en qué se va la electricidad.
 
 - **Los once primeros se saltaron el límite.** Ahorraban hasta un 36 % y dejaban una sala por encima de 27 °C entre uno y tres pasos de cada mil. Cuando la carga salta, las salas lo notan al momento y el aire tarda hasta una hora en enfriarse.
 - **El duodécimo renunció a algo.** Manda un aire que siempre está listo para lo peor, y no se salta nunca el límite: 29,9 %.

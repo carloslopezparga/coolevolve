@@ -34,7 +34,7 @@ The best one that passed saves 21.5% in the exam. Three fixed numbers save 20.5%
 
 ## 3. The limit is the hard part
 
-Claude wrote the next ones: 29, each with a report of where the electricity goes.
+Claude wrote the next ones: [29](../engine/results/first-run/README.md), each with a report of where the electricity goes.
 
 - **The first eleven broke the limit.** They saved up to 36%, and left a room above 27 °C for one to three steps in every thousand. When the load jumps, the rooms notice at once and the air takes up to an hour to get cold.
 - **The twelfth gave something up.** It sends air that is always ready for the worst, and never breaks the limit: 29.9%.

@@ -41,7 +41,7 @@ El evaluador es la pieza crítica, porque el agente se aprovechará de cualquier
 
 ## Primeros resultados
 
-Claude escribió 29 controladores. El mejor ahorra un **32,8 %** de la electricidad de frío en un examen de siete años enteros simulados, en cinco climas, y ninguna sala pasa de 27,02 °C. El mejor de 987 escritos al azar ahorra un 21,5 %, y tres números fijos, elegidos lo mejor posible, un 20,5 %.
+Claude escribió [29 controladores](engine/results/first-run/README.es.md). El mejor ahorra un **32,8 %** de la electricidad de frío en un examen de siete años enteros simulados, en cinco climas, y ninguna sala pasa de 27,02 °C. El mejor de 987 escritos al azar ahorra un 21,5 %, y tres números fijos, elegidos lo mejor posible, un 20,5 %.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/first-run-tall-es-dark.svg">

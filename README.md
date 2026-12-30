@@ -41,7 +41,7 @@ The evaluator is the critical piece, because the agent will exploit whatever it 
 
 ## First results
 
-Claude wrote 29 controllers. The best one saves **32.8%** of the cooling electricity in an exam of seven whole simulated years, in five climates, and no room goes above 27.02 °C. The best of 987 written by chance saves 21.5%, and three fixed numbers, chosen as well as can be, 20.5%.
+Claude wrote [29 controllers](engine/results/first-run/README.md). The best one saves **32.8%** of the cooling electricity in an exam of seven whole simulated years, in five climates, and no room goes above 27.02 °C. The best of 987 written by chance saves 21.5%, and three fixed numbers, chosen as well as can be, 20.5%.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/first-run-tall-dark.svg">
