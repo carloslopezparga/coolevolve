@@ -73,6 +73,8 @@ As it is a program, every rule can be taken out to see [what it is worth](../eng
 
 None of its ideas is new, and an engineer of the trade could have written its short version by hand. What the loop adds is getting there by itself, with a figure for each rule.
 
+You can [watch it decide](https://motionforge-gamma.vercel.app/workshop/coolevolve#ganador), line by line and hour by hour.
+
 ## 5. Against the networks
 
 What researchers usually try for this is a neural network that learns by trial. Two of them got [the same weeks](../engine/README.md#against-the-networks) as Claude. SAC came close, with 33.7% in 100 episodes; PPO got to 27.6% in 330.
